@@ -840,6 +840,15 @@
   .startingText {
     font-size: 22px;
   }
+
+  /* Figma M, L, XL: the rule cards have no number and an 18px title. */
+  .ruleNum {
+    display: none;
+  }
+
+  .ruleTitle {
+    font-size: 18px;
+  }
 }
 
 @media (min-width: 1200px) {
@@ -850,14 +859,6 @@
   .rule {
     padding: 32px;
   }
-
-  .ruleNum {
-    font-size: 56px;
-  }
-
-  .ruleTitle {
-    font-size: 24px;
-  }
 }
 
 @media (min-width: 1440px) {
@@ -867,6 +868,18 @@
 
   .ruleText {
     font-size: 18px;
+  }
+}
+
+/* XXL only: large rule number and 24px titles, as on the XXL frame. */
+@media (min-width: 1800px) {
+  .ruleNum {
+    display: block;
+    font-size: 56px;
+  }
+
+  .ruleTitle {
+    font-size: 24px;
   }
 }
 
