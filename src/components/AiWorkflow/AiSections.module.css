@@ -976,6 +976,12 @@
   color: var(--color-accent);
 }
 
+/* Figure line and description sit together (no gap), as one text in Figma. */
+.resultBody {
+  display: flex;
+  flex-direction: column;
+}
+
 .resultLine {
   line-height: 1.5;
 }
@@ -1021,22 +1027,42 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
   }
+
+  /* Figma M, L, XL: no big figure. "Months to ship" is one 20px bold line,
+     followed by an 18px black description. */
+  .resultFigure,
+  .resultUnit {
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--color-text-primary);
+  }
+
+  .resultText {
+    font-size: 18px;
+    color: var(--color-text-primary);
+  }
 }
 
 @media (min-width: 1440px) {
   .results {
     padding-inline: 100px;
   }
+}
 
+/* XXL only: the big figure, as on the XXL frame. */
+@media (min-width: 1800px) {
   .resultFigure {
     font-size: 64px;
+    color: var(--color-accent);
   }
 
   .resultUnit {
+    font-weight: var(--font-weight-semibold);
     font-size: 26px;
+    color: #111111;
   }
 
   .resultText {
-    font-size: 18px;
+    color: var(--ai-grey);
   }
 }

@@ -427,11 +427,13 @@ function ResultCard({
     <div className={styles.resultCard}>
       <img src={`${ICONS}/${icon}.svg`} alt="" aria-hidden="true" className={styles.resultIcon} />
       <p className={styles.resultLabel}>{label}</p>
-      <p className={styles.resultLine}>
-        <span className={styles.resultFigure}>{figure}</span>
-        <span className={styles.resultUnit}>{"   to ship"}</span>
-      </p>
-      <p className={styles.resultText}>{text}</p>
+      <div className={styles.resultBody}>
+        <p className={styles.resultLine}>
+          <span className={styles.resultFigure}>{figure}</span>
+          <span className={styles.resultUnit}>{"   to ship"}</span>
+        </p>
+        <p className={styles.resultText}>{text}</p>
+      </div>
     </div>
   );
 }
