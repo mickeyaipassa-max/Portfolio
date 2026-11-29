@@ -86,7 +86,7 @@
 @media (min-width: 900px) {
   .item {
     width: auto;
-    flex: 1 1 0;
+    flex: 0 0 calc(100% / var(--product-card-group-columns, 3));
     min-width: 0;
   }
 

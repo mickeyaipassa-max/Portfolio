@@ -1,5 +1,5 @@
 import { ProductCardGroup } from "@/components/ProductCardGroup/ProductCardGroup";
-import { PROJECTS } from "@/components/ProductCardGroup/projects";
+import { AI_PROJECT, PROJECTS } from "@/components/ProductCardGroup/projects";
 import styles from "./LatestWorkHero.module.css";
 
 export function LatestWorkHero() {
@@ -10,6 +10,8 @@ export function LatestWorkHero() {
       </h1>
       <div className={styles.group}>
         <ProductCardGroup projects={PROJECTS} />
+        {/* 4th project: its own row, first column (Figma "Product Card Group — row 2") */}
+        <ProductCardGroup projects={[AI_PROJECT]} />
       </div>
     </section>
   );

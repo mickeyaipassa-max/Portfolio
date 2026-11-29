@@ -28,3 +28,15 @@ export const PROJECTS: [Project, Project, Project] = [
     mediaAlt: "Lotus Cars project",
   },
 ];
+
+// The AI workflow case: the 4th project, shown on its own row on Latest work.
+export const AI_PROJECT: Project = {
+  client: "a.s.r. Nederland",
+  title: "AI-powered UX workflow",
+  discipline: "AI, UX & Design System",
+  href: "/ai-workflow",
+  mediaSrc: "/product-cards/ai-workflow.webp",
+  mediaAlt:
+    "The loop Understand, Design, Build, Validate around real components from the a.s.r. Design System",
+  titleWraps: true,
+};

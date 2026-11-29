@@ -46,6 +46,8 @@ type ProductCardProps = {
    * stacked).
    */
   fill?: boolean;
+  /** Title may wrap and push the tag down instead of overflowing the 38px box. */
+  titleWraps?: boolean;
 };
 
 export function ProductCard({
@@ -58,6 +60,7 @@ export function ProductCard({
   mediaAlt,
   mediaFit = "cover",
   fill = false,
+  titleWraps = false,
 }: ProductCardProps) {
   const tagSize = TAG_SIZE[size];
 
@@ -105,7 +108,11 @@ export function ProductCard({
           className="w-full text-center font-medium text-text-primary"
           // Figma's title is a fixed 38px-tall box: a longer title wraps and
           // overflows it instead of pushing the tag down.
-          style={{ fontSize: TITLE_SIZE_VAR[size], lineHeight: "normal", height: "38px" }}
+          style={{
+            fontSize: TITLE_SIZE_VAR[size],
+            lineHeight: "normal",
+            ...(titleWraps ? { minHeight: "38px" } : { height: "38px" }),
+          }}
         >
           {title}
         </p>

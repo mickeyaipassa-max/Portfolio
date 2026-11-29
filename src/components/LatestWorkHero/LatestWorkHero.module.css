@@ -34,6 +34,9 @@
 .group {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 @media (min-width: 600px) {
@@ -51,6 +54,10 @@
 @media (min-width: 900px) {
   .hero {
     padding-top: 143px;
+  }
+
+  .group {
+    gap: 24px;
   }
 
   .word {
