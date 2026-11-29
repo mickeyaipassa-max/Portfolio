@@ -4,7 +4,7 @@ export const SITE_URL = "https://mickeyaipassa.nl";
 export const SITE_NAME = "Mickey Aipassa";
 
 // Public pages, in the order they appear in the menu (plus the case study).
-export const PAGES = ["/", "/latest-work", "/about", "/expertises", "/contact", "/caseasr"] as const;
+export const PAGES = ["/", "/latest-work", "/about", "/expertises", "/contact", "/caseasr", "/ai-workflow"] as const;
 
 type PageMetadataInput = {
   title: string;

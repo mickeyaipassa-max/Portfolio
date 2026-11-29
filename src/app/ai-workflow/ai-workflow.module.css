@@ -1,0 +1,115 @@
+/*
+ * AI workflow case page — page-level type scale, colours and section gaps.
+ *
+ * Measured on the XXL frame of the Figma page "Ai pagina" (2680:1245,
+ * frame 2682:3211): nav -> hero 24, hero -> meta 24, meta -> first section
+ * 72, then 100 between all sections. The smaller breakpoints use the same
+ * gap progression as the other case page (40/32/56/72/100/100, XS to XXL)
+ * because Figma only has the XXL frame for this page.
+ */
+
+.page {
+  --ai-grey: #626262;
+  --ai-line: #dedede;
+  --ai-green: #0f7f5a;
+  --ai-green-bg: #eef4e3;
+
+  --ai-h2: 28px;
+  --ai-kicker: 18px;
+  --ai-body: 16px;
+  --ai-quote: 28px;
+  --ai-hero-eyebrow: 20px;
+  --ai-hero-title: 32px;
+
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.section {
+  margin-top: 40px;
+}
+
+.hero {
+  margin-top: 40px;
+}
+
+.meta {
+  margin-top: 24px;
+}
+
+@media (min-width: 600px) {
+  .page {
+    --ai-h2: 32px;
+    --ai-quote: 32px;
+    --ai-hero-title: 48px;
+  }
+
+  .section {
+    margin-top: 32px;
+  }
+
+  .hero {
+    margin-top: 32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .section {
+    margin-top: 56px;
+  }
+
+  .hero {
+    margin-top: 56px;
+  }
+
+  .meta {
+    margin-top: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page {
+    --ai-h2: 40px;
+    --ai-kicker: 20px;
+    --ai-body: 18px;
+    --ai-quote: 40px;
+    --ai-hero-eyebrow: 28px;
+    --ai-hero-title: 64px;
+  }
+
+  .section {
+    margin-top: 72px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .page {
+    --ai-quote: 44px;
+    --ai-hero-eyebrow: 40px;
+    --ai-hero-title: 72px;
+  }
+
+  .section {
+    margin-top: 100px;
+  }
+
+  .hero {
+    margin-top: 32px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .page {
+    --ai-quote: 50px;
+    --ai-hero-title: 90px;
+  }
+
+  .hero {
+    margin-top: 24px;
+  }
+
+  .meta {
+    margin-top: 24px;
+  }
+}

@@ -1,0 +1,1010 @@
+/*
+ * AI workflow case page — static sections, measured from the XXL frame of
+ * the Figma page "Ai pagina" (2682:3211). Only XXL exists in Figma, so the
+ * smaller breakpoints follow the conventions of the other pages (grid,
+ * stacking below 1200px, type scale stepping down) rather than separate
+ * Figma frames.
+ *
+ * Page-level custom properties (--ai-*) are set on the page wrapper
+ * (src/app/ai-workflow/ai-workflow.module.css).
+ */
+
+/* ───────── Shared type ───────── */
+
+.h2 {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--ai-h2);
+  line-height: 1.12;
+  color: var(--color-text-primary);
+}
+
+.kicker {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--ai-kicker);
+  line-height: 1.4;
+  color: var(--color-accent);
+}
+
+.body {
+  font-size: var(--ai-body);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.sectionHead .body {
+  max-width: 800px;
+}
+
+/* ───────── Hero ───────── */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.heroTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.heroEyebrow {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--ai-hero-eyebrow);
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.heroTitle {
+  font-weight: var(--font-weight-black);
+  font-size: var(--ai-hero-title);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.heroSubtitle {
+  font-size: var(--ai-body);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.heroMedia {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .heroText {
+    flex: none;
+    width: 452px;
+  }
+
+  .heroMedia {
+    flex: 1 1 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .heroText {
+    width: 588px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero {
+    gap: 0;
+  }
+
+  .heroText {
+    width: 712px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .heroText {
+    width: 876px;
+  }
+}
+
+/* ───────── Meta row (role, scope, organisation, before / now) ───────── */
+
+.meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.metaCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+}
+
+.metaTitle {
+  font-weight: var(--font-weight-semibold);
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+.metaTitleAccent {
+  color: var(--color-accent);
+}
+
+.metaText {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 1440px) {
+  .metaText {
+    font-size: 18px;
+  }
+}
+
+.metaFigureLine {
+  display: block;
+  line-height: 1.5;
+}
+
+.metaFigure {
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--color-accent);
+}
+
+.metaFigureLabel {
+  font-weight: var(--font-weight-semibold);
+  font-size: 18px;
+  color: #111111;
+}
+
+.metaFigureDetail {
+  display: block;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ai-grey);
+}
+
+@media (min-width: 600px) {
+  .meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metaWide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Before / Now pair: transparent wrapper (two grid cells) below 1200px, one
+   flexible group in the single row from 1200px. */
+.metaBeforeNow {
+  display: contents;
+}
+
+@media (min-width: 1200px) {
+  .meta {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .metaCard {
+    flex: none;
+  }
+
+  .metaBeforeNow {
+    display: flex;
+    flex: 1 1 0;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .metaBeforeNow .metaCard {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* ───────── Challenge ("The challenge" + goal card) ───────── */
+
+.challenge {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background: var(--color-surface-subtle);
+  border-radius: 16px;
+}
+
+.challengeText {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.challengeSub {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--ai-kicker);
+  line-height: 1.4;
+  color: var(--color-accent);
+}
+
+.challengeBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  font-size: var(--ai-body);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.challengeBody p:first-child {
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (min-width: 1200px) {
+  .challenge {
+    flex-direction: row;
+    align-items: center;
+    gap: 80px;
+    padding: 24px 24px 24px 0;
+  }
+
+  .challengeText {
+    flex: 1 1 0;
+    padding: 24px;
+  }
+
+  .challengeGoal {
+    flex: none;
+    width: 40%;
+    max-width: 520px;
+  }
+}
+
+/* ───────── Process chain ───────── */
+
+.process {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.processCard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background: #f5f5f5;
+  border-radius: 16px;
+}
+
+.processLabel {
+  font-weight: var(--font-weight-semibold);
+  font-size: 20px;
+  color: var(--color-accent);
+}
+
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chainItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chip {
+  padding: 8px 18px;
+  font-size: 16px;
+  line-height: normal;
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 999px;
+}
+
+.arrow {
+  font-weight: var(--font-weight-semibold);
+  font-size: 20px;
+  color: var(--color-accent);
+}
+
+.processText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .processCard {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .processCard {
+    padding: 48px;
+    gap: 32px;
+  }
+
+  .chip {
+    padding: 10px 20px;
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .process {
+    flex-direction: row;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .processCard,
+  .processText {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .processText {
+    padding-block: 24px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .chip {
+    padding: 12px 24px;
+    font-size: 22px;
+  }
+
+  .arrow {
+    font-size: 24px;
+  }
+
+  .chain {
+    gap: 24px 12px;
+  }
+}
+
+/* ───────── Friction (orange block) ───────── */
+
+.friction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 40px 16px;
+  background: var(--color-accent);
+  border-radius: 16px;
+}
+
+.frictionHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.frictionHead .body {
+  max-width: 600px;
+}
+
+.frictionHead .h2,
+.frictionHead .body {
+  color: #ffffff;
+}
+
+.frictionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+@media (min-width: 600px) {
+  .friction {
+    padding: 56px 32px;
+  }
+
+  .frictionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .friction {
+    padding: 72px 32px;
+  }
+
+  .frictionGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ───────── Quote ───────── */
+
+.quote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.quoteText {
+  max-width: 1200px;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--ai-quote);
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+/* ───────── Loop (four phase cards) ───────── */
+
+.loop {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.loopTitle {
+  text-align: center;
+}
+
+.loopGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .loopGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1440px) {
+  .loopGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ───────── "We already tried it" + Toggle Card mock ───────── */
+
+.tried {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.triedText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.realised {
+  font-weight: var(--font-weight-semibold);
+  font-size: 16px;
+  color: var(--ai-green);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.greenChip {
+  padding: 8px 16px;
+  font-size: 16px;
+  line-height: normal;
+  color: var(--color-text-primary);
+  background: var(--ai-green-bg);
+  border-radius: 999px;
+}
+
+.mock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: #f5f5f5;
+  border-radius: 16px;
+}
+
+.toggleCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+}
+
+.toggleCardOn {
+  border: 2px solid #f2a900;
+}
+
+.toggleIcon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--ai-green-bg);
+  border-radius: 50%;
+}
+
+.toggleIcon img {
+  width: 24px;
+  height: 24px;
+}
+
+.toggleText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--color-text-primary);
+}
+
+.toggleTitle {
+  font-weight: var(--font-weight-semibold);
+  font-size: 18px;
+  line-height: normal;
+}
+
+.toggleDesc,
+.toggleLink {
+  font-size: 14px;
+  line-height: normal;
+}
+
+.toggleLink {
+  text-decoration: underline;
+}
+
+.toggleSwitch {
+  flex: none;
+  width: 48px;
+  height: 27px;
+}
+
+@media (min-width: 600px) {
+  .greenChip {
+    padding: 10px 18px;
+    font-size: 18px;
+  }
+
+  .mock {
+    gap: 24px;
+    padding: 32px;
+  }
+
+  .toggleCard {
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .toggleIcon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .toggleIcon img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .toggleTitle {
+    font-size: 24px;
+  }
+
+  .toggleDesc,
+  .toggleLink {
+    font-size: 18px;
+  }
+
+  .toggleSwitch {
+    width: 64px;
+    height: 36px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .tried {
+    flex-direction: row;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .triedText {
+    flex: none;
+    width: 40%;
+  }
+
+  .mock {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 48px;
+  }
+
+  .toggleCard {
+    padding: 32px;
+  }
+}
+
+/* ───────── "Frontend keeps control" rules ───────── */
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.rulesHead {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rulesHeadRow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rulesIntro {
+  font-size: var(--ai-body);
+  line-height: 1.5;
+  color: var(--ai-grey);
+}
+
+.divider {
+  height: 1px;
+  background: var(--ai-line);
+}
+
+.rulesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--color-background);
+  border: 1px solid var(--ai-line);
+  border-radius: 16px;
+}
+
+.ruleTop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ruleNum {
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.ruleTag {
+  padding: 6px 16px;
+  font-size: 16px;
+  line-height: normal;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+}
+
+.ruleTitle {
+  font-weight: var(--font-weight-semibold);
+  font-size: 22px;
+  line-height: normal;
+  color: var(--color-text-primary);
+}
+
+.ruleText {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ai-grey);
+}
+
+.startingPoint {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: var(--ai-green-bg);
+  border-radius: 16px;
+}
+
+.startingLabel {
+  font-weight: var(--font-weight-semibold);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--ai-green);
+}
+
+.startingText {
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 600px) {
+  .rulesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .rulesHeadRow {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .rulesIntro {
+    max-width: 640px;
+    text-align: right;
+  }
+
+  .startingPoint {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 40px;
+  }
+
+  .startingText {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .rulesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rule {
+    padding: 32px;
+  }
+
+  .ruleNum {
+    font-size: 56px;
+  }
+
+  .ruleTitle {
+    font-size: 24px;
+  }
+
+  .ruleText {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .rulesGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ───────── Outcomes (grey block) ───────── */
+
+.outcomes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 40px 16px;
+  background: #f5f5f5;
+  border-radius: 16px;
+}
+
+.outcomesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 1300px;
+}
+
+@media (min-width: 600px) {
+  .outcomes {
+    padding: 56px 32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .outcomesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .outcomes {
+    padding: 72px 40px;
+  }
+}
+
+/* ───────── Results ───────── */
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.resultsHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.resultsHead .h2 {
+  color: #111111;
+}
+
+.resultsIntro {
+  max-width: 1320px;
+  font-size: var(--ai-body);
+  line-height: 1.5;
+  color: var(--ai-grey);
+}
+
+.resultsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.resultCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  background: #f5f5f5;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+}
+
+.resultIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.resultLabel {
+  font-weight: var(--font-weight-semibold);
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--color-accent);
+}
+
+.resultLine {
+  line-height: 1.5;
+}
+
+.resultFigure {
+  font-weight: 700;
+  font-size: 36px;
+  color: var(--color-accent);
+}
+
+.resultUnit {
+  font-weight: var(--font-weight-semibold);
+  font-size: 20px;
+  color: #111111;
+}
+
+.resultText {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ai-grey);
+}
+
+@media (min-width: 600px) {
+  .results {
+    gap: 48px;
+  }
+
+  .resultCard {
+    padding: 32px;
+  }
+
+  .resultFigure {
+    font-size: 48px;
+  }
+
+  .resultUnit {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 900px) {
+  .resultsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .results {
+    padding-inline: 100px;
+  }
+
+  .resultFigure {
+    font-size: 64px;
+  }
+
+  .resultUnit {
+    font-size: 26px;
+  }
+
+  .resultText {
+    font-size: 18px;
+  }
+}
