@@ -40,17 +40,13 @@ function MetaCard({ title, children }: { title: string; children: React.ReactNod
   );
 }
 
-function MetaFigure({ title, figure, label }: { title: string; figure: string; label: string }) {
+function MetaFigure({ title, label }: { title: string; label: string }) {
   return (
     <div className={styles.metaCard}>
-      <p className={`${styles.metaTitle} ${styles.metaTitleAccent}`}>{title}</p>
-      <p>
-        <span className={styles.metaFigureLine}>
-          <span className={styles.metaFigure}>{figure}</span>
-          <span className={styles.metaFigureLabel}> {label}</span>
-        </span>
-        <span className={styles.metaFigureDetail}>updates and A/B test wins</span>
+      <p className={styles.metaTitle}>
+        <span className={styles.metaTitleAccent}>{title}</span> {label}
       </p>
+      <p className={styles.metaFigureDetail}>Updates and A/B test wins to production</p>
     </div>
   );
 }
@@ -64,8 +60,8 @@ export function AiMeta() {
         <MetaCard title="Organisation">a.s.r. Nederland</MetaCard>
       </div>
       <div className={styles.metaBeforeNow}>
-        <MetaFigure title="Before" figure="Months" label="to ship" />
-        <MetaFigure title="Now" figure="Within a week" label="to ship" />
+        <MetaFigure title="Before" label="months to ship" />
+        <MetaFigure title="Now" label="within a week to ship" />
       </div>
     </div>
   );
