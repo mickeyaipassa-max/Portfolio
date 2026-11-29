@@ -196,40 +196,61 @@
   color: var(--ai-grey);
 }
 
+/* The two groups (role / scope / organisation, and before / now) are
+   transparent wrappers below 900px, so their cards are plain grid cells. */
+.metaInfo,
+.metaBeforeNow {
+  display: contents;
+}
+
+/* 600–899px (Figma S): role | scope, organisation full width, before | now. */
 @media (min-width: 600px) {
   .meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .metaWide {
+  .metaInfo > :nth-child(3) {
     grid-column: 1 / -1;
   }
 }
 
-/* Before / Now pair: transparent wrapper (two grid cells) below 1200px, one
-   flexible group in the single row from 1200px. */
-.metaBeforeNow {
-  display: contents;
-}
-
-@media (min-width: 1200px) {
+/* From 900px (Figma M, L, XL): two rows. Role, scope and organisation take
+   their content width; before and now share the full width. */
+@media (min-width: 900px) {
   .meta {
     display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .metaInfo,
+  .metaBeforeNow {
+    display: flex;
+    gap: 16px;
+  }
+
+  .metaInfo > .metaCard {
+    flex: 0 1 auto;
+  }
+
+  .metaBeforeNow > .metaCard {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* XXL: one single row, as measured on the XXL frame. */
+@media (min-width: 1800px) {
+  .meta {
+    flex-direction: row;
     align-items: stretch;
   }
 
-  .metaCard {
+  .metaInfo {
     flex: none;
   }
 
   .metaBeforeNow {
-    display: flex;
-    flex: 1 1 0;
-    gap: 16px;
-    min-width: 0;
-  }
-
-  .metaBeforeNow .metaCard {
     flex: 1 1 0;
     min-width: 0;
   }
@@ -370,9 +391,27 @@
     padding: 10px 20px;
     font-size: 18px;
   }
+
+  /* Figma M, L, XL: the text sits above the card. */
+  .processText {
+    order: -1;
+    padding-block: 24px;
+  }
 }
 
-@media (min-width: 1200px) {
+/* Figma L: tighter gap and side padding so the chain fits on one line. */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .process {
+    gap: 16px;
+  }
+
+  .processCard {
+    padding: 48px 24px;
+  }
+}
+
+/* XXL only: card and text side by side, card first (as on the XXL frame). */
+@media (min-width: 1800px) {
   .process {
     flex-direction: row;
     align-items: center;
@@ -386,11 +425,9 @@
   }
 
   .processText {
-    padding-block: 24px;
+    order: 0;
   }
-}
 
-@media (min-width: 1800px) {
   .chip {
     padding: 12px 24px;
     font-size: 22px;
@@ -839,15 +876,15 @@
   .ruleTitle {
     font-size: 24px;
   }
-
-  .ruleText {
-    font-size: 18px;
-  }
 }
 
 @media (min-width: 1440px) {
   .rulesGrid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .ruleText {
+    font-size: 18px;
   }
 }
 

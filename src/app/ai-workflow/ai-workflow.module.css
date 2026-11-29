@@ -59,10 +59,6 @@
     margin-top: 56px;
   }
 
-  .hero {
-    margin-top: 56px;
-  }
-
   .meta {
     margin-top: 32px;
   }
@@ -72,7 +68,6 @@
   .page {
     --ai-h2: 40px;
     --ai-kicker: 20px;
-    --ai-body: 18px;
     --ai-quote: 40px;
     --ai-hero-eyebrow: 28px;
     --ai-hero-title: 64px;
@@ -85,6 +80,7 @@
 
 @media (min-width: 1440px) {
   .page {
+    --ai-body: 18px;
     --ai-quote: 44px;
     --ai-hero-eyebrow: 40px;
     --ai-hero-title: 72px;

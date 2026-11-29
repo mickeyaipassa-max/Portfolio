@@ -58,9 +58,11 @@ function MetaFigure({ title, figure, label }: { title: string; figure: string; l
 export function AiMeta() {
   return (
     <div className={styles.meta}>
-      <MetaCard title="Role">Senior Product Designer</MetaCard>
-      <MetaCard title="Scope">AI · UX · Design System · Workflow</MetaCard>
-      <MetaCard title="Organisation">a.s.r. Nederland</MetaCard>
+      <div className={styles.metaInfo}>
+        <MetaCard title="Role">Senior Product Designer</MetaCard>
+        <MetaCard title="Scope">AI · UX · Design System · Workflow</MetaCard>
+        <MetaCard title="Organisation">a.s.r. Nederland</MetaCard>
+      </div>
       <div className={styles.metaBeforeNow}>
         <MetaFigure title="Before" figure="Months" label="to ship" />
         <MetaFigure title="Now" figure="Within a week" label="to ship" />
