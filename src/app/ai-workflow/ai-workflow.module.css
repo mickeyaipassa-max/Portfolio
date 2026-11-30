@@ -64,6 +64,14 @@
   }
 }
 
+/* Figma M and L: the descriptions in the Icon Cards (goal, friction and
+   outcomes) are 16px; S, XL and XXL use the component's 18px. */
+@media (min-width: 900px) and (max-width: 1439.98px) {
+  .page {
+    --font-size-icon-card-body-l: 16px;
+  }
+}
+
 @media (min-width: 1200px) {
   .page {
     --ai-h2: 40px;
@@ -90,8 +98,10 @@
     margin-top: 100px;
   }
 
+  /* Figma XL hero: 40px above, 24px below. */
   .hero {
-    margin-top: 32px;
+    margin-top: 40px;
+    padding-bottom: 24px;
   }
 }
 
@@ -103,6 +113,7 @@
 
   .hero {
     margin-top: 24px;
+    padding-bottom: 0;
   }
 
   .meta {

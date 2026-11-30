@@ -92,6 +92,26 @@
   min-width: 0;
 }
 
+/* Robot image (1703 × 1481 in Figma). The a.s.r. logo on its chest is part of
+   the image itself. */
+.heroImage {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.heroRobot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Figma S: the image is 408px wide in the 536px column, centred. */
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .heroImage {
+    max-width: 408px;
+  }
+}
+
 @media (min-width: 900px) {
   .hero {
     flex-direction: row;
@@ -115,19 +135,34 @@
   }
 }
 
+/* Figma XL: text column 874px with 40px space on the right, image 326px. */
 @media (min-width: 1440px) {
   .hero {
     gap: 0;
   }
 
   .heroText {
-    width: 712px;
+    width: 834px;
+    margin-right: 40px;
   }
 }
 
+/* Figma XXL: 876px text column, image 512px wide centred in the 724px column
+   on a 567px high frame. */
 @media (min-width: 1800px) {
   .heroText {
     width: 876px;
+    margin-right: 0;
+  }
+
+  .heroMedia {
+    display: flex;
+    align-items: center;
+    min-height: 567px;
+  }
+
+  .heroImage {
+    max-width: 512px;
   }
 }
 

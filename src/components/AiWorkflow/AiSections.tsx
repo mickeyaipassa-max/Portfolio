@@ -1,7 +1,6 @@
 import { Card } from "@/components/Card/Card";
 import { IconCard } from "@/components/IconCard/IconCard";
 import { Tag } from "@/components/Tag/Tag";
-import { LoopIllustration } from "./LoopIllustration";
 import styles from "./AiSections.module.css";
 
 const ICONS = "/ai-workflow";
@@ -23,7 +22,15 @@ export function AiHero() {
         </p>
       </div>
       <div className={styles.heroMedia}>
-        <LoopIllustration />
+        <div className={styles.heroImage}>
+          <img
+            src={`${ICONS}/ai-robot.webp`}
+            alt="The a.s.r. robot mascot working on a laptop that shows code"
+            width={1024}
+            height={891}
+            className={styles.heroRobot}
+          />
+        </div>
       </div>
     </div>
   );
