@@ -153,13 +153,14 @@ type HaloProps = {
   height: string;
   /** Peak opacity. */
   strength?: number;
-  tone?: "purple" | "blue" | "yellow";
+  tone?: "purple" | "blue" | "yellow" | "orange";
 };
 
 const HALO_COLORS = {
   purple: "112, 88, 255",
   blue: "90, 118, 255",
   yellow: "255, 238, 0",
+  orange: "255, 120, 50",
 };
 
 /** Large soft light behind a section. The parent needs `isolation: isolate`. */
