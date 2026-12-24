@@ -1,6 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { Glass, Halo, PillLayers } from "@/components/Glass/Glass";
+import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { Tag } from "@/components/Tag/Tag";
 import styles from "./CaseCarousel.module.css";
 
@@ -33,26 +36,21 @@ const STEPS = [
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function ArrowIcon({
-  direction,
-  enabled,
-}: {
-  direction: "prev" | "next";
-  enabled: boolean;
-}) {
+function ArrowIcon({ flipped = false }: { flipped?: boolean }) {
   return (
-    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-      <path
-        d={
-          direction === "next"
-            ? "M16.69 28H39.31M32.04 35.27L39.31 28L31.63 20.32"
-            : "M39.31 28H16.69M23.96 20.72L16.69 28L24.36 35.68"
-        }
-        stroke={enabled ? "#ffffff" : "#b8b8b8"}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      style={flipped ? { transform: "scaleX(-1)" } : undefined}
+    >
+      <path d="M4 12h16M13 5l7 7-7 7" />
     </svg>
   );
 }
@@ -62,7 +60,7 @@ export function CaseCarousel() {
   const moduleRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [active, setActive] = useState(0);
   // Whether the track can still scroll in each direction. The arrows are
-  // orange while it can and grey once it can't (not tied to the step number:
+  // lit while it can and dim once it can't (not tied to the step number:
   // at the end of the track the last few steps share one scroll position).
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
@@ -90,15 +88,11 @@ export function CaseCarousel() {
   // The scroll position a step snaps to, clamped to what the track can reach.
   const positionOf = useCallback((index: number) => {
     const win = windowRef.current;
+    const first = moduleRefs.current[0];
     const card = moduleRefs.current[index];
-    if (!win || !card) return 0;
-    const padding =
-      parseFloat(getComputedStyle(win).scrollPaddingInlineStart) || 0;
+    if (!win || !first || !card) return 0;
     const max = win.scrollWidth - win.clientWidth;
-    const raw =
-      win.scrollLeft +
-      (card.getBoundingClientRect().left - win.getBoundingClientRect().left) -
-      padding;
+    const raw = card.offsetLeft - first.offsetLeft;
     return Math.max(0, Math.min(max, raw));
   }, []);
 
@@ -175,129 +169,92 @@ export function CaseCarousel() {
       aria-roledescription="carousel"
       aria-label="Foundation, six steps six goals"
     >
-      <div className={styles.intro}>
-        <div className={styles.editorial}>
-          <h2 className={styles.title}>
-            Foundation, <br className={styles.titleBreak} />
-            six steps six goals
-          </h2>
-          <p className={styles.introText}>
-            The design decisions at a glance. Each step shows the existing
-            screen and its purpose within the insurance application flow.
-          </p>
-        </div>
-        <div className={styles.divider} aria-hidden="true" />
+      <Halo left="20%" top="160px" width="60%" height="700px" strength={0.3} />
+      <div className="grid-container">
+        <SectionHeading align="start">
+          Foundation, <br className={styles.titleBreak} />
+          six steps six goals
+        </SectionHeading>
+        <p className={`body-text ${styles.intro}`}>
+          The design decisions at a glance. Each step shows the existing screen and its purpose
+          within the insurance application flow.
+        </p>
       </div>
 
-      <div className={styles.stage}>
-        <button
-          type="button"
-          className={styles.floatingNext}
-          aria-label="Next step"
-          onClick={() => stepBy(1)}
-        >
-          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-            <path
-              d="M19 28L25 22L19 16"
-              stroke="#000000"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
-
-        <div className={styles.window} ref={windowRef} tabIndex={0}>
-          <ol className={styles.track}>
-            {STEPS.map((step, i) => (
-              <li
-                key={step.title}
-                className={styles.module}
-                ref={(el) => {
-                  moduleRefs.current[i] = el;
-                }}
-                aria-label={`Step ${i + 1} of ${STEPS.length}`}
-              >
+      <div className={styles.window} ref={windowRef} tabIndex={0} role="group" aria-label="Steps">
+        <ol className={styles.track}>
+          {STEPS.map((step, i) => (
+            <li
+              key={step.title}
+              className={styles.module}
+              ref={(el) => {
+                moduleRefs.current[i] = el;
+              }}
+              aria-label={`Step ${i + 1} of ${STEPS.length}`}
+            >
+              <Glass className={styles.card}>
                 <div className={styles.index}>
                   <span className={styles.number}>{pad(i + 1)}</span>
-                  <span className={styles.flowLabel}>Insurance Purchase Flow</span>
-                  <span className={styles.mobileTag}>
-                    <Tag type="secondary" size="l">
-                      {`Step ${i + 1}`}
-                    </Tag>
-                  </span>
+                  <Tag type="secondary" size="m">
+                    {`Step ${i + 1}`}
+                  </Tag>
                 </div>
-                <div className={styles.body}>
-                  <div className={styles.stageBlock}>
-                    <span className={styles.desktopTag}>
-                      <Tag type="secondary" size="l">
-                        {`Step ${i + 1}`}
-                      </Tag>
-                    </span>
-                    <div className={styles.shot}>
-                      <img
-                        src={`/case-asr/step-${i + 1}.webp`}
-                        alt={`Bestaand scherm van stap ${i + 1}: ${step.title}`}
-                        className={styles.shotImg}
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
-                  <div className={styles.titleGoal}>
-                    <p className={styles.stepTitle}>
-                      <span className={styles.inlineNumber}>{pad(i + 1)}</span>{" "}
-                      {step.title}
-                    </p>
-                    <p className={styles.goal}>
-                      <span className={styles.goalLabel}>Goal:</span>
-                      {step.goal.slice("Goal:".length)}
-                    </p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+                <h3 className={styles.stepTitle}>{step.title}</h3>
+                <p className="body-text">{step.goal}</p>
+                <Image
+                  src={`/case-asr/step-${i + 1}.webp`}
+                  alt={`Bestaand scherm van stap ${i + 1}: ${step.title}`}
+                  width={924}
+                  height={724}
+                  sizes="(min-width: 1800px) 400px, 380px"
+                  className={styles.shot}
+                />
+              </Glass>
+            </li>
+          ))}
+        </ol>
+      </div>
 
-        <div className={styles.progress}>
-          <div className={styles.indicators}>
-            {STEPS.map((step, i) => (
-              <button
-                key={step.title}
-                type="button"
-                className={`${styles.indicator}${i === shown ? ` ${styles.indicatorActive}` : ""}`}
-                aria-label={`Go to step ${i + 1}: ${step.title}`}
-                aria-current={i === shown ? "step" : undefined}
-                onClick={() => goTo(i)}
-              >
-                <span className={styles.marker} />
-                <span className={styles.indicatorNumber}>{pad(i + 1)}</span>
-              </button>
-            ))}
-          </div>
-          <div className={styles.nav}>
-            <span className={styles.position} aria-live="polite">
-              {pad(shown + 1)} / {pad(STEPS.length)}
-            </span>
+      <div className={`grid-container ${styles.progress}`}>
+        <div className={styles.indicators}>
+          {STEPS.map((step, i) => (
             <button
+              key={step.title}
               type="button"
-              className={`${styles.navButton} ${styles.prev}`}
-              aria-label="Previous step"
-              disabled={!canPrev}
-              onClick={() => stepBy(-1)}
+              className={`${styles.indicator}${i === shown ? ` ${styles.indicatorActive}` : ""}`}
+              aria-label={`Go to step ${i + 1}: ${step.title}`}
+              aria-current={i === shown ? "step" : undefined}
+              onClick={() => goTo(i)}
             >
-              <ArrowIcon direction="prev" enabled={canPrev} />
+              <span className={styles.marker} />
+              {pad(i + 1)}
             </button>
-            <button
-              type="button"
-              className={`${styles.navButton} ${styles.next}`}
-              aria-label="Next step"
-              disabled={!canNext}
-              onClick={() => stepBy(1)}
-            >
-              <ArrowIcon direction="next" enabled={canNext} />
-            </button>
-          </div>
+          ))}
+        </div>
+        <div className={styles.nav}>
+          <span aria-live="polite">
+            {pad(shown + 1)} / {pad(STEPS.length)}
+          </span>
+          <button
+            type="button"
+            className={styles.navButton}
+            aria-label="Previous step"
+            disabled={!canPrev}
+            onClick={() => stepBy(-1)}
+          >
+            <PillLayers tone={canPrev ? "primary" : "secondary"} />
+            <ArrowIcon flipped />
+          </button>
+          <button
+            type="button"
+            className={styles.navButton}
+            aria-label="Next step"
+            disabled={!canNext}
+            onClick={() => stepBy(1)}
+          >
+            <PillLayers tone={canNext ? "primary" : "secondary"} />
+            <ArrowIcon />
+          </button>
         </div>
       </div>
     </section>

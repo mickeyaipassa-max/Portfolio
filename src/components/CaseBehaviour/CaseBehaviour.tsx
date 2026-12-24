@@ -1,16 +1,17 @@
 import { IconCard } from "@/components/IconCard/IconCard";
+import { CaseHeader, CasePanel } from "@/components/CasePanel/CasePanel";
 import styles from "./CaseBehaviour.module.css";
 
-/*
- * "We applied it by: …" is its own line block (12px at S/XS, the body
- * size elsewhere) after one blank line.
- */
+const APPLIED = "We applied it by:";
+
 function Description({ text, applied }: { text: string; applied: string }) {
   return (
     <>
-      {text}
-      {"\n\n"}
-      <span className={styles.applied}>{applied}</span>
+      <p>{text}</p>
+      <p className={styles.applied}>
+        <span className={styles.appliedLabel}>{APPLIED}</span>
+        {applied.slice(APPLIED.length)}
+      </p>
     </>
   );
 }
@@ -60,7 +61,7 @@ const PRINCIPLES = [
     title: "Perceived Effort",
     description: (
       <Description
-        text={"How hard it feels matters more than how many steps it takes so \nreduce the perceived effort throughout the journey."}
+        text={"How hard it feels matters more than how many steps it takes so reduce the perceived effort throughout the journey."}
         applied={"We applied it by: Smart prefill · Familiar formats · Early wins · Positive feedback"}
       />
     ),
@@ -72,21 +73,16 @@ const PRINCIPLES = [
 
 export function CaseBehaviour() {
   return (
-    <div className={styles.block}>
-      <div className={styles.header}>
-        <h2 className={styles.heading}>Designing for human behaviour</h2>
-        <p className={styles.intro}>
-          Principles gave us direction, but we also wanted to understand how
-          we could reduce effort throughout the journey. We translated
-          behavioural insights into four principles that could guide
-          concrete design decisions.
-        </p>
-      </div>
+    <CasePanel>
+      <CaseHeader
+        title="Designing for human behaviour"
+        intro="Principles gave us direction, but we also wanted to understand how we could reduce effort throughout the journey. We translated behavioural insights into four principles that could guide concrete design decisions."
+      />
       <div className={styles.cards}>
         {PRINCIPLES.map((principle) => (
-          <IconCard key={principle.title} size="l" {...principle} />
+          <IconCard key={principle.title} size="m" {...principle} />
         ))}
       </div>
-    </div>
+    </CasePanel>
   );
 }

@@ -1,338 +1,142 @@
-/*
- * About Me page — section gaps measured the same way as Home's
- * page.module.css (top/bottom edge of each section at every Figma
- * breakpoint on the "About me" page, 2240:2710). Unlike Home, the
- * gaps immediately around Hero About Me are genuinely small and
- * non-monotonic (Nav->Hero: 11/0/24/8/10/10px, Hero->My Story:
- * 11/18/32/8/10/10px at XXL/XL/L/M/S/XS) — reproduced as measured
- * rather than smoothed to a common scale, since Figma has no shared
- * token tying them together and previous "surprising" gap values
- * elsewhere in this project turned out to be real.
- *
- * My Story -> How I work matches the familiar 40/10/56/72/100/100
- * progression used everywhere else in this project.
- */
+.page {
+  display: contents;
+}
 
-.navToHero {
-  margin-top: 10px;
+.hero {
+  margin-top: 24px;
+}
+
+.story {
+  margin-top: 36px;
+}
+
+.intro {
+  max-width: 1000px;
+  margin: 20px auto 0;
+  font-size: var(--body-size);
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 36px;
+  padding-right: var(--stack);
+}
+
+.pixels {
+  margin-top: calc(var(--section-gap) + 20px);
+}
+
+@media (max-width: 599.98px) {
+  .page {
+    --section-gap: 56px;
+  }
+}
+
+@media (min-width: 600px) {
+  .hero {
+    margin-top: 28px;
+  }
+
+  .story {
+    margin-top: 40px;
+  }
+
+  .intro {
+    text-align: center;
+  }
+
+  .cards {
+    gap: 24px;
+  }
 }
 
 @media (min-width: 900px) {
-  .navToHero {
-    margin-top: 8px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .navToHero {
-    margin-top: 24px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .navToHero {
-    margin-top: 0px;
-  }
-}
-
-@media (min-width: 1800px) {
-  .navToHero {
-    margin-top: 11px;
-  }
-}
-
-.heroToMyStory {
-  margin-top: 10px;
-}
-
-@media (min-width: 900px) {
-  .heroToMyStory {
-    margin-top: 8px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .heroToMyStory {
+  .hero {
     margin-top: 32px;
   }
+
+  .story {
+    margin-top: 44px;
+  }
+
+  .intro {
+    max-width: 700px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+}
+
+/* Three narrow columns. */
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .cards {
+    --card-padding: 20px;
+    --card-title-size: 17px;
+    --body-size: 15px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero {
+    margin-top: 30px;
+  }
+
+  .story {
+    margin-top: 48px;
+  }
+
+  .intro {
+    max-width: 800px;
+  }
+
+  .cards {
+    gap: 24px;
+  }
+
+  .pixels {
+    padding-inline: 3.5%;
+  }
 }
 
 @media (min-width: 1440px) {
-  .heroToMyStory {
-    margin-top: 18px;
+  .hero {
+    margin-top: 36px;
+  }
+
+  .story {
+    margin-top: 52px;
+  }
+
+  .intro {
+    max-width: 900px;
+  }
+
+  .cards {
+    gap: 28px;
   }
 }
 
 @media (min-width: 1800px) {
-  .heroToMyStory {
-    margin-top: 11px;
+  .hero {
+    margin-top: 44px;
   }
-}
 
-.myStoryToHowItWork {
-  margin-top: 40px;
-}
-
-@media (min-width: 600px) {
-  .myStoryToHowItWork {
-    margin-top: 10px;
+  .story {
+    margin-top: 60px;
   }
-}
 
-@media (min-width: 900px) {
-  .myStoryToHowItWork {
-    margin-top: 56px;
+  .intro {
+    max-width: 1000px;
   }
-}
 
-@media (min-width: 1200px) {
-  .myStoryToHowItWork {
-    margin-top: 72px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .myStoryToHowItWork {
-    margin-top: 100px;
-  }
-}
-
-.howItWork {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-}
-
-.howItWorkIntro {
-  width: 100%;
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--color-text-primary);
-}
-
-@media (min-width: 1200px) {
-  .howItWorkIntro {
-    width: 800px;
-    max-width: 100%;
-    margin-inline: auto;
-  }
-}
-
-@media (min-width: 1440px) {
-  .howItWorkIntro {
-    width: 1000px;
-  }
-}
-
-.howItWorkGridWrap {
-  width: 100%;
-}
-
-/*
- * Orange backdrop behind the Icon Card grid, same full-bleed
- * viewport-edge technique as Home's Product Card Group backdrop
- * (page.module.css .orangeBackdrop) — see that file's own comment for
- * why 50%/100vw/-50vw is used instead of the grid-margin calc that
- * broke at in-between viewport widths.
- *
- * Top/bottom offsets are measured from the grid wrapper's own edges
- * at XXL (98px/120px) — L measured closer to 62px/73px, so these are
- * an approximation rather than a precise per-breakpoint match; this
- * is a decorative accent, not a layout-critical dimension.
- */
-.howItWorkBackdrop {
-  display: none;
-}
-
-@media (min-width: 900px) {
-  .howItWorkBackdrop {
-    display: block;
-    position: absolute;
-    z-index: -1;
-    top: 98px;
-    bottom: 120px;
-    left: 50%;
-    width: 100vw;
-    margin-left: -50vw;
-    background: var(--color-accent);
-  }
-}
-
-.howItWorkGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  width: 100%;
-
-  /*
-   * Figma's Icon Card varies its own Size variant by breakpoint — L
-   * only at XXL, M at L/XL, S at XS/S/M — rather than being genuinely
-   * responsive within a single variant (confirmed via the Plugin API:
-   * "Property 1=L" only on the 1800+ instances, "=M" on 1200-1799,
-   * "=S" below 1200). Every IconCard below is rendered once with
-   * size="l" (page.tsx) purely to select which set of tokens it reads;
-   * what actually changes per breakpoint is the value of the
-   * "-l"-suffixed tokens themselves, overridden here to match the S or
-   * M tokens below the L breakpoint. This keeps a single DOM render
-   * per card (no tripled title/description/tag text for assistive
-   * tech) and is scoped to this grid only, so it doesn't affect the
-   * Icon Card library demo or any other "l"-sized instance elsewhere.
-   */
-  --font-size-icon-card-title-l: var(--font-size-icon-card-title-s);
-  --font-size-icon-card-body-l: var(--font-size-icon-card-body-s);
-  --icon-card-body-gap-l: var(--icon-card-body-gap-s);
-  --font-size-tag-l: var(--font-size-tag-s);
-  --tag-padding-inline-l: var(--tag-padding-inline-s);
-}
-
-@media (min-width: 900px) {
-  .howItWorkGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 1200px) {
-  .howItWorkGrid {
-    --font-size-icon-card-title-l: var(--font-size-icon-card-title-m);
-    --font-size-icon-card-body-l: var(--font-size-icon-card-body-m);
-    --icon-card-body-gap-l: var(--icon-card-body-gap-m);
-    --font-size-tag-l: var(--font-size-tag-m);
-    --tag-padding-inline-l: var(--tag-padding-inline-m);
-  }
-}
-
-@media (min-width: 1800px) {
-  .howItWorkGrid {
-    /* Restores the true L tokens — needed explicitly since the
-       min-width: 1200px rule above also matches at this width. */
-    --font-size-icon-card-title-l: 20px;
-    --font-size-icon-card-body-l: 18px;
-    --icon-card-body-gap-l: 40px;
-    --font-size-tag-l: 18px;
-    --tag-padding-inline-l: 24px;
-  }
-}
-
-/*
- * How I work -> Quote -> What I bring -> Beyond the pixels -> Footer:
- * the same familiar 40/10/56/72/100/100 progression, EXCEPT
- * How I work -> Quote at S specifically, which measures 120px instead
- * of 10px — an invisible, fill-less "Rectangle 7" leftover (confirmed
- * via the Plugin API: visible but fills: []) sits between them at
- * exactly that breakpoint, the same leftover-rectangle pattern already
- * found and excluded elsewhere in this project, just wide enough here
- * to add a full extra 100px of gap rather than being a no-op.
- */
-
-.howItWorkToQuote {
-  margin-top: 40px;
-}
-
-@media (min-width: 600px) {
-  .howItWorkToQuote {
-    margin-top: 120px;
-  }
-}
-
-@media (min-width: 900px) {
-  .howItWorkToQuote {
-    margin-top: 56px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .howItWorkToQuote {
-    margin-top: 72px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .howItWorkToQuote {
-    margin-top: 100px;
-  }
-}
-
-.quoteToWhatIBring {
-  margin-top: 40px;
-}
-
-@media (min-width: 600px) {
-  .quoteToWhatIBring {
-    margin-top: 10px;
-  }
-}
-
-@media (min-width: 900px) {
-  .quoteToWhatIBring {
-    margin-top: 56px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .quoteToWhatIBring {
-    margin-top: 72px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .quoteToWhatIBring {
-    margin-top: 100px;
-  }
-}
-
-.whatIBringToPhotoTextCard {
-  margin-top: 40px;
-}
-
-@media (min-width: 600px) {
-  .whatIBringToPhotoTextCard {
-    margin-top: 10px;
-  }
-}
-
-@media (min-width: 900px) {
-  .whatIBringToPhotoTextCard {
-    margin-top: 56px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .whatIBringToPhotoTextCard {
-    margin-top: 72px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .whatIBringToPhotoTextCard {
-    margin-top: 100px;
-  }
-}
-
-.photoTextCardToFooter {
-  margin-top: 40px;
-}
-
-@media (min-width: 600px) {
-  .photoTextCardToFooter {
-    margin-top: 10px;
-  }
-}
-
-@media (min-width: 900px) {
-  .photoTextCardToFooter {
-    margin-top: 56px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .photoTextCardToFooter {
-    margin-top: 72px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .photoTextCardToFooter {
-    margin-top: 100px;
+  .cards {
+    gap: 36px;
   }
 }

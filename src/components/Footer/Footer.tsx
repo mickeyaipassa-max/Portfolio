@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Icon } from "@/components/Glass/Glass";
 import styles from "./Footer.module.css";
 
 type FooterNavKey = "latest-work" | "about-me" | "expertises" | "contact";
@@ -12,7 +13,6 @@ const FOOTER_LINKS: { key: FooterNavKey; label: string; icon: string }[] = [
 ];
 
 type FooterProps = {
-  /** Figma defines no link destinations — the caller must supply real routes. */
   hrefs: Record<FooterNavKey, string>;
 };
 
@@ -27,8 +27,8 @@ function FooterLink({
 }) {
   return (
     <a href={href} className={styles.link}>
-      <img src={icon} alt="" aria-hidden="true" className={styles.icon} />
-      <span className={styles.linkLabel}>{label}</span>
+      <Icon src={icon} size={24} className={styles.icon} />
+      {label}
     </a>
   );
 }
@@ -36,7 +36,7 @@ function FooterLink({
 function FooterLogo() {
   return (
     <Link href="/" aria-label="Home" className={styles.logo}>
-      <Image src="/nav/logo.webp" alt="" fill sizes="84px" className="object-cover" />
+      <Image src="/glass/portrait.webp" alt="" fill sizes="150px" className={styles.logoImage} />
     </Link>
   );
 }
@@ -46,20 +46,12 @@ export function Footer({ hrefs }: FooterProps) {
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.top}>
-        <FooterLogo />
-        <nav aria-label="Footer navigatie" className={styles.nav}>
-          {FOOTER_LINKS.map((item) => (
-            <FooterLink
-              key={item.key}
-              href={hrefs[item.key]}
-              label={item.label}
-              icon={item.icon}
-            />
-          ))}
-        </nav>
-      </div>
-      <div className={styles.divider} />
+      <FooterLogo />
+      <nav aria-label="Footer navigatie" className={styles.nav}>
+        {FOOTER_LINKS.map((item) => (
+          <FooterLink key={item.key} href={hrefs[item.key]} label={item.label} icon={item.icon} />
+        ))}
+      </nav>
       <p className={styles.copyright}>{copyright}</p>
     </footer>
   );

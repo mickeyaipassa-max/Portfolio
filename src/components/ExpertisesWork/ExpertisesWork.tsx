@@ -1,3 +1,5 @@
+import { Eyebrow, Glass, Halo, Icon, PillLayers, Tile } from "@/components/Glass/Glass";
+import { Tag } from "@/components/Tag/Tag";
 import styles from "./ExpertisesWork.module.css";
 
 type Metric = [value: string, label: string];
@@ -19,7 +21,7 @@ type Expertise = {
   };
 };
 
-// Copy from the Figma "Expertises" page. Only the a.s.r. case has a page of
+// Only the a.s.r. case has a page of
 // its own; the other "View case study" links have no destination yet.
 const EXPERTISES: Expertise[] = [
   {
@@ -95,48 +97,45 @@ const EXPERTISES: Expertise[] = [
   },
 ];
 
-function Icon({ name, className }: { name: string; className: string }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- 24px Feather SVGs
-    <img src={`/expertises/work/${name}.svg`} alt="" aria-hidden="true" className={className} />
-  );
-}
+const iconSrc = (name: string) => `/expertises/work/${name}.svg`;
 
 export function ExpertisesWork() {
   return (
     <section className={`grid-container ${styles.work}`} aria-label="Expertises">
+      <Halo left="20%" top="400px" width="80%" height="1200px" strength={0.26} />
       {EXPERTISES.map((e) => (
         <article key={e.number} className={styles.row}>
-          <div className={`${styles.panel} ${styles.copy}`}>
+          <Glass layers={2} glow className={styles.copy}>
             <div className={styles.head}>
               <span className={styles.number} aria-hidden="true">
                 {e.number}
               </span>
-              <span className={styles.badge}>
-                <Icon name={e.icon} className={styles.badgeIcon} />
-              </span>
+              <Tile icon={iconSrc(e.icon)} />
             </div>
-            <p className={styles.label}>{e.label}</p>
+            <Eyebrow>{e.label}</Eyebrow>
             <h2 className={styles.title}>{e.title}</h2>
-            <p className={styles.text}>{e.text}</p>
+            <p className="body-text">{e.text}</p>
             <ul className={styles.tags}>
               {e.tags.map((t) => (
-                <li key={t} className={styles.tag}>
-                  {t}
+                <li key={t}>
+                  <Tag type="secondary" size="m">
+                    {t}
+                  </Tag>
                 </li>
               ))}
             </ul>
-          </div>
+          </Glass>
 
-          <div className={`${styles.panel} ${styles.workPanel}`}>
-            <div className={styles.workTop}>
-              <p className={styles.workLabel}>SELECTED WORK</p>
+          <Glass className={styles.case}>
+            <div className={styles.caseTop}>
+              <Eyebrow>Selected work</Eyebrow>
               <a href={e.work.href} className={styles.open} aria-label={`View case study: ${e.work.title}`}>
-                <Icon name="arrow-dark" className={styles.openIcon} />
+                <PillLayers tone="secondary" />
+                <Icon src={iconSrc("arrow-dark")} size={18} />
               </a>
             </div>
-            <h3 className={styles.workTitle}>{e.work.title}</h3>
-            <p className={styles.workText}>{e.work.text}</p>
+            <h3 className={styles.caseTitle}>{e.work.title}</h3>
+            <p className="body-text">{e.work.text}</p>
             {e.work.metrics && (
               <ul className={styles.metrics}>
                 {e.work.metrics.map(([value, label]) => (
@@ -151,17 +150,17 @@ export function ExpertisesWork() {
               <ul className={styles.items}>
                 {e.work.items.map(([icon, label]) => (
                   <li key={label} className={styles.item}>
-                    <Icon name={icon} className={styles.itemIcon} />
-                    <span>{label}</span>
+                    <Icon src={iconSrc(icon)} size={20} className={styles.itemIcon} />
+                    {label}
                   </li>
                 ))}
               </ul>
             )}
             <a href={e.work.href} className={styles.link}>
               View case study
-              <Icon name="arrow-orange" className={styles.linkIcon} />
+              <Icon src={iconSrc("arrow-orange")} size={18} className={styles.itemIcon} />
             </a>
-          </div>
+          </Glass>
         </article>
       ))}
     </section>

@@ -1,0 +1,39 @@
+import Image from "next/image";
+import styles from "./SeatedPortrait.module.css";
+
+/*
+ * Mickey in the armchair, with a shadow on the wall behind and on the floor.
+ * Drawn on a 366 × 480 box. The parent positions it through CSS variables:
+ *   --unit       length of one design pixel (sets the size)
+ *   --wall-from, --wall-to   fade-in of the wall shadow, in design pixels
+ */
+export function SeatedPortrait({ className }: { className?: string }) {
+  const shadow = (name: string) => (
+    <Image src="/glass/seated.webp" alt="" width={366} height={480} sizes="128px" className={`${styles.shadow} ${name}`} />
+  );
+  return (
+    <div className={`${styles.portrait}${className ? ` ${className}` : ""}`}>
+      <div aria-hidden="true" className={styles.floorLight} />
+      <div aria-hidden="true" className={styles.wall}>
+        {shadow(styles.wallFar)}
+        {shadow(styles.wallNear)}
+      </div>
+      <div aria-hidden="true" className={styles.floor}>
+        {shadow(styles.floorShadow)}
+      </div>
+      <i aria-hidden="true" className={`${styles.contact} ${styles.contact1}`} />
+      <i aria-hidden="true" className={`${styles.contact} ${styles.contact2}`} />
+      <i aria-hidden="true" className={`${styles.contact} ${styles.contact3}`} />
+      <i aria-hidden="true" className={`${styles.contact} ${styles.contact4}`} />
+      <Image
+        src="/glass/seated.webp"
+        alt="Portret van Mickey Aipassa"
+        width={366}
+        height={480}
+        sizes="(min-width: 1800px) 580px, (min-width: 900px) 490px, 380px"
+        className={styles.photo}
+        preload
+      />
+    </div>
+  );
+}

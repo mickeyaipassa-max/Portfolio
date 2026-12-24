@@ -1,4 +1,5 @@
 import { IconCard } from "@/components/IconCard/IconCard";
+import { CaseHeader, CasePanel } from "@/components/CasePanel/CasePanel";
 import styles from "./CaseFindings.module.css";
 
 const FINDINGS = [
@@ -36,25 +37,23 @@ const FINDINGS = [
     icon: "/case-asr/icons/sliders.svg",
     title: "Hard to experiment",
     description:
-      "The technical setup made even small \nA/B tests development-heavy and slow to implement.",
+      "The technical setup made even small A/B tests development-heavy and slow to implement.",
   },
 ];
 
 export function CaseFindings() {
   return (
-    <div className={styles.block}>
-      <div className={styles.header}>
-        <h2 className={styles.heading}>What we found</h2>
-        <p className={styles.intro}>
-          The existing journeys revealed recurring issues across experience,
-          consistency, accessibility and technology.
-        </p>
-      </div>
+    <CasePanel>
+      <CaseHeader
+        title="What we found"
+        intro="The existing journeys revealed recurring issues across experience, consistency, accessibility and technology."
+        narrow
+      />
       <div className={styles.cards}>
         {FINDINGS.map((finding) => (
           <IconCard key={finding.title} size="l" {...finding} />
         ))}
       </div>
-    </div>
+    </CasePanel>
   );
 }

@@ -1,93 +1,30 @@
 /*
- * "Foundation, six steps six goals" carousel — measured from the case
- * page's carousel frames (2493:3393 XXL, 2503:2578 XL, 2503:3283 L,
- * 2503:4233 M, 2517:5367 S, 2517:5667 XS). Figma has no prototype
- * interactions for it, so the behaviour is the natural reading of the
- * controls: a horizontally scrolling, scroll-snapping track; the arrows,
- * indicators and the floating chevron jump between steps; "01 / 06" and
- * the highlighted indicator follow the current step.
- *
- * Two compositions of a module (the content is the same, the structure
- * isn't):
- * - >=900px (XXL..M): white 680x838 module; step number + "Insurance
- *   Purchase Flow" on top, then the "Step N" tag, the screenshot, and
- *   title + goal below it. The track carries a soft drop shadow.
- * - <900px (S/XS): #fcfcfc 471x670 (S) / 318x553 (XS) module; step
- *   number + "Step N" tag on top, then title, goal and the screenshot
- *   last. No shadow, and the section bleeds to the viewport edges with a
- *   24px inset.
- * One DOM structure serves both: the tag is rendered in both spots and
- * toggled, the screenshot block is re-ordered with CSS.
- *
- * The screenshots all share one crop (100% wide, 94.34% tall, 2.9% down)
- * at every breakpoint. At XXL the window itself bleeds to the viewport
- * (1800px frame) while the intro, progress and chevron stay on the grid;
- * from XL down the window is as wide as the grid, so the next module
- * peeks out on the right.
+ * A row of steps that scrolls sideways and snaps per step. The row is as wide
+ * as the viewport and starts on the page grid; the arrows, the indicators and
+ * "01 / 06" follow the current step.
  */
 
 .carousel {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
+  position: relative;
+  isolation: isolate;
 }
-
-/* ---------- Intro ---------- */
 
 .intro {
-  padding-inline: 24px;
-}
-
-.editorial {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.title {
-  font-weight: var(--font-weight-semibold);
-  font-size: 32px;
-  line-height: 1.05;
-  letter-spacing: -1.5px;
-  color: #111111;
-}
-
-.titleBreak {
-  display: inline;
-}
-
-.introText {
-  font-size: 14px;
-  line-height: 1.5;
-  color: #626262;
-}
-
-.divider {
-  display: none;
-  height: 1px;
-  background: #dedede;
-}
-
-/* ---------- Stage: window + progress ---------- */
-
-.stage {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-
-.floatingNext {
-  display: none;
+  max-width: 760px;
+  margin-top: 12px;
 }
 
 .window {
-  overflow-x: auto;
-  overflow-y: hidden;
+  --side: max(var(--grid-margin), (100% - var(--content-max-width, 9999px)) / 2);
+  position: relative;
+  overflow: auto hidden;
+  scroll-padding-inline: var(--side);
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 24px;
   scrollbar-width: none;
+}
+
+.window:focus-visible {
+  outline-offset: -4px;
 }
 
 .window::-webkit-scrollbar {
@@ -95,132 +32,72 @@
 }
 
 .track {
+  --edge: max(var(--grid-margin), (100vw - var(--content-max-width, 9999px)) / 2);
+  position: relative;
   display: flex;
-  gap: 8px;
+  gap: var(--card-gap);
   width: max-content;
-  margin: 0;
-  padding: 0 0 0 24px;
+  min-width: 100%;
+  padding-block: 32px 48px;
   list-style: none;
 }
 
-/* ---------- Module (mobile composition) ---------- */
+/* The margins at both ends are part of the scrolled row. */
+.track::before,
+.track::after {
+  content: "";
+  flex: none;
+  width: calc(var(--edge) - var(--card-gap));
+}
 
 .module {
-  display: flex;
   flex: none;
-  flex-direction: column;
-  width: 318px;
-  height: 553px;
-  overflow: hidden;
-  background: #fcfcfc;
-  border-radius: 16px;
+  width: 290px;
   scroll-snap-align: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--card-padding);
 }
 
 .index {
   display: flex;
-  flex: none;
   align-items: center;
   justify-content: space-between;
-  height: 88px;
-  padding: 24px 32px 0;
 }
 
 .number {
-  font-weight: 700;
-  font-size: 32px;
+  font-weight: var(--font-weight-bold);
+  font-size: 38px;
   line-height: 1;
-  letter-spacing: -3px;
-  color: var(--color-accent);
-}
-
-.flowLabel {
-  display: none;
-  font-size: 16px;
-  line-height: normal;
-  color: #626262;
-}
-
-.mobileTag {
-  display: inline-flex;
-  --font-size-tag-l: 16px;
-}
-
-.desktopTag {
-  display: none;
-}
-
-.body {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 0;
-  padding: 32px 16px;
-}
-
-.stageBlock {
-  display: contents;
-}
-
-.shot {
-  position: relative;
-  order: 2;
-  flex: 1 1 0;
-  width: 100%;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.shotImg {
-  position: absolute;
-  top: 2.9%;
-  left: 0;
-  width: 100%;
-  height: 94.34%;
-  max-width: none;
-}
-
-.titleGoal {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  order: 1;
-  width: 100%;
+  letter-spacing: -1px;
+  color: var(--color-number);
 }
 
 .stepTitle {
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 1.1;
-  letter-spacing: -1px;
-  color: #000000;
+  margin-block: 18px 8px;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--card-title-size);
+  line-height: 1.4;
+  letter-spacing: -0.2px;
 }
 
-.goal {
-  font-size: 14px;
-  line-height: 1.5;
-  color: #626262;
+.shot {
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+  padding-top: 18px;
+  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.5));
 }
-
-/* The inline step number in the title and the "Goal:" label only get their
-   own look at L/XL; everywhere else the title and goal read as plain text. */
-.inlineNumber {
-  display: none;
-}
-
-.goalLabel {
-  color: inherit;
-}
-
-/* ---------- Progress ---------- */
 
 .progress {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 20px;
-  padding-inline: 24px;
+  align-items: center;
 }
 
 .indicators {
@@ -233,550 +110,140 @@
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
-  gap: 10px;
-  padding: 0;
+  gap: 8px;
+  padding: 12px 0 6px;
+  font-family: inherit;
+  font-weight: var(--font-weight-semibold);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+  color: var(--color-placeholder);
   background: none;
   border: 0;
   cursor: pointer;
-  font: inherit;
 }
 
 .marker {
-  width: 100%;
+  display: block;
   height: 3px;
-  background: #dedede;
-  border-radius: 90px;
+  background: rgba(190, 186, 220, 0.24);
+  border-radius: 3px;
 }
 
-.indicatorNumber {
-  width: 100%;
-  font-size: 14px;
-  line-height: normal;
-  text-align: center;
-  color: #626262;
+.indicatorActive {
+  color: var(--color-accent);
 }
 
 .indicatorActive .marker {
-  background: var(--color-accent);
-}
-
-.indicatorActive .indicatorNumber {
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-accent);
+  background: linear-gradient(90deg, #6f8cff, #a35cff);
+  box-shadow: 0 0 10px rgba(134, 98, 255, 0.8);
 }
 
 .nav {
   display: flex;
+  gap: 18px;
   align-items: center;
-  gap: 16px;
-  min-height: 79px;
-}
-
-.position {
+  font-weight: var(--font-weight-medium);
   font-size: 16px;
-  line-height: normal;
-  color: #626262;
 }
 
 .navButton {
-  display: inline-flex;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  flex: none;
-  width: 56px;
-  height: 56px;
-  padding: 0;
+  width: 54px;
+  height: 54px;
+  color: #ffffff;
+  background: none;
   border: 0;
   border-radius: 50%;
   cursor: pointer;
 }
 
 .navButton:disabled {
+  color: #8f8ba6;
   cursor: default;
 }
 
-/* Both arrows are orange while there is more to scroll in their direction
-   and grey (#f5f5f5, grey arrow) once the track can't go any further. The
-   colours are background-color (not the shorthand) so the L/XL circle clip
-   below is never reset. */
-.navButton {
-  background-color: #f5f5f5;
-  transition: background-color 0.15s;
-}
-
-.navButton:enabled {
-  background-color: var(--color-accent);
-}
-
 .navButton:enabled:hover {
-  background-color: var(--color-accent-hover);
+  filter: brightness(1.12);
 }
-
-.navButton:enabled:active {
-  background-color: var(--color-accent-pressed);
-}
-
-/* ---------- S: wider modules, bigger number ---------- */
 
 @media (min-width: 600px) {
-  .track {
-    gap: 16px;
-  }
-
   .module {
-    width: 471px;
-    height: 670px;
+    width: 440px;
   }
 
   .number {
-    font-size: 64px;
-  }
-
-  .stepTitle {
-    font-size: 32px;
-  }
-
-  .goal {
-    font-size: 16px;
-  }
-
-  .indicators {
-    width: auto;
-  }
-
-  .indicator {
-    flex: none;
-    width: 72px;
+    font-size: 44px;
   }
 }
 
-/* ---------- M and up: the desktop composition ---------- */
-
 @media (min-width: 900px) {
-  .carousel {
-    gap: 32px;
-    width: 100%;
-    margin-inline: 0;
-  }
-
-  .intro {
-    padding-inline: 0;
-  }
-
-  .editorial {
-    flex-direction: row;
-    align-items: flex-end;
-    gap: 40px;
-  }
-
-  .introText {
-    flex: 1 1 0;
-    min-width: 0;
-    font-size: 14px;
-  }
-
-  .divider {
-    display: block;
-    margin-top: 24px;
-  }
-
-  .stage {
-    gap: 24px;
-  }
-
-  .window {
-    padding-inline: 0;
-    scroll-padding-inline: 8px;
-  }
-
   .track {
-    gap: 24px;
-    padding: 8px;
-    filter: drop-shadow(0 0 6.45px rgba(0, 0, 0, 0.15));
+    padding-top: 40px;
   }
 
   .module {
-    width: 680px;
-    height: 838px;
-    background: var(--color-background);
+    width: 420px;
   }
 
   .number {
-    font-size: 64px;
-  }
-
-  .flowLabel {
-    display: block;
-  }
-
-  .mobileTag {
-    display: none;
-  }
-
-  .desktopTag {
-    display: inline-flex;
-  }
-
-  .body {
-    align-items: center;
-    gap: 24px;
-    padding: 32px;
-  }
-
-  .stageBlock {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-    min-height: 0;
-  }
-
-  .shot {
-    order: 0;
-  }
-
-  .titleGoal {
-    order: 0;
-  }
-
-  .goal {
-    font-size: 18px;
+    font-size: 48px;
   }
 
   .progress {
     flex-direction: row;
     justify-content: space-between;
-    min-height: 48px;
-    padding-inline: 0;
   }
 
   .indicators {
+    gap: 14px;
     width: auto;
   }
 
-  .nav {
-    min-height: 0;
-  }
-
-  .navButton {
-    width: 34px;
-    height: 34px;
-  }
-
-  .navButton svg {
-    width: 34px;
-    height: 34px;
+  .indicator {
+    flex: 0 0 58px;
   }
 }
 
 @media (min-width: 1200px) {
-  .nav {
-    min-height: 79px;
-  }
-
-  .introText {
-    flex: 1 1 0;
-    font-size: 16px;
-  }
-
-  .title {
-    flex: none;
-    width: 600px;
-    font-size: 40px;
-  }
-
   .titleBreak {
     display: none;
   }
 
-  .progress {
-    min-height: 79px;
-  }
-
-  .navButton,
-  .navButton svg {
-    width: 56px;
-    height: 56px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .editorial {
-    gap: 40px;
-  }
-
-  .title {
-    flex: 1 1 0;
-    width: auto;
-  }
-
-  .introText {
-    flex: none;
-    width: 560px;
-  }
-}
-
-@media (min-width: 1200px) {
-  /*
-   * L, XL and XXL share the newer carousel (Figma 2560:6261 XL, 2560:6204
-   * XXL, "before first swipe"); they only differ in the grid (1000/1200/1600px)
-   * and, at XXL, the text size. There is no separate L frame: it takes the XL
-   * design on its 1000px grid.
-   * It reuses the S/XS module composition at a larger size instead of the
-   * 680x838 desktop module: 471x670 #fcfcfc cards on a 16px gap, no shadow,
-   * number + "Step N" tag on top, then title, goal and the screenshot last.
-   * The intro is stacked (title, then the text full width, no rule), and the
-   * floating chevron is gone. The window starts on the 1600px grid at the
-   * left and runs off the viewport on the right; modules snap to the grid's
-   * left edge, so after the first step the first card slides out to the left.
-   */
-  .carousel {
-    gap: 30px;
-  }
-
-  .editorial {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  /* The Figma texts of this carousel are rendered without tracking (their
-     boxes measure as natural widths), so the negative letter-spacing used at
-     the smaller sizes is dropped here. */
-  .title {
-    flex: none;
-    width: auto;
-    letter-spacing: 0;
-  }
-
-  .introText {
-    flex: none;
-    width: 100%;
-    font-size: 16px;
-  }
-
-  .divider {
-    display: none;
-  }
-
-  .stage {
-    position: relative;
-    gap: 30px;
-  }
-
-  .window {
-    --inset: calc((100vw - 1000px) / 2);
-    width: calc(100vw - var(--inset));
-    padding-inline: 0;
-    scroll-padding-inline: 0;
-  }
-
-  /* Trailing space the width of the window minus one card, so the last card
-     can also snap to the grid's left edge and each of the six steps (and the
-     indicators and counter under them) has its own scroll position. */
-  .track {
-    --card-width: 470.83px;
-    gap: 16px;
-    padding: 0 max(0px, calc(100% - var(--card-width))) 0 0;
-    filter: none;
-  }
-
   .module {
-    width: 470.83px;
-    height: 670px;
-    background: #fcfcfc;
-  }
-
-  .flowLabel {
-    display: none;
-  }
-
-  .mobileTag {
-    display: inline-flex;
-  }
-
-  .desktopTag {
-    display: none;
-  }
-
-  .body {
-    align-items: stretch;
-    gap: 12px;
-    padding: 32px 16px;
-  }
-
-  .stageBlock {
-    display: contents;
-  }
-
-  .shot {
-    order: 2;
-    flex: none;
-    height: 387px;
-  }
-
-  .titleGoal {
-    order: 1;
+    width: 360px;
   }
 
   .number {
-    letter-spacing: 0;
-  }
-
-  .stepTitle {
-    font-size: 32px;
-    letter-spacing: 0;
-  }
-
-  .goal {
-    font-size: 16px;
-    /* Figma's goal box is two lines tall even for the one-line goal of step
-       3 (it ends in a line break), so the screenshots line up across cards. */
-    min-height: 48px;
-  }
-
-  .indicatorNumber {
-    text-align: left;
-  }
-
-  /* Figma's arrow buttons are 79.2px boxes around a centred 56px circle
-     (gap 16px between boxes), which is why the pair ends 11.6px short of the
-     grid's right edge. */
-  .nav {
-    min-height: 79.2px;
-  }
-
-  .navButton {
-    width: 79.2px;
-    height: 79.2px;
-    padding: 11.6px;
-    background-clip: content-box;
-  }
-
-  .floatingNext {
-    display: none;
+    font-size: 44px;
   }
 }
 
-/*
- * L and XL (1200-1799px): the updated carousel (Figma 2560:6262, XL). 400px
- * cards that are as tall as the tallest one (step 5's four-line goal) with the
- * number inline in the title; the arrows are not in the progress row but float
- * over the cards at fixed positions on the grid (the previous one on the
- * grid's left edge, the next one just right of its right edge), centred
- * vertically on the cards, with a soft shadow. XXL keeps the layout above.
- */
-@media (min-width: 1200px) and (max-width: 1799px) {
-  .track {
-    --card-width: 400px;
-  }
-
-  /* 400px cards with a 0.5px border, as tall as the tallest one (step 5 has a
-     four-line goal): padding 24/16, then "01 Jouw situatie" centred, the
-     screenshot at 224x198 and the goal centred below it. The header with the
-     big number and the tag is gone; the number sits in the title instead. */
+@media (min-width: 1440px) {
   .module {
     width: 400px;
-    height: auto;
-    /* drawn as an inset shadow so the 0.5px outline takes no layout space,
-       like Figma's stroke (the card stays exactly 392px tall) */
-    box-shadow: inset 0 0 0 0.5px #d2d2d2;
   }
 
-  .index {
-    display: none;
-  }
-
-  .body {
-    flex: none;
-    min-height: auto;
-    align-items: center;
-    gap: 12px;
-    padding: 24px 16px;
-  }
-
-  .titleGoal {
-    display: contents;
-  }
-
-  .stepTitle {
-    order: 0;
-    width: 100%;
-    font-size: 24px;
-    line-height: 26px;
-    text-align: center;
-  }
-
-  .inlineNumber {
-    display: inline;
-    color: var(--color-accent);
-  }
-
-  .shot {
-    order: 1;
-    flex: none;
-    width: 224px;
-    height: 198px;
-  }
-
-  .goal {
-    order: 2;
-    width: 100%;
-    min-height: 0;
-    text-align: center;
-  }
-
-  .goalLabel {
-    color: #000000;
-  }
-
-  .progress {
-    min-height: 30px;
-  }
-
-  .nav {
-    min-height: 0;
-  }
-
-  /* The arrows float over the cards at fixed positions on the grid, centred
-     vertically on the 392px-tall cards (196px - half the 79.2px box). */
-  .navButton {
-    position: absolute;
-    top: 156.4px;
-    z-index: 1;
-    filter: drop-shadow(0 0 12.9px rgba(0, 0, 0, 0.15));
-  }
-
-  .prev {
-    left: -38px;
-  }
-
-  .next {
-    left: calc(100% - 7.2px);
+  .number {
+    font-size: 48px;
   }
 }
 
-/* XL: 1200px grid. */
-@media (min-width: 1440px) {
-  .window {
-    --inset: calc((100vw - 1200px) / 2);
-  }
-}
-
-/* XXL: 1600px grid, 18px intro and goal text. */
 @media (min-width: 1800px) {
-  .introText {
-    font-size: 18px;
+  .module {
+    width: 460px;
   }
 
-  .window {
-    --inset: max(100px, calc((100vw - 1600px) / 2));
+  .number {
+    font-size: 56px;
   }
 
-  .goal {
-    font-size: 18px;
-    min-height: 54px;
+  .indicator {
+    flex-basis: 76px;
   }
 }

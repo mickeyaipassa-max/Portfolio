@@ -1,6 +1,14 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
 import { Card } from "@/components/Card/Card";
+import { CaseHeader, CasePanel } from "@/components/CasePanel/CasePanel";
+import { ResultCard, ResultsSection } from "@/components/CaseResults/CaseResults";
+import { Eyebrow, Glass, Halo } from "@/components/Glass/Glass";
+import { Relief } from "@/components/Glass/Relief";
 import { IconCard } from "@/components/IconCard/IconCard";
+import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { Tag } from "@/components/Tag/Tag";
+import { ToggleCard } from "./ToggleCard";
 import styles from "./AiSections.module.css";
 
 const ICONS = "/ai-workflow";
@@ -9,68 +17,71 @@ const ICONS = "/ai-workflow";
 
 export function AiHero() {
   return (
-    <div className={styles.hero}>
+    <header className={styles.hero}>
+      <Halo left="35%" top="-40px" width="70%" height="800px" strength={0.34} />
+      <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
       <div className={styles.heroText}>
-        <div className={styles.heroTitleBlock}>
-          <p className={styles.heroEyebrow}>Introducing an</p>
-          <h1 className={styles.heroTitle}>AI-powered UX workflow</h1>
-        </div>
+        <p className={styles.heroEyebrow}>Introducing an</p>
+        <h1 className={styles.heroTitle} aria-label="AI-powered UX workflow">
+          <Relief name="ai-powered-ux" alt="" eager />
+          <Relief name="workflow" alt="" eager />
+        </h1>
         <p className={styles.heroSubtitle}>
-          How I introduced AI into our UX process at a.s.r. to close the gap
-          between research, design and development, so simple changes go live
-          within a week instead of months.
+          How I introduced AI into our UX process at a.s.r. to close the gap between research,
+          design and development, so simple changes go live within a week instead of months.
         </p>
       </div>
       <div className={styles.heroMedia}>
-        <div className={styles.heroImage}>
-          <img
-            src={`${ICONS}/ai-robot.webp`}
-            alt="The a.s.r. robot mascot working on a laptop that shows code"
-            width={1024}
-            height={891}
-            className={styles.heroRobot}
-          />
-        </div>
+        <Image
+          src={`${ICONS}/ai-robot.webp`}
+          alt="The a.s.r. robot mascot working on a laptop that shows code"
+          width={1024}
+          height={891}
+          sizes="(min-width: 1800px) 620px, (min-width: 1440px) 470px, 440px"
+          className={styles.heroRobot}
+          preload
+        />
       </div>
-    </div>
+    </header>
   );
 }
 
 /* ───────── Meta row ───────── */
 
-function MetaCard({ title, children }: { title: string; children: React.ReactNode }) {
+function MetaCard({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
-    <div className={styles.metaCard}>
+    <Glass className={styles.metaCard}>
       <p className={styles.metaTitle}>{title}</p>
-      <p className={styles.metaText}>{children}</p>
-    </div>
-  );
-}
-
-function MetaFigure({ title, label }: { title: string; label: string }) {
-  return (
-    <div className={styles.metaCard}>
-      <p className={styles.metaTitle}>
-        <span className={styles.metaTitleAccent}>{title}</span> {label}
-      </p>
-      <p className={styles.metaFigureDetail}>Updates and A/B test wins to production</p>
-    </div>
+      <p className={`body-text ${styles.metaText}`}>{children}</p>
+    </Glass>
   );
 }
 
 export function AiMeta() {
   return (
-    <div className={styles.meta}>
-      <div className={styles.metaInfo}>
-        <MetaCard title="Role">Senior Product Designer</MetaCard>
-        <MetaCard title="Scope">AI · UX · Design System · Workflow</MetaCard>
-        <MetaCard title="Organisation">a.s.r. Nederland</MetaCard>
-      </div>
-      <div className={styles.metaBeforeNow}>
-        <MetaFigure title="Before" label="months to ship" />
-        <MetaFigure title="Now" label="within a week to ship" />
-      </div>
-    </div>
+    <section aria-label="Facts" className={styles.meta}>
+      <MetaCard title="Role">Senior Product Designer</MetaCard>
+      <MetaCard title="Scope">AI · UX · Design System · Workflow</MetaCard>
+      <MetaCard title="Organisation">a.s.r. Nederland</MetaCard>
+      <MetaCard
+        title={
+          <>
+            <span className={styles.accent}>Before</span> months to ship
+          </>
+        }
+      >
+        Updates and A/B test wins to production
+      </MetaCard>
+      <MetaCard
+        title={
+          <>
+            <span className={styles.accent}>Now</span> within a week to ship
+          </>
+        }
+      >
+        Updates and A/B test wins to production
+      </MetaCard>
+    </section>
   );
 }
 
@@ -78,38 +89,35 @@ export function AiMeta() {
 
 export function AiChallenge() {
   return (
-    <div className={styles.challenge}>
-      <div className={styles.challengeText}>
-        <h2 className={styles.h2}>The challenge</h2>
+    <CasePanel className={styles.challenge}>
+      <div>
+        <SectionHeading align="start">The challenge</SectionHeading>
         <p className={styles.challengeSub}>Months of waiting for simple changes</p>
-        <div className={styles.challengeBody}>
-          <p>
-            Simple component updates and successful A/B tests took months to
-            reach production. The wait wasn&rsquo;t caused by complexity, but
-            by the number of steps and handovers between UX and development.
+        <div className={`body-text ${styles.challengeBody}`}>
+          <p className={styles.challengeLead}>
+            Simple component updates and successful A/B tests took months to reach production. The
+            wait wasn&rsquo;t caused by complexity, but by the number of steps and handovers between
+            UX and development.
           </p>
           <p>
-            Every step in the process is skilled craft work, but the friction
-            sits in the transitions: many intermediate products to deliver one
-            product, with each handover adding interpretation, rework and
-            waiting time.
+            Every step in the process is skilled craft work, but the friction sits in the
+            transitions: many intermediate products to deliver one product, with each handover adding
+            interpretation, rework and waiting time.
           </p>
           <p>
-            I saw an opportunity to rethink how UX and frontend work together,
-            with AI as a tool: a way of working where UX can build and validate
-            directly, while frontend keeps control of what goes to production.
+            I saw an opportunity to rethink how UX and frontend work together, with AI as a tool: a
+            way of working where UX can build and validate directly, while frontend keeps control of
+            what goes to production.
           </p>
         </div>
       </div>
-      <div className={styles.challengeGoal}>
-        <IconCard
-          size="l"
-          icon={`${ICONS}/flag.svg`}
-          title="The goal was clear"
-          description="Shorten the path from customer problem to a working, testable product, without replacing developers. UX builds and delivers, frontend reviews and decides."
-        />
-      </div>
-    </div>
+      <IconCard
+        size="l"
+        icon={`${ICONS}/flag.svg`}
+        title="The goal was clear"
+        description="Shorten the path from customer problem to a working, testable product, without replacing developers. UX builds and delivers, frontend reviews and decides."
+      />
+    </CasePanel>
   );
 }
 
@@ -120,34 +128,47 @@ const CHAIN = ["Research", "UX", "Figma", "Handoff", "Frontend", "Test", "Produc
 export function AiProcess() {
   return (
     <div className={styles.process}>
-      <div className={styles.processCard}>
-        <p className={styles.processLabel}>Today&rsquo;s process</p>
+      <Halo left="0%" top="-40px" width="70%" height="460px" strength={0.28} />
+      <Glass layers={2} glow className={styles.processCard}>
+        <Eyebrow as="h3">Today&rsquo;s process</Eyebrow>
         <ol className={styles.chain}>
           {CHAIN.map((step, i) => (
             <li key={step} className={styles.chainItem}>
-              <span className={styles.chip}>{step}</span>
+              <Tag type="secondary" size="l">
+                {step}
+              </Tag>
               {i < CHAIN.length - 1 && (
-                <span className={styles.arrow} aria-hidden="true">
-                  →
-                </span>
+                <svg
+                  aria-hidden="true"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={styles.arrow}
+                >
+                  <path d="M4 12h16M14 6l6 6-6 6" />
+                </svg>
               )}
             </li>
           ))}
         </ol>
-      </div>
+      </Glass>
       <div className={styles.processText}>
-        <h2 className={styles.h2}>Understanding today&rsquo;s process</h2>
-        <p className={styles.body}>
-          To get one product live, a change travels through seven steps, from
-          research to product. Each step is skilled craft work. The friction
-          sits in the handovers between them.
+        <SectionHeading align="start">Understanding today&rsquo;s process</SectionHeading>
+        <p className="body-text">
+          To get one product live, a change travels through seven steps, from research to product.
+          Each step is skilled craft work. The friction sits in the handovers between them.
         </p>
       </div>
     </div>
   );
 }
 
-/* ───────── Friction (orange) ───────── */
+/* ───────── Friction ───────── */
 
 const FRICTION = [
   {
@@ -184,14 +205,12 @@ const FRICTION = [
 
 export function AiFriction() {
   return (
-    <div className={styles.friction}>
-      <div className={styles.frictionHead}>
-        <h2 className={styles.h2}>Where simple changes slowed down</h2>
-        <p className={styles.body}>
-          Six points of friction between an idea and a live implementation.
-        </p>
-      </div>
-      <div className={styles.frictionGrid}>
+    <CasePanel>
+      <CaseHeader
+        title="Where simple changes slowed down"
+        intro="Six points of friction between an idea and a live implementation."
+      />
+      <div className={`${styles.cards} ${styles.threeColumns}`}>
         {FRICTION.map(({ icon, title, description }) => (
           <IconCard
             key={title}
@@ -202,7 +221,7 @@ export function AiFriction() {
           />
         ))}
       </div>
-    </div>
+    </CasePanel>
   );
 }
 
@@ -211,10 +230,11 @@ export function AiFriction() {
 export function AiQuote() {
   return (
     <figure className={styles.quote}>
-      <figcaption className={styles.kicker}>What we concluded</figcaption>
+      <Halo left="10%" top="-60px" width="80%" height="420px" strength={0.32} />
+      <Eyebrow as="figcaption">What we concluded</Eyebrow>
       <blockquote className={styles.quoteText}>
-        &ldquo;Each discipline delivers quality. The real gain is in between
-        the steps.&rdquo;
+        &ldquo;Each discipline delivers quality. The real gain is{" "}
+        <span className={styles.accent}>in between the steps.</span>&rdquo;
       </blockquote>
     </figure>
   );
@@ -247,16 +267,14 @@ const PHASES = [
 
 export function AiLoop() {
   return (
-    <div className={styles.loop}>
-      <h2 className={`${styles.h2} ${styles.loopTitle}`}>
-        From a linear process to one continuous loop
-      </h2>
-      <div className={styles.loopGrid}>
+    <>
+      <CaseHeader title="From a linear process to one continuous loop" />
+      <div className={`${styles.cards} ${styles.fourColumns}`}>
         {PHASES.map((phase) => (
-          <Card key={phase.tag} size="l" fill {...phase} />
+          <Card key={phase.tag} size="m" fill {...phase} />
         ))}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -269,51 +287,31 @@ const TRIED_CHIPS = [
   "Review package ready",
 ];
 
-function ToggleCardMock({ on }: { on: boolean }) {
-  return (
-    <div className={`${styles.toggleCard}${on ? ` ${styles.toggleCardOn}` : ""}`}>
-      <span className={styles.toggleIcon}>
-        <img src={`${ICONS}/home.svg`} alt="" aria-hidden="true" />
-      </span>
-      <div className={styles.toggleText}>
-        <p className={styles.toggleTitle}>Opstalverzekering</p>
-        <p className={styles.toggleDesc}>
-          Verzeker je woning voor bijvoorbeeld brand, storm of inbraak.
-        </p>
-        <p className={styles.toggleLink}>Meer informatie</p>
-      </div>
-      <img
-        src={`${ICONS}/${on ? "toggle-on" : "toggle-off"}.svg`}
-        alt={on ? "Toggle on" : "Toggle off"}
-        className={styles.toggleSwitch}
-      />
-    </div>
-  );
-}
-
 export function AiTried() {
   return (
     <div className={styles.tried}>
+      <Halo left="35%" top="-40px" width="70%" height="560px" strength={0.28} />
       <div className={styles.triedText}>
-        <p className={styles.kicker}>What was already there</p>
-        <h2 className={styles.h2}>We already tried it</h2>
-        <p className={styles.body}>
-          A Toggle Card, built from UX with Claude Code on a local copy of the
-          a.s.r. Design System.
+        <Eyebrow>What was already there</Eyebrow>
+        <SectionHeading align="start">We already tried it</SectionHeading>
+        <p className={`body-text ${styles.triedIntro}`}>
+          A Toggle Card, built from UX with Claude Code on a local copy of the a.s.r. Design System.
         </p>
         <p className={styles.realised}>Realised locally</p>
         <ul className={styles.chips}>
           {TRIED_CHIPS.map((chip) => (
-            <li key={chip} className={styles.greenChip}>
-              {chip}
+            <li key={chip}>
+              <Tag type="secondary" size="l">
+                {chip}
+              </Tag>
             </li>
           ))}
         </ul>
       </div>
-      <div className={styles.mock}>
-        <ToggleCardMock on={false} />
-        <ToggleCardMock on />
-      </div>
+      <Glass layers={2} glow className={styles.mock}>
+        <ToggleCard on={false} />
+        <ToggleCard on outline="brand" />
+      </Glass>
     </div>
   );
 }
@@ -330,37 +328,38 @@ const RULES = [
 
 export function AiRules() {
   return (
-    <div className={styles.rules}>
+    <>
+      <Halo left="10%" top="40px" width="80%" height="600px" strength={0.28} />
       <div className={styles.rulesHead}>
-        <div className={styles.rulesHeadRow}>
-          <h2 className={styles.h2}>Frontend keeps control</h2>
-          <p className={styles.rulesIntro}>
-            UX builds and delivers. Frontend reviews and decides. We read, dev
-            writes.
-          </p>
-        </div>
-        <div className={styles.divider} />
-      </div>
-      <ol className={styles.rulesGrid}>
-        {RULES.map(({ who, title, text }, i) => (
-          <li key={title} className={styles.rule}>
-            <div className={styles.ruleTop}>
-              <span className={styles.ruleNum}>{String(i + 1).padStart(2, "0")}</span>
-              <span className={styles.ruleTag}>{who}</span>
-            </div>
-            <p className={styles.ruleTitle}>{title}</p>
-            <p className={styles.ruleText}>{text}</p>
-          </li>
-        ))}
-      </ol>
-      <div className={styles.startingPoint}>
-        <p className={styles.startingLabel}>STARTING POINT</p>
-        <p className={styles.startingText}>
-          We don&rsquo;t replace developers. We investigate how to make better
-          use of each other&rsquo;s expertise.
+        <SectionHeading align="start">Frontend keeps control</SectionHeading>
+        <p className="body-text">
+          UX builds and delivers. Frontend reviews and decides. We read, dev writes.
         </p>
       </div>
-    </div>
+      <ol className={styles.rules}>
+        {RULES.map(({ who, title, text }, i) => (
+          <Glass key={title} as="li" className={styles.rule}>
+            <div className={styles.ruleTop}>
+              <span className={styles.ruleNumber} aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <Tag type="secondary" size="m">
+                {who}
+              </Tag>
+            </div>
+            <h3 className={styles.ruleTitle}>{title}</h3>
+            <p className="body-text">{text}</p>
+          </Glass>
+        ))}
+      </ol>
+      <Glass className={styles.starting}>
+        <p className={styles.startingLabel}>STARTING POINT</p>
+        <p className={styles.startingText}>
+          We don&rsquo;t replace developers. We investigate how to make better use of each
+          other&rsquo;s expertise.
+        </p>
+      </Glass>
+    </>
   );
 }
 
@@ -395,14 +394,12 @@ const OUTCOMES = [
 
 export function AiOutcomes() {
   return (
-    <div className={styles.outcomes}>
-      <div className={styles.sectionHead}>
-        <h2 className={styles.h2}>What this way of working changes</h2>
-        <p className={styles.body}>
-          Four outcomes this way of working is built to deliver for a.s.r.
-        </p>
-      </div>
-      <div className={styles.outcomesGrid}>
+    <CasePanel>
+      <CaseHeader
+        title="What this way of working changes"
+        intro="Four outcomes this way of working is built to deliver for a.s.r."
+      />
+      <div className={styles.cards}>
         {OUTCOMES.map(({ icon, title, description }) => (
           <IconCard
             key={title}
@@ -413,65 +410,34 @@ export function AiOutcomes() {
           />
         ))}
       </div>
-    </div>
+    </CasePanel>
   );
 }
 
 /* ───────── Results ───────── */
 
-function ResultCard({
-  icon,
-  label,
-  figure,
-  text,
-}: {
-  icon: string;
-  label: string;
-  figure: string;
-  text: string;
-}) {
-  return (
-    <div className={styles.resultCard}>
-      <img src={`${ICONS}/${icon}.svg`} alt="" aria-hidden="true" className={styles.resultIcon} />
-      <p className={styles.resultLabel}>{label}</p>
-      <div className={styles.resultBody}>
-        <p className={styles.resultLine}>
-          <span className={styles.resultFigure}>{figure}</span>
-          <span className={styles.resultUnit}>{"   to ship"}</span>
-        </p>
-        <p className={styles.resultText}>{text}</p>
-      </div>
-    </div>
-  );
-}
-
 export function AiResults() {
   return (
     <div className={styles.results}>
-      <div className={styles.resultsHead}>
-        <Tag type="primary" size="l">
-          RESULTS
-        </Tag>
-        <h2 className={styles.h2}>From months to a week</h2>
-        <p className={styles.resultsIntro}>
-          Simple component updates and successful A/B tests used to take months
-          to go live. Now they can be implemented within a week.
-        </p>
-      </div>
-      <div className={styles.resultsGrid}>
+      <ResultsSection
+        title="From months to a week"
+        intro="Simple component updates and successful A/B tests used to take months to go live. Now they can be implemented within a week."
+      >
         <ResultCard
-          icon="users"
-          label="Before"
+          icon={`${ICONS}/users.svg`}
+          title="Before"
           figure="Months"
-          text="Simple component updates and successful A/B tests took months to go live."
+          label="to ship"
+          description="Simple component updates and successful A/B tests took months to go live."
         />
         <ResultCard
-          icon="performance"
-          label="Now"
+          icon={`${ICONS}/performance.svg`}
+          title="Now"
           figure="Within a week"
-          text="The same changes can now be implemented within a week."
+          label="to ship"
+          description="The same changes can now be implemented within a week."
         />
-      </div>
+      </ResultsSection>
     </div>
   );
 }

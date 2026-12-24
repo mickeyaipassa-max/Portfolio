@@ -53,49 +53,47 @@ export default function AiWorkflow() {
         <AiMeta />
       </div>
 
-      <div className={`grid-container ${styles.section}`}>
+      <div className="grid-container section">
         <AiChallenge />
       </div>
 
-      <div className={`grid-container ${styles.section}`}>
+      <div className="grid-container section">
         <AiProcess />
       </div>
 
-      <div className={`grid-container ${styles.section}`}>
+      <div className="grid-container section">
         <AiFriction />
       </div>
 
-      <div className={`grid-container ${styles.section}`}>
+      <div className="grid-container section">
         <AiQuote />
       </div>
 
-      <div className={`grid-container ${styles.section}`}>
+      <div className="grid-container section">
         <AiLoop />
       </div>
 
-      <div className={`grid-container ${styles.section}`}>
+      <div className="grid-container section">
         <HowItWorks />
       </div>
 
-      <div className={`grid-container ${styles.section}`}>
+      <div className="grid-container section">
         <AiTried />
       </div>
 
-      <div className={`grid-container ${styles.section}`}>
+      <div className="grid-container section">
         <AiRules />
       </div>
 
-      <div className={`grid-container ${styles.section}`}>
+      <div className="grid-container section">
         <AiOutcomes />
       </div>
 
-      <div className={`grid-container ${styles.section}`}>
+      <div className="grid-container section">
         <AiResults />
       </div>
 
-      <div className={`grid-container ${styles.section}`}>
-        <Footer hrefs={NAV_HREFS} />
-      </div>
+      <Footer hrefs={NAV_HREFS} />
     </div>
   );
 }

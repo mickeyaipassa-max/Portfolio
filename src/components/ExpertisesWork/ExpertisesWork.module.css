@@ -1,220 +1,150 @@
-/*
- * Expertises — second section: four expertise rows, each a text panel and a
- * "Selected work" panel. Measured from the Figma "Expertises" page (light
- * concept: XXL 2600:1153 "Sections" and the XL/L/M/S/XS frames
- * "section 2"). From L the two panels sit side by side (text panel 940 /
- * 705 / 586px, the other fills the rest) and every second row is mirrored;
- * below 1200px they stack. Rows are 24px apart and the section ends 60px
- * below the last row. Panel padding, gaps and type follow the breakpoint
-
- * (body 18/16/16/16/14/14, headline 40/40/40/32/32/24); line heights are
- * whole pixels because Figma rounds each line box.
- */
-
 .work {
-  --copy-pad: 24px;
-  --copy-gap: 16px;
-  --work-pad: 24px;
-  --number-size: 32px;
-  --badge-pad: 12px;
-  --badge-icon: 24px;
-  --title-size: 24px;
-  --text-size: 14px;
-  --work-title-size: 18px;
-  --work-text-size: 14px;
-  --item-size: 14px;
-  --metric-size: 32px;
-  --metric-pad: 16px;
-  /* Figma rounds each line box to whole pixels, so the line heights are px */
-  --number-lh: 38px;
-  --title-lh: 27px;
-  --text-lh: 25px;
-  --work-title-lh: 22px;
-  --work-text-lh: 24px;
-  --metric-lh: 38px;
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-bottom: 60px;
+  gap: 26px;
+  margin-top: 48px;
 }
 
 .row {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 26px;
+  padding-right: calc(2 * var(--stack));
 }
-
-.panel {
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 22px;
-}
-
-/* ---------- Text panel ---------- */
 
 .copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--copy-gap);
-  padding: var(--copy-pad);
-  background: var(--color-surface-subtle);
+  min-width: 0;
+  padding: var(--card-padding);
 }
 
 .head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  margin-bottom: 18px;
 }
 
 .number {
-  font-weight: 700;
-  font-size: var(--number-size);
-  line-height: var(--number-lh);
-  color: var(--color-text-secondary);
-}
-
-.badge {
-  display: flex;
-  padding: var(--badge-pad);
-  background: #ffffff;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 100px;
-}
-
-.badgeIcon {
-  width: var(--badge-icon);
-  height: var(--badge-icon);
-}
-
-.label {
-  font-weight: var(--font-weight-semibold);
-  font-size: 14px;
-  line-height: normal;
-  letter-spacing: 2px;
-  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--color-number);
 }
 
 .title {
+  margin-block: 10px 14px;
   font-weight: var(--font-weight-semibold);
-  font-size: var(--title-size);
-  line-height: var(--title-lh);
-  color: #111111;
-}
-
-.text {
-  font-size: var(--text-size);
-  line-height: var(--text-lh);
-  color: var(--color-text-secondary);
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
+  gap: 10px;
+  margin-top: 24px;
   list-style: none;
 }
 
-.tag {
-  padding: 7px 14px;
-  font-weight: var(--font-weight-medium);
-  font-size: 14px;
-  line-height: normal;
-  color: #111111;
-  background: #ffffff;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 100px;
-}
+/* The case next to it */
 
-/* ---------- Selected work panel ---------- */
-
-.workPanel {
+.case {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: var(--work-pad);
-  background: #ffffff;
+  min-width: 0;
+  padding: var(--card-padding);
 }
 
-.workTop {
+.caseTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.workLabel {
-  font-weight: var(--font-weight-semibold);
-  font-size: 14px;
-  line-height: normal;
-  letter-spacing: 3px;
-  color: var(--color-accent);
-}
-
 .open {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  padding: 10px;
-  background: #ffffff;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 100px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #d6c8ff;
 }
 
-.openIcon {
-  width: 16px;
-  height: 16px;
+.open:hover {
+  filter: brightness(1.15);
 }
 
-.workTitle {
+.caseTitle {
+  margin-block: 18px 10px;
   font-weight: var(--font-weight-semibold);
-  font-size: var(--work-title-size);
-  line-height: var(--work-title-lh);
-  color: #111111;
-}
-
-.workText {
-  font-size: var(--work-text-size);
-  line-height: var(--work-text-lh);
-  color: var(--color-text-secondary);
+  font-size: var(--card-title-size);
+  line-height: 1.38;
 }
 
 .metrics {
-  display: flex;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 22px;
   list-style: none;
 }
 
 .metric {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  padding: var(--metric-pad);
-  background: var(--color-surface-subtle);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 16px;
+  position: relative;
+  padding: 16px 12px 18px;
+  background: rgba(18, 19, 25, 0.5);
+  border-radius: 14px;
+  box-shadow: inset 0 0 18px rgba(124, 98, 255, 0.16);
+}
+
+.metric::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  pointer-events: none;
+  background: var(--glass-edge-dim);
+  border-radius: inherit;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
 }
 
 .metricValue {
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--metric-size);
-  line-height: var(--metric-lh);
+  display: block;
+  font-weight: var(--font-weight-bold);
+  font-size: 30px;
+  line-height: 40px;
+  letter-spacing: -0.5px;
   color: var(--color-accent);
 }
 
 .metricLabel {
-  font-size: 14px;
-  line-height: 20px;
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 19px;
+  overflow-wrap: anywhere;
   color: var(--color-text-secondary);
 }
 
 .items {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
+  gap: 10px;
+  margin-top: 20px;
   list-style: none;
 }
 
@@ -222,133 +152,143 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: var(--item-size);
-  line-height: normal;
-  color: #111111;
+  font-size: calc(var(--body-size) - 1px);
+  line-height: 24px;
 }
 
 .itemIcon {
-  flex: none;
-  width: 18px;
-  height: 18px;
+  color: var(--color-accent);
 }
 
 .link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
   align-self: flex-start;
-  font-weight: var(--font-weight-medium);
-  font-size: 16px;
-  line-height: normal;
-  color: #111111;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 24px;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--body-size);
+  line-height: 24px;
 }
 
-.linkIcon {
-  width: 16px;
-  height: 16px;
+.link:hover {
+  color: var(--color-accent-hover);
 }
-
-/* ---------- S: 600-899px ---------- */
 
 @media (min-width: 600px) {
-  .work {
-    --copy-gap: 18px;
-    --number-size: 40px;
-    --title-size: 32px;
-    --work-title-size: 20px;
-    --number-lh: 48px;
-    --title-lh: 36px;
-    --work-title-lh: 24px;
+  .work,
+  .row {
+    gap: 28px;
+  }
+
+  .number {
+    font-size: 44px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric {
+    padding-inline: 16px;
   }
 }
-
-/* ---------- M: 900-1199px ---------- */
 
 @media (min-width: 900px) {
   .work {
-    --copy-pad: 40px;
-    --copy-gap: 20px;
-    --work-pad: 32px;
-    --number-size: 64px;
-    --badge-pad: 14px;
-    --badge-icon: 28px;
-    --text-size: 16px;
-    --work-text-size: 16px;
-    --item-size: 16px;
-    --metric-size: 40px;
-    --metric-pad: 18px;
-    --number-lh: 77px;
-    --text-lh: 28px;
-    --work-text-lh: 27px;
-    --metric-lh: 48px;
+    margin-top: 56px;
+  }
+
+  .work,
+  .row {
+    gap: 32px;
+  }
+
+  .copy {
+    padding: calc(var(--card-padding) + 6px);
+  }
+
+  .number {
+    font-size: 52px;
+  }
+
+  .title {
+    font-size: 30px;
   }
 }
-
-/* ---------- L: 1200-1439px, side by side ---------- */
 
 @media (min-width: 1200px) {
   .work {
-    --copy-pad: 32px;
-    --copy-gap: 18px;
-    --work-pad: 28px;
-    --title-size: 40px;
-    --title-lh: 45px;
-    --metric-pad: 16px;
+    gap: 34px;
+    margin-top: 0;
   }
 
   .row {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+    gap: calc(2 * var(--stack) + 16px);
   }
 
-  .row:nth-child(even) {
-    flex-direction: row-reverse;
+  .row:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.46fr);
   }
 
-  .copy {
-    flex: none;
-    width: 586px;
+  .row:nth-of-type(even) .copy {
+    order: 1;
   }
 
-  .workPanel {
-    flex: 1 1 0;
-    min-width: 0;
+  .number {
+    font-size: 46px;
+  }
+
+  .title {
+    font-size: 27px;
   }
 }
 
-/* ---------- XL: 1440-1799px ---------- */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .metric {
+    padding-inline: 12px;
+  }
+}
 
 @media (min-width: 1440px) {
   .work {
-    --copy-pad: 40px;
-    --copy-gap: 20px;
-    --work-pad: 32px;
-    --work-title-size: 24px;
-    --work-title-lh: 29px;
-    --metric-pad: 18px;
+    gap: 36px;
   }
 
-  .copy {
-    width: 705px;
+  .number {
+    font-size: 52px;
+  }
+
+  .title {
+    font-size: 30px;
   }
 }
 
-/* ---------- XXL: 1800px and up ---------- */
-
 @media (min-width: 1800px) {
   .work {
-    --copy-pad: 48px;
-    --copy-gap: 22px;
-    --work-pad: 40px;
-    --badge-pad: 16px;
-    --badge-icon: 30px;
-    --text-size: 18px;
-    --work-text-size: 18px;
-    --text-lh: 32px;
-    --work-text-lh: 31px;
+    gap: 44px;
   }
 
-  .copy {
-    width: 940px;
+  .number {
+    font-size: 60px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .metricValue {
+    font-size: 36px;
+  }
+
+  .metricLabel {
+    font-size: 14px;
   }
 }

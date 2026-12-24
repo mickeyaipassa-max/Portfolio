@@ -1,512 +1,410 @@
-/*
- * Contact page — navigation + hero, measured from the Figma "Contact" page
- * (frames "Contact — XXL/XL/L/M/S/XS"). Offsets are relative to the grid
- * container and to the bottom of the navigation bar (Figma's frame top is the
- * nav's top, so every Figma y here is reduced by the nav height
- * 136/128/104/100/100/100).
- *
- * XXL..L: two columns — the "Let's work together" and "Contact details" cards
- * on the left, the "Send a message" card on the right (as tall as the left
- * column), with the photo (a transparent cut-out) between them overlapping the
- * giant word and the cards. M..XS: one column — word, the three cards, then
- * the photo in the flow, centred. At M the photo runs 16px past the hero's
- * bottom edge, as in Figma, where the hero frame clips it.
- *
- * Type per breakpoint follows the rest of the site: body 18/16/16/16/14/14
- * (XXL..XS), card titles 32/32/24, labels 20/18/18/16, details 20/18/18/16/14/14.
- * Line heights are whole pixels because Figma rounds each line box.
- */
-
 .hero {
-  --pad: 24px;
-  --gap: 16px;
-  --label-size: 16px;
-  --label-lh: 19px;
-  --title-size: 24px;
-  --title-lh: 29px;
-  --body-size: 14px;
-  --body-lh: 24px;
-  --pill-size: 14px;
-  --pill-lh: 17px;
-  --detail-size: 14px;
-  --detail-lh: 17px;
-  --field-size: 14px;
-  --field-lh: 17px;
-  --input-h: 48px;
-  --input-pad: 12px 16px;
-  --msg-h: 140px;
+  margin-top: 26px;
+}
+
+.stage {
   position: relative;
-  padding-top: 80px;
-  padding-bottom: 0;
-  overflow-y: clip;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
 }
 
-/* ---------- Giant word + photo ---------- */
-
-.word {
-  position: absolute;
-  top: -6px;
-  left: -10px;
-  z-index: 0;
-  font-weight: var(--font-weight-black);
-  font-size: 52px;
-  line-height: 62px;
-  letter-spacing: 2px;
-  white-space: nowrap;
-  color: var(--color-accent);
-  pointer-events: none;
-  user-select: none;
-}
-
-.photo {
-  position: relative;
-  z-index: 0;
-  width: 244px;
-  height: 320px;
-  margin: 24px auto 0;
-}
-
-.photoImg {
-  object-fit: cover;
-  pointer-events: none;
-}
-
-/* ---------- Layout ---------- */
-
-.cols {
+.cols,
+.left {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.left {
-  display: contents;
+.cols {
+  position: relative;
+  margin-top: 36px;
+  padding-right: var(--stack);
 }
 
 .card {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  padding: var(--pad);
-  background: rgb(249 249 249 / 0.9);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 18px;
-}
-
-.intro {
-  order: 1;
-  gap: 20px;
-}
-
-.details {
-  order: 2;
-  gap: var(--gap);
-}
-
-.message {
-  order: 3;
-  gap: var(--gap);
-}
-
-.label {
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--label-size);
-  line-height: var(--label-lh);
-  color: var(--color-accent);
-}
-
-.labelTight {
-  letter-spacing: 2px;
-}
-
-.labelWide {
-  letter-spacing: 4px;
-}
-
-/* ---------- Intro card ---------- */
-
-.heading {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  min-width: 0;
+  padding: var(--card-padding);
 }
 
 .title {
-  font-weight: 700;
-  font-size: var(--title-size);
-  line-height: var(--title-lh);
-  color: #111111;
+  margin-block: 12px 14px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 23px;
+  line-height: 1.28;
+  letter-spacing: -0.5px;
 }
 
 .accent {
   color: var(--color-accent);
 }
 
-.body {
-  font-size: var(--body-size);
-  line-height: var(--body-lh);
-  color: var(--color-text-secondary);
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 20px;
 }
-
-/* ---------- Contact details ---------- */
 
 .detail {
   display: flex;
   flex-direction: column;
+  gap: 12px;
   align-items: flex-start;
-  gap: 16px;
+}
+
+.detail:hover .pill {
+  filter: brightness(1.12);
+}
+
+.detail:hover .detailItem {
+  color: var(--color-accent-hover);
 }
 
 .pill {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
+  flex: none;
   align-items: center;
-  justify-content: center;
-  padding: 8px 24px;
-  border-radius: 90px;
-  background: var(--color-accent);
-  color: #ffffff;
+  height: 44px;
+  padding-inline: 22px;
   font-weight: var(--font-weight-medium);
-  font-size: var(--pill-size);
-  line-height: var(--pill-lh);
-  white-space: nowrap;
+  font-size: 16px;
+  color: #ffffff;
 }
 
 .detailItem {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.detailIcon {
-  flex: none;
-  width: 24px;
-  height: 24px;
-}
-
-.detailText {
+  gap: 12px;
   font-weight: var(--font-weight-semibold);
-  font-size: var(--detail-size);
-  line-height: var(--detail-lh);
-  color: #000000;
+  /* One line down to the narrowest phones. */
+  font-size: clamp(14px, 4.4vw, 17px);
+  line-height: 26px;
   white-space: nowrap;
 }
 
-/* ---------- Message form ---------- */
+.detailIcon {
+  color: var(--color-accent);
+}
+
+/* The form */
 
 .form {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: var(--gap);
+  gap: 20px;
+  margin-top: 18px;
 }
 
 .field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: block;
 }
 
 .fieldLabel {
-  font-weight: var(--font-weight-medium);
-  font-size: var(--field-size);
-  line-height: var(--field-lh);
-  color: #111111;
+  display: block;
+  margin-bottom: 8px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 15px;
+  line-height: 22px;
 }
 
-.input,
-.textarea {
-  width: 100%;
-  padding: var(--input-pad);
-  background: #ffffff;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 12px;
-  font: inherit;
-  font-size: var(--field-size);
-  line-height: var(--field-lh);
-  color: #111111;
+.box {
+  position: relative;
+  display: block;
+  background: rgba(16, 17, 22, 0.62);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.45),
+    inset 0 0 16px rgba(124, 98, 255, 0.1);
+}
+
+.box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  pointer-events: none;
+  background: var(--glass-edge-dim);
+  border-radius: inherit;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
 }
 
 .input {
-  height: var(--input-h);
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding-inline: 18px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: 0;
+  border-radius: 14px;
 }
 
-.textarea {
-  height: var(--msg-h);
-  resize: none;
-}
-
-.input::placeholder,
-.textarea::placeholder {
-  color: #8a8a8a;
+.input::placeholder {
+  color: var(--color-placeholder);
   opacity: 1;
 }
 
-.input:focus-visible,
-.textarea:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text-primary);
+  transition: background-color 100000s;
 }
 
-.buttonsL,
-.buttonsM,
-.buttonsS {
-  display: none;
-  align-items: flex-start;
+.textarea {
+  height: 140px;
+  padding-block: 14px;
+  resize: none;
 }
 
-.buttonsS {
-  display: flex;
+.submit {
+  margin-top: 6px;
 }
 
-/* Figma's buttons are 54/51/41px tall (the 1px stroke sits inside the box);
-   the Button component adds the border on top, so pin the heights here. */
-.buttonsL > * {
-  height: 54px;
+/* The portrait: below the cards, or between them from 1200px up. */
+.photo {
+  --unit: 0.62px;
+  position: relative;
+  order: 1;
+  height: calc(486 * var(--unit));
+  margin-top: 40px;
 }
 
-.buttonsM > * {
-  height: 51px;
+.person {
+  --wall-from: -46;
+  --wall-to: 94;
+  left: calc(50% - 107px);
 }
-
-.buttonsS > * {
-  height: 41px;
-}
-
-/* ---------- S: 600-899px ---------- */
 
 @media (min-width: 600px) {
   .hero {
-    --title-size: 24px;
-    padding-top: 116px;
-    padding-bottom: 2px;
+    margin-top: 32px;
   }
 
-  .word {
-    font-size: 82px;
-    line-height: 98px;
+  .title {
+    font-size: 26px;
   }
 
-  .photo {
-    width: 321px;
-    height: 420px;
+  .details {
+    gap: 20px;
   }
 
   .detail {
     flex-direction: row;
-    align-items: center;
     gap: 24px;
+    align-items: center;
+  }
+
+  .textarea {
+    height: 150px;
+  }
+
+  .photo {
+    --unit: 0.8px;
+  }
+
+  .person {
+    left: calc(50% - 128px);
   }
 }
-
-/* ---------- M: 900-1199px ---------- */
 
 @media (min-width: 900px) {
   .hero {
-    --pad: 32px;
-    --gap: 20px;
-    --body-size: 16px;
-    --body-lh: 27px;
-    --pill-size: 18px;
-    --pill-lh: 22px;
-    --detail-size: 16px;
-    --detail-lh: 19px;
-    --field-size: 16px;
-    --field-lh: 19px;
-    --input-h: 54px;
-    --input-pad: 14px 20px;
-    --msg-h: 160px;
-    padding-top: 163px;
-    padding-bottom: 0;
+    margin-top: 40px;
   }
 
-  .word {
-    font-size: 121px;
-    line-height: 145px;
+  .cols {
+    margin-top: 44px;
+  }
+
+  .cols,
+  .left {
+    gap: 30px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .textarea {
+    height: 170px;
   }
 
   .photo {
-    width: 427px;
-    height: 560px;
-    margin-bottom: -16px;
+    --unit: 1.05px;
+    margin-top: 56px;
   }
 
-  .buttonsS {
-    display: none;
-  }
-
-  .buttonsM {
-    display: flex;
+  .person {
+    left: calc(50% - 156px);
   }
 }
 
-/* ---------- L: 1200-1439px, two columns ---------- */
-
 @media (min-width: 1200px) {
   .hero {
-    --pad: 24px;
-    --label-size: 18px;
-    --label-lh: 22px;
-    --detail-size: 18px;
-    --detail-lh: 22px;
-    --field-size: 14px;
-    --field-lh: 17px;
-    --input-h: 48px;
-    --input-pad: 12px 16px;
-    padding-top: 172px;
-    padding-bottom: 52px;
+    container-type: inline-size;
+  }
+
+  .stage {
+    --u: calc(100cqw / 1000);
+    display: block;
+    min-height: calc(672 * var(--u));
   }
 
   .word {
-    font-size: 132px;
-    line-height: 158px;
+    position: absolute;
+    top: 0;
+    left: 0;
   }
 
   .photo {
+    --unit: calc(1.14 * var(--u));
     position: absolute;
-    top: 91px;
-    left: 180.21px;
-    width: 564.58px;
-    height: 739px;
+    top: calc(120 * var(--u));
+    left: calc(272 * var(--u));
     margin: 0;
+  }
+
+  .person {
+    --wall-from: -2;
+    --wall-to: -1;
+    left: 0;
   }
 
   .cols {
     flex-direction: row;
-    align-items: stretch;
     justify-content: space-between;
-    gap: 0;
+    margin: 0;
+    padding-top: calc(150 * var(--u));
   }
 
   .left {
-    display: flex;
-    flex-direction: column;
-    gap: 43px;
-    width: 346px;
-  }
-
-  .intro,
-  .details,
-  .message {
-    order: 0;
+    flex: 0 0 33.6%;
+    justify-content: space-between;
+    gap: 34px;
   }
 
   .message {
-    width: 395px;
+    flex: 0 0 38.2%;
+  }
+
+  .title {
+    font-size: 23px;
+  }
+
+  .details {
+    gap: 22px;
   }
 
   .detail {
     flex-direction: column;
+    gap: 12px;
     align-items: flex-start;
-    gap: 16px;
   }
 
-  .fieldMessage {
-    flex: 1;
+  .detailItem {
+    font-size: 16px;
   }
 
   .textarea {
-    flex: 1;
-    height: auto;
-    min-height: 0;
-  }
-
-  .buttonsM {
-    display: flex;
+    height: 190px;
   }
 }
-
-/* ---------- XL: 1440-1799px ---------- */
 
 @media (min-width: 1440px) {
   .hero {
-    --pad: 32px;
-    --label-size: 18px;
-    --title-size: 32px;
-    --title-lh: 38px;
-    --field-size: 16px;
-    --field-lh: 19px;
-    --input-h: 54px;
-    --input-pad: 14px 20px;
-    --gap: 24px;
-    padding-top: 204px;
-    padding-bottom: 56px;
+    margin-top: 44px;
   }
 
-  .word {
-    font-size: 158px;
-    line-height: 190px;
+  .stage {
+    --u: calc(100cqw / 1200);
+    min-height: calc(769 * var(--u));
   }
 
   .photo {
-    top: 111px;
-    left: 253.22px;
-    width: 606.57px;
-    height: 795px;
+    --unit: calc(1.32 * var(--u));
+    top: calc(130 * var(--u));
+    left: calc(330 * var(--u));
   }
 
-  .left {
-    width: 415px;
+  .cols {
+    padding-top: calc(176 * var(--u));
+  }
+
+  .title {
+    font-size: 27px;
+  }
+
+  .detailItem {
+    font-size: 17px;
   }
 
   .message {
-    width: 474px;
+    flex-basis: 38.7%;
   }
 
-  .buttonsM {
-    display: none;
-  }
-
-  .buttonsL {
-    display: flex;
+  .textarea {
+    height: 206px;
   }
 }
 
-/* ---------- XXL: 1800px and up ---------- */
-
 @media (min-width: 1800px) {
   .hero {
-    --label-size: 20px;
-    --label-lh: 24px;
-    --body-size: 18px;
-    --body-lh: 31px;
-    --detail-size: 20px;
-    --detail-lh: 24px;
-    padding-top: 267px;
-    padding-bottom: 72px;
+    margin-top: 56px;
   }
 
-  .word {
-    font-size: 211px;
-    line-height: 253px;
+  .stage {
+    --u: calc(100cqw / 1600);
+    min-height: calc(900 * var(--u));
   }
 
   .photo {
-    top: 150px;
-    left: 446px;
-    width: 589px;
-    height: 771.74px;
+    --unit: calc(1.55 * var(--u));
+    top: calc(150 * var(--u));
+    left: calc(482 * var(--u));
+  }
+
+  .cols {
+    padding-top: calc(236 * var(--u));
   }
 
   .left {
-    width: 554px;
+    flex-basis: 540px;
   }
 
   .message {
-    width: 632px;
+    flex-basis: 620px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .details {
+    gap: 20px;
   }
 
   .detail {
     flex-direction: row;
-    align-items: center;
     gap: 24px;
+    align-items: center;
   }
-}
 
-/* The XXL intro and message cards blur what is behind them (Figma:
-   background blur 14.5, which is 7.25px in CSS) */
-@media (min-width: 1800px) {
-  .blur {
-    backdrop-filter: blur(7.25px);
+  .detailItem {
+    font-size: 19px;
+  }
+
+  .textarea {
+    height: 132px;
   }
 }

@@ -1,212 +1,245 @@
 /*
- * Positioning for Hero: the card and photo are absolutely positioned
- * overlays on top of the wordmark (layoutPositioning: ABSOLUTE in
- * Figma). Below 900px the card's measured y-position falls outside
- * the wordmark's own height, so it renders as a stacked block instead
- * of an overlap — that is Figma's own layout, not a simplification.
- *
- * Fixed per breakpoint, not interpolated: each of Figma's 6 measured
- * breakpoints (390/600/900/1200/1440/1800px) has its own exact,
- * constant values, matching every other component in this project
- * (Button/Card/ILTO/etc. all jump at min-width boundaries rather than
- * scaling continuously with the viewport). An earlier version of this
- * file interpolated between breakpoints via calc(100vw...) formulas,
- * which made the card and photo visibly drift on every resize instead
- * of holding still within a tier — not how Figma (or the rest of this
- * codebase) represents these breakpoints, so it's reverted to plain
- * fixed values that hold flat until the next min-width.
- *
- * Coordinates are measured relative to the grid-container's content
- * edge (Figma's raw x minus that breakpoint's own frame padding), so
- * .hero must be rendered as a direct child of .grid-container.
- *
- * The card's width is NOT content-hug: Figma's tagline text node has
- * textAutoResize: HEIGHT (a fixed width that wraps to N lines) and
- * layoutSizingHorizontal: FILL — the card's HUG width is really just
- * "however wide that fixed-width, wrapped text is". So the card gets
- * an explicit measured width per breakpoint and the tagline gets
- * width:100% to reproduce the same wrap, instead of an intrinsic
- * single-line paragraph forcing the "auto" card far too wide.
- *
- * The photo's Figma relativeTransform is [[-1,0,x],[0,1,y]] — an "a"
- * of -1 is a horizontal flip, so it's mirrored via scaleX(-1).
- *
- * Because of that same flip, Figma's raw node.x for the photo is NOT
- * its visible left edge — a flipped node's x anchors the pre-flip
- * corner, so the true left edge is (x - width). Confirmed directly
- * against absoluteBoundingBox: every --hero-photo-left value below is
- * (raw x - photo width) at that breakpoint, relative to the content
- * edge.
- *
- * Re-measured against the actual Home-canvas instances (not the
- * master component's own 900/600/390px canvas, which is wider than
- * what M/S/XS actually render at — 772/536/344px — and doesn't
- * preserve the same relative offsets) after the user edited the Hero
- * Home component: the photo moved right at every one of M/S/XS
- * (+64/+32/+24px — exactly that tier's own grid-margin, at each), and
- * XS's card no longer bleeds into the grid margin the way S's still
- * does — it now sits flush at the content width (x=0, width=344,
- * matching the container exactly) instead of overflowing edge-to-edge
- * (x=-24, width=392). L/XL/XXL are unaffected: their master-component
- * canvas width already equals what they render at on the real page.
- *
- * That XS card-width reduction also exposed a pre-existing inaccuracy:
- * the skill chips used one constant padding/gap (24px/8px, via
- * Tailwind's px-6/gap-2) at every breakpoint. That already matched
- * Figma closely at S/M/L/XL/XXL (measured padding ~24-25px, gap 8px
- * everywhere), but XS's own chips are genuinely smaller in Figma —
- * previously masked by the wider 392px bleed card having enough slack
- * to absorb the extra width, now visibly overflowing the card at the
- * corrected 344px width. Chip padding-inline/gap are now their own
- * breakpoint-driven custom properties (--hero-chip-padding-inline/
- * --hero-chip-gap) instead of fixed Tailwind classes, matching how
- * --hero-chip-size already varies font-size the same way.
- *
- * All of the above (card padding, chip font-size/padding) was first
- * estimated from get_design_context's flattened bounding boxes, which
- * turned out imprecise — re-measured by reading the real node
- * properties directly (fontSize, paddingLeft/Right/Top/Bottom) via
- * use_figma on the actual Home-canvas XS instance, not inferred from
- * rendered widths/heights. Corrected: card padding is a uniform 16px
- * on every side (not 16px block / 0px inline), chip text is 10px (not
- * 12px), and chip padding-inline is 16px (not the ~17px estimated
- * from dividing bounding-box width).
+ * Name, quote card and portrait overlap, so everything is placed in one unit:
+ * --u is one design pixel. It is exactly 1px at the width of the board and
+ * grows and shrinks with the viewport in between.
  */
 
 .hero {
+  container-type: inline-size;
+  margin-top: 40px;
+}
+
+.stage {
+  --u: calc(100cqw / 342);
   position: relative;
-
-  /*
-   * Below 1200px the card sits below the wordmark's own natural
-   * height (the "stacked" case documented above) — since it's
-   * absolutely positioned, it doesn't contribute to .hero's box
-   * height on its own, so a sibling placed right after .hero would
-   * overlap it. min-height is set to the card's measured top+height
-   * (bottom edge) at each breakpoint below 1200px. At 1200px+ the
-   * card is fully contained within the wordmark's own height
-   * (confirmed: card bottom 241/311/355px vs wordmark height
-   * ~345/415/553px at L/XL/XXL), so no override is needed there.
-   */
-
-  /* XS: <600px — card no longer bleeds into the grid margin (re-measured
-     after the Home canvas edit: raw x=0, width=344 exactly matches the
-     344px content width, not the previous 392px margin-to-margin bleed) */
-  --hero-card-left: 0px;
-  --hero-card-top: 185.86px;
-  --hero-card-width: 100%;
-  --hero-card-padding-block: 16px;
-  --hero-card-padding-inline: 16px;
-  --hero-card-radius: 8px;
-  --hero-tagline-size: 14px;
-  --hero-chip-size: 10px;
-  --hero-chip-padding-inline: 16px;
-  --hero-chip-gap: 4px;
-  --hero-min-height: 303px;
-
-  --hero-photo-left: 121.98px;
-  --hero-photo-top: -12px;
-  --hero-photo-width: 164.09px;
-  --hero-photo-height: 215px;
-
-  min-height: var(--hero-min-height, 0px);
+  isolation: isolate;
+  height: calc(366 * var(--u));
 }
 
-/* S: 600–899px — card still bleeds edge-to-edge into the grid margin here
-   (raw x=-32/width=600 at S's 32px margin matches the bleed formula
-   exactly), unlike XS above */
-@media (min-width: 600px) {
-  .hero {
-    --hero-card-left: calc(-1 * var(--grid-margin));
-    --hero-card-top: 288px;
-    --hero-card-width: calc(100% + 2 * var(--grid-margin));
-    --hero-chip-padding-inline: 24px;
-    --hero-chip-gap: 8px;
-    --hero-min-height: 404px;
-
-    --hero-photo-left: 173px;
-    --hero-photo-top: -40px;
-    --hero-photo-width: 248.04px;
-    --hero-photo-height: 325px;
-  }
+/* Keeps the negative margins of the letters inside the stage. */
+.stage h1 {
+  display: flow-root;
 }
 
-/* M: 900–1199px */
-@media (min-width: 900px) {
-  .hero {
-    --hero-card-left: 64px;
-    --hero-card-top: 288px;
-    --hero-min-height: 440px;
-    --hero-card-width: 475px;
-    --hero-card-padding-block: 24px;
-    --hero-card-padding-inline: 24px;
-    --hero-card-radius: 16px;
-    --hero-tagline-size: 20px;
-    --hero-chip-size: 14px;
-
-    --hero-photo-left: 561px;
-    --hero-photo-top: 148px;
-  }
+.person {
+  --unit: calc(0.448 * var(--u));
+  --wall-from: 193;
+  --wall-to: 293;
+  top: calc(-12 * var(--u));
+  left: calc(122 * var(--u));
 }
 
-/* L: 1200–1439px */
-@media (min-width: 1200px) {
-  .hero {
-    --hero-card-left: 148px;
-    --hero-card-top: 89px;
-    --hero-min-height: 0px;
-
-    --hero-photo-left: 623px;
-    --hero-photo-top: 113px;
-  }
-}
-
-/* XL: 1440–1799px */
-@media (min-width: 1440px) {
-  .hero {
-    --hero-card-left: 153px;
-    --hero-card-top: 113px;
-    --hero-card-width: 543px;
-    --hero-card-padding-block: 40px;
-    --hero-card-padding-inline: 40px;
-    --hero-tagline-size: 24px;
-    --hero-chip-size: 16px;
-
-    --hero-photo-left: 696px;
-    --hero-photo-top: 113px;
-    --hero-photo-width: 287px;
-    --hero-photo-height: 376.04px;
-  }
-}
-
-/* XXL: 1800px+ */
-@media (min-width: 1800px) {
-  .hero {
-    --hero-card-left: 395px;
-    --hero-card-top: 157.1px;
-
-    --hero-photo-left: 898px;
-    --hero-photo-top: 223px;
-    --hero-photo-width: 337.52px;
-    --hero-photo-height: 442.24px;
-  }
+/* Small viewports: the card lies over the portrait. */
+.cardPlace {
+  position: absolute;
+  top: calc(204 * var(--u));
+  left: 0;
+  z-index: 1;
+  width: calc(330 * var(--u));
 }
 
 .card {
-  position: absolute;
-  left: var(--hero-card-left);
-  top: var(--hero-card-top);
-  width: var(--hero-card-width);
-  padding-block: var(--hero-card-padding-block);
-  padding-inline: var(--hero-card-padding-inline);
-  border-radius: var(--hero-card-radius);
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 18px 21px;
 }
 
-.photo {
-  position: absolute;
-  left: var(--hero-photo-left);
-  top: var(--hero-photo-top);
-  width: var(--hero-photo-width);
-  height: var(--hero-photo-height);
-  transform: scaleX(-1);
+.tagline {
+  font-weight: var(--font-weight-medium);
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.skills span {
+  height: 30px;
+  padding-inline: 11px;
+  font-size: 11px;
+}
+
+@media (min-width: 600px) {
+  .hero {
+    margin-top: 52px;
+  }
+
+  .stage {
+    --u: calc(100cqw / 536);
+    height: calc(480 * var(--u));
+  }
+
+  .person {
+    --unit: calc(0.677 * var(--u));
+    --wall-from: 219;
+    --wall-to: 319;
+    top: calc(-36 * var(--u));
+    left: calc(173 * var(--u));
+  }
+
+  .cardPlace {
+    top: calc(316 * var(--u));
+    width: calc(522 * var(--u));
+  }
+
+  .card {
+    gap: 16px;
+    padding: 24px 24px 27px;
+  }
+
+  .tagline {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .skills {
+    gap: 8px;
+  }
+
+  .skills span {
+    height: 34px;
+    padding-inline: 16px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    margin-top: 32px;
+  }
+
+  .stage {
+    --u: calc(100cqw / 772);
+    height: calc(500 * var(--u));
+  }
+
+  .person {
+    --unit: calc(0.66 * var(--u));
+    --wall-from: -2;
+    --wall-to: -1;
+    top: calc(150 * var(--u));
+    left: calc(540 * var(--u));
+  }
+
+  .cardPlace {
+    top: calc(286 * var(--u));
+    left: calc(28 * var(--u));
+    z-index: auto;
+    width: calc(460 * var(--u));
+  }
+
+  .card {
+    gap: 18px;
+    padding: 26px 26px 29px;
+  }
+
+  .skills span {
+    padding-inline: 14px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .stage {
+    --u: calc(100cqw / 1000);
+    height: calc(430 * var(--u));
+  }
+
+  .person {
+    --unit: calc(0.65 * var(--u));
+    top: calc(128 * var(--u));
+    left: calc(586 * var(--u));
+  }
+
+  .cardPlace {
+    top: calc(92 * var(--u));
+    left: calc(150 * var(--u));
+    width: calc(430 * var(--u));
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero {
+    margin-top: 36px;
+  }
+
+  .stage {
+    --u: calc(100cqw / 1200);
+    height: calc(510 * var(--u));
+  }
+
+  .person {
+    --unit: calc(0.745 * var(--u));
+    top: calc(152 * var(--u));
+    left: calc(700 * var(--u));
+  }
+
+  .cardPlace {
+    top: calc(118 * var(--u));
+    left: calc(214 * var(--u));
+    width: calc(488 * var(--u));
+  }
+
+  .card {
+    gap: 20px;
+    padding: 30px 30px 33px;
+  }
+
+  .tagline {
+    font-size: 21px;
+    line-height: 30px;
+  }
+
+  .skills span {
+    height: 38px;
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .hero {
+    margin-top: 60px;
+  }
+
+  .stage {
+    --u: calc(100cqw / 1600);
+    height: calc(680 * var(--u));
+  }
+
+  .person {
+    --unit: var(--u);
+    top: calc(196 * var(--u));
+    left: calc(916 * var(--u));
+  }
+
+  .cardPlace {
+    top: calc(150 * var(--u));
+    left: calc(352 * var(--u));
+    width: calc(570 * var(--u));
+  }
+
+  .card {
+    gap: 26px;
+    padding: 40px 40px 44px;
+  }
+
+  .tagline {
+    font-size: 26px;
+    line-height: 36px;
+  }
+
+  .skills {
+    gap: 10px;
+  }
+
+  .skills span {
+    height: 42px;
+    padding-inline: 20px;
+    font-size: 16px;
+  }
 }

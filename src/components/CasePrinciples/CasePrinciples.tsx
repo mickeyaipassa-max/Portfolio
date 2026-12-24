@@ -1,22 +1,19 @@
 import { Card } from "@/components/Card/Card";
+import { CaseHeader } from "@/components/CasePanel/CasePanel";
 import styles from "./CasePrinciples.module.css";
 
-/*
- * The first two descriptions end in a line break in Figma, which makes
- * their text box one empty line taller; "\n\u200B" reproduces that line.
- */
 const PRINCIPLES = [
   {
     tag: "Simple by default",
     title: "Simple where possible, detailed where needed.",
     description:
-      "Keep the experience focused and only introduce complexity when it adds value or is necessary.\n\u200B",
+      "Keep the experience focused and only introduce complexity when it adds value or is necessary.",
   },
   {
     tag: "Effortless",
     title: "Remove unnecessary friction.",
     description:
-      "Minimise the effort required to understand, navigate and complete the application.\n\u200B",
+      "Minimise the effort required to understand, navigate and complete the application.",
   },
   {
     tag: "Adaptive",
@@ -46,13 +43,13 @@ const PRINCIPLES = [
 
 export function CasePrinciples() {
   return (
-    <div className={styles.section}>
-      <h2 className={styles.heading}>Our design principles</h2>
+    <>
+      <CaseHeader title="Our design principles" />
       <div className={styles.cards}>
-        {PRINCIPLES.map((principle, i) => (
-          <Card key={i} size="l" fill {...principle} />
+        {PRINCIPLES.map((principle) => (
+          <Card key={principle.title} size="m" fill {...principle} />
         ))}
       </div>
-    </div>
+    </>
   );
 }

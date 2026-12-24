@@ -1,96 +1,42 @@
-/*
- * Product Card Group: a 3-column row of Product Cards below 900px it
- * stacks vertically. Card "Size" changes with the group's own width
- * (L at 1440+, M at 1200-1439, S at 900-1199, XS below 900) — measured
- * from Figma's 5 breakpoint variants (no dedicated <600px variant;
- * below 600px this extrapolates the confirmed <900px behavior).
- *
- * Each ProductCard/Tag below is always rendered with size="l", then
- * the underlying --font-size-*-l / --*-padding-*-l custom properties
- * are locally overridden here per breakpoint. Those components
- * already read their size via var(--..-l) lookups, so shadowing the
- * variable in this scope changes what they render without touching
- * their own code — the same technique Hero uses for fluid values,
- * applied here as discrete per-tier overrides instead. Product Card's
- * CTA is an Icon Button, which Figma confirms is always Size=L
- * regardless of card size — no override needed for it.
- */
-
 .group {
-  position: relative;
-  width: 100%;
-  background: var(--color-background);
-  box-shadow: var(--product-card-group-shadow);
-  padding: var(--product-card-group-padding);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  /* Room for the plates behind the last card. */
+  padding-right: calc(2 * var(--stack));
+}
 
-  display: flex;
-  flex-direction: column;
-  gap: var(--product-card-group-stack-gap);
-
-  /* base (<900px): Card size XS */
-  --font-size-product-card-eyebrow-l: 16px;
-  /* Figma rounds each line box to whole pixels */
-  --product-card-eyebrow-lh: 19px;
-  --font-size-product-card-title-l: 20px;
-  --font-size-tag-l: 14px;
-  --tag-padding-inline-l: 16px;
+@media (min-width: 600px) {
+  .group {
+    gap: 36px;
+  }
 }
 
 @media (min-width: 900px) {
   .group {
-    flex-direction: row;
-    gap: 0;
-
-    /* Card size S */
-    --font-size-product-card-eyebrow-l: 20px;
-    --product-card-eyebrow-lh: 24px;
-    --font-size-product-card-title-l: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
   }
 }
 
 @media (min-width: 1200px) {
   .group {
-    /* Card size M */
-    --font-size-product-card-title-l: 28px;
-    --font-size-tag-l: 16px;
-    --tag-padding-inline-l: 24px;
+    gap: 36px;
   }
 }
 
 @media (min-width: 1440px) {
   .group {
-    /* Card size L */
-    --font-size-product-card-eyebrow-l: 24px;
-    --product-card-eyebrow-lh: 29px;
-    --font-size-product-card-title-l: 28px;
-    --font-size-tag-l: 18px;
+    gap: 44px;
   }
 }
 
-/* XXL: Figma's title grows to 32px */
 @media (min-width: 1800px) {
   .group {
-    --font-size-product-card-title-l: 32px;
-  }
-}
-
-.item {
-  width: 100%;
-}
-
-/* Stacked (<900px): Figma insets the first card's eyebrow + media by 24px */
-.item:first-child {
-  --product-card-media-inset: 24px;
-}
-
-@media (min-width: 900px) {
-  .item {
-    width: auto;
-    flex: 0 0 calc(100% / var(--product-card-group-columns, 3));
-    min-width: 0;
+    gap: 68px;
   }
 
-  .item:first-child {
-    --product-card-media-inset: 0px;
+  .deep {
+    padding-right: calc(3 * var(--stack));
   }
 }

@@ -2,54 +2,41 @@
 
 /*
  * Binds Tailwind utilities to the tokens already defined in
- * src/styles/tokens.css (colors) and src/styles/grid.css (spacing).
- * No new values are introduced here — this only exposes the existing
- * Figma-sourced custom properties as Tailwind classes (e.g. bg-accent,
- * text-text-secondary, border-border-subtle).
+ * src/styles/tokens.css, so classes like text-text-secondary work.
  */
 @theme inline {
-  --color-background: var(--color-background);
   --color-text-primary: var(--color-text-primary);
   --color-text-secondary: var(--color-text-secondary);
   --color-accent: var(--color-accent);
-  --color-border-subtle: var(--color-border-subtle);
-  --color-surface-subtle: var(--color-surface-subtle);
-  --color-surface-muted: var(--color-surface-muted);
-  --color-surface-accent-subtle: var(--color-surface-accent-subtle);
   --font-sans: var(--font-family-base), sans-serif;
 }
 
 /*
- * Wrapped in @layer base so Tailwind utility classes (layer:
- * utilities) can still override these — unlayered CSS always beats
- * layered CSS regardless of specificity, which previously made this
- * reset silently cancel every padding/margin/text-decoration utility
- * in the project (e.g. p-[10px], underline).
+ * Wrapped in @layer base so Tailwind utility classes (layer: utilities) and
+ * CSS modules can still override these: unlayered CSS always beats layered
+ * CSS regardless of specificity.
  */
 @layer base {
   html {
-    height: 100%;
-    /* The sticky header (logo + 2 × 8px padding) would otherwise cover the
-       target of in-page anchors like /#latest-work. */
+    /* The sticky header would otherwise cover the target of in-page anchors
+       like /#latest-work. */
     scroll-padding-top: calc(var(--nav-logo-size) + 16px);
+    /* Shown when scrolling past the top or bottom of the page. */
+    background: #1b1d22;
+    color-scheme: dark;
   }
 
   html,
   body {
     max-width: 100vw;
-    /* clip, not hidden: `overflow-x: hidden` on html/body establishes
-       a scrolling context that silently breaks position: sticky for
-       every descendant (I Heart To's sticky graphic included) — clip
-       prevents the same horizontal overflow without that side effect. */
+    /* clip, not hidden: `overflow-x: hidden` establishes a scrolling context
+       that breaks position: sticky; clip only prevents horizontal overflow
+       (the glows and glass plates may stick out of the page). */
     overflow-x: clip;
   }
 
   body {
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
     color: var(--color-text-primary);
-    background: var(--color-background);
     font-family: var(--font-family-base), sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -65,4 +52,50 @@
     color: inherit;
     text-decoration: none;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+/*
+ * The page itself: one dark grey gradient over the full page height, a little
+ * darker towards the right, with a fine grain on top of everything.
+ */
+.site {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 10, 14, 0) 0%,
+      rgba(8, 10, 14, 0.1) 25%,
+      rgba(8, 10, 14, 0.24) 50%,
+      rgba(8, 10, 14, 0.38) 75%,
+      rgba(8, 10, 14, 0.47) 100%
+    ),
+    linear-gradient(
+      180deg,
+      #36383e 0%,
+      #35373d 14%,
+      #313338 28%,
+      #292b31 43%,
+      #24272c 58%,
+      #202226 73%,
+      #1b1d22 84%,
+      #171a1f 100%
+    );
+}
+
+.site::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: url("/glass/grain.png") 0 0 / 160px 160px;
 }

@@ -1,13 +1,16 @@
-type SectionHeadingProps = {
-  children: React.ReactNode;
-};
+import styles from "./SectionHeading.module.css";
 
-export function SectionHeading({ children }: SectionHeadingProps) {
+export function SectionHeading({
+  children,
+  align = "center",
+  id,
+}: {
+  children: React.ReactNode;
+  align?: "center" | "start";
+  id?: string;
+}) {
   return (
-    <h2
-      className="text-center font-semibold text-text-primary"
-      style={{ fontSize: "var(--font-size-section-heading)", lineHeight: "normal" }}
-    >
+    <h2 id={id} className={`${styles.heading}${align === "center" ? ` ${styles.center}` : ""}`}>
       {children}
     </h2>
   );

@@ -1,17 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CasePanel } from "@/components/CasePanel/CasePanel";
+import { Eyebrow, Glass, Tile } from "@/components/Glass/Glass";
+import { ToggleCard } from "./ToggleCard";
 import styles from "./HowItWorks.module.css";
 
 /*
- * "The process · Toggle Card" — five steps, rebuilt natively from the Figma
- * keyframes "Animation — step 1 … step 5" (page "Ai pagina"). The steps
- * advance by themselves (7 s each) and can be selected or paused; the
- * terminal lines of the active step appear one after another.
+ * "The process · Toggle Card" — five steps, shown as a design tool next
+ * to a terminal. The steps advance by themselves (7 s each) and can be
+ * selected or paused; the terminal lines of the active step appear one after
+ * another. All steps lie on top of each other in one grid cell, so the
+ * section is always as tall as its tallest step and the page never jumps.
  *
  * - Pauses when scrolled out of view and on request (Pause button).
- * - With prefers-reduced-motion it does not advance and shows step 3 (the
- *   static state in the Figma page), with all lines visible at once.
+ * - With prefers-reduced-motion it does not advance and shows step 3,
+ *   with all lines visible at once.
  */
 
 const STEP_MS = 7000;
@@ -131,26 +135,6 @@ const VARIANTS = [
 
 /* ───────── Panels ───────── */
 
-function FigmaCard({ active, toggle }: { active: boolean; toggle: "off" | "on" }) {
-  return (
-    <div className={`${styles.card}${active ? ` ${styles.cardActive}` : ""}`}>
-      <span className={styles.cardIcon}>
-        <img src="/ai-workflow/home.svg" alt="" aria-hidden="true" />
-      </span>
-      <div className={styles.cardText}>
-        <p className={styles.cardTitle}>Opstalverzekering</p>
-        <p className={styles.cardDesc}>
-          Verzeker je woning voor bijvoorbeeld brand, storm of inbraak.
-        </p>
-        <p className={styles.cardLink}>Meer informatie</p>
-      </div>
-      <span className={`${styles.switch}${toggle === "on" ? ` ${styles.switchOn}` : ""}`}>
-        <span className={styles.knob} />
-      </span>
-    </div>
-  );
-}
-
 function Canvas({ step }: { step: number }) {
   if (step === 0) {
     return (
@@ -161,7 +145,7 @@ function Canvas({ step }: { step: number }) {
           <i className={`${styles.handle} ${styles.hTr}`} />
           <i className={`${styles.handle} ${styles.hBl}`} />
           <i className={`${styles.handle} ${styles.hBr}`} />
-          <FigmaCard active={false} toggle="off" />
+          <ToggleCard on={false} compact />
         </div>
         <p className={styles.sizeBadge}>744 × 137</p>
       </div>
@@ -188,9 +172,12 @@ function Canvas({ step }: { step: number }) {
                   {variant.pill ? (
                     <span className={styles.miniPill}>{variant.pill}</span>
                   ) : (
-                    <span className={`${styles.switch} ${styles.switchSmall}${variant.on ? ` ${styles.switchOn}` : ""}`}>
-                      <span className={styles.knob} />
-                    </span>
+                    // eslint-disable-next-line @next/next/no-img-element -- small SVG
+                    <img
+                      src={`/ai-workflow/${variant.on ? "toggle-on" : "toggle-off"}.svg`}
+                      alt=""
+                      className={styles.miniToggle}
+                    />
                   )}
                 </div>
               </div>
@@ -218,7 +205,7 @@ function Canvas({ step }: { step: number }) {
     <div className={styles.canvas}>
       <p className={`${styles.canvasLabel} ${styles.canvasLabelAccent}`}>❖ Toggle Card · state=active</p>
       {chips(AUDIT_ROW_1)}
-      <FigmaCard active toggle="on" />
+      <ToggleCard on outline="selected" compact />
       {chips(AUDIT_ROW_2)}
       {chips(step === 3 ? [...AUDIT_ROW_3, "✓ 15 --asr-* tokens · 0 new"] : AUDIT_ROW_3, true)}
     </div>
@@ -282,7 +269,7 @@ function ClaudePanel({ step, animate }: { step: number; animate: boolean }) {
         <span className={styles.claudeBrand}>✱ Claude Code</span>
         <span className={styles.claudePath}>~/UX-Component-Lab/ds-copy · read-only</span>
       </div>
-      <div className={styles.terminal} key={step}>
+      <div className={styles.terminal}>
         {step === 0 ? (
           <>
             <div className={styles.welcome}>
@@ -387,86 +374,114 @@ export function HowItWorks() {
   }, [step, reduced, paused, inView]);
 
   const current = STEPS[step];
-  const [before, highlight, after] = current.title;
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-labelledby="how-it-works-title">
-      <div className={styles.header}>
-        <div className={styles.titleBlock}>
-          <p className={styles.kicker}>THE PROCESS · TOGGLE CARD</p>
-          <h2 id="how-it-works-title" className={styles.title}>
-            {before}
-            {highlight && <span className={styles.accent}>{highlight}</span>}
-            {after}
-          </h2>
+    <section ref={sectionRef} aria-labelledby="how-it-works-title">
+      <CasePanel className={styles.section}>
+        <div className={styles.header}>
+          <div className={styles.titleBlock}>
+            <Eyebrow>The process · Toggle Card</Eyebrow>
+            <h2 id="how-it-works-title" className={styles.title}>
+              {STEPS.map(({ key, title: [before, highlight, after] }, i) => (
+                <span key={key} className={i === step ? undefined : styles.hidden}>
+                  {before}
+                  <span className={styles.accent}>{highlight}</span>
+                  {after}
+                </span>
+              ))}
+            </h2>
+          </div>
+          <div className={styles.controls}>
+            <ol className={styles.steps}>
+              {STEPS.map((item, i) => {
+                const state = i < step ? styles.stepDone : i === step ? styles.stepActive : "";
+                return (
+                  <li key={item.key}>
+                    <button
+                      type="button"
+                      className={`${styles.step} ${state}`}
+                      aria-current={i === step ? "step" : undefined}
+                      onClick={() => setStep(i)}
+                    >
+                      <span className={styles.stepNum}>{i < step ? "✓" : i + 1}</span>
+                      {item.label}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            {!reduced && (
+              <button
+                type="button"
+                className={styles.pause}
+                aria-pressed={paused}
+                onClick={() => setPaused((p) => !p)}
+              >
+                {paused ? "Play animation" : "Pause animation"}
+              </button>
+            )}
+          </div>
         </div>
-        <div className={styles.controls}>
-          <ol className={styles.steps}>
-            {STEPS.map((item, i) => {
-              const state = i < step ? styles.stepDone : i === step ? styles.stepActive : "";
-              return (
-                <li key={item.key}>
-                  <button
-                    type="button"
-                    className={`${styles.step} ${state}`}
-                    aria-current={i === step ? "step" : undefined}
-                    onClick={() => setStep(i)}
-                  >
-                    <span className={styles.stepNum}>{i < step ? "✓" : i + 1}</span>
-                    {item.label}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-          {!reduced && (
-            <button
-              type="button"
-              className={styles.pause}
-              aria-pressed={paused}
-              onClick={() => setPaused((p) => !p)}
+
+        <div className={styles.stage}>
+          {STEPS.map((item, i) => (
+            <div
+              key={item.key}
+              className={`${styles.slide}${i === step ? "" : ` ${styles.hidden}`}`}
             >
-              {paused ? "Play animation" : "Pause animation"}
-            </button>
-          )}
-        </div>
-      </div>
-
-      {step < 4 ? (
-        <div className={styles.panels}>
-          <FigmaPanel step={step} />
-          <ClaudePanel step={step} animate={!reduced} />
-        </div>
-      ) : (
-        <Handover />
-      )}
-
-      <p className={`${styles.caption}${current.readsRepo ? "" : ` ${styles.captionHidden}`}`}>
-        ↑ READS FROM THE REPO · WRITES NOTHING BACK
-      </p>
-
-      <div className={styles.strip}>
-        <span className={styles.lock} aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff4d00" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="4" y="11" width="16" height="10" rx="2" />
-            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-          </svg>
-        </span>
-        <div className={styles.stripText}>
-          <p className={styles.stripTitle}>Local copy of the real repo</p>
-          <p className={styles.stripDesc}>
-            ASR.DesignSystem 4.17.0 · read-only · code only arrives via a developer in the repo
-          </p>
-        </div>
-        <ul className={styles.repoChips}>
-          {REPO_CHIPS.map((chip) => (
-            <li key={chip.title} className={`${styles.repoChip}${current.readsRepo ? ` ${styles.repoChipOn}` : ""}`}>
-              <span className={styles.repoChipTitle}>{chip.title}</span>
-              <span className={styles.repoChipDetail}>{chip.detail}</span>
-            </li>
+              {item.key === "handover" ? (
+                <Handover />
+              ) : (
+                <div className={styles.panels}>
+                  <FigmaPanel step={i} />
+                  <ClaudePanel step={i} animate={!reduced && i === step} />
+                </div>
+              )}
+            </div>
           ))}
-        </ul>
-      </div>
+        </div>
+
+        <p className={`${styles.caption}${current.readsRepo ? "" : ` ${styles.captionHidden}`}`}>
+          ↑ READS FROM THE REPO · WRITES NOTHING BACK
+        </p>
+
+        <Glass className={styles.strip}>
+          <div className={styles.stripHead}>
+            <Tile>
+              <svg
+                width="50%"
+                height="50%"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+            </Tile>
+            <div className={styles.stripText}>
+              <p className={styles.stripTitle}>Local copy of the real repo</p>
+              <p className={styles.stripDesc}>
+                ASR.DesignSystem 4.17.0 · read-only · code only arrives via a developer in the repo
+              </p>
+            </div>
+          </div>
+          <ul className={styles.repoChips}>
+            {REPO_CHIPS.map((chip) => (
+              <li
+                key={chip.title}
+                className={`${styles.repoChip}${current.readsRepo ? ` ${styles.repoChipOn}` : ""}`}
+              >
+                <span className={styles.repoChipTitle}>{chip.title}</span>
+                <span className={styles.repoChipDetail}>{chip.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </Glass>
+      </CasePanel>
     </section>
   );
 }

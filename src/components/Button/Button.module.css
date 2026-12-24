@@ -1,0 +1,90 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.primary {
+  color: #ffffff;
+}
+
+.secondary {
+  color: #d6c8ff;
+}
+
+.fill {
+  display: flex;
+  width: 100%;
+}
+
+.live:hover,
+.hover {
+  filter: brightness(1.12);
+}
+
+.live:active,
+.pressed {
+  filter: brightness(0.92);
+}
+
+.button.disabled {
+  cursor: default;
+  filter: grayscale(0.6);
+  opacity: 0.5;
+}
+
+.s {
+  height: 52px;
+  padding-inline: 26px;
+  font-size: 16px;
+}
+
+.m {
+  height: 54px;
+  padding-inline: 28px;
+  font-size: 16px;
+}
+
+.l {
+  height: 56px;
+  padding-inline: 32px;
+  font-size: 16px;
+}
+
+@media (max-width: 599.98px) {
+  .s,
+  .m,
+  .l {
+    padding-inline: 20px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .m,
+  .l {
+    height: 60px;
+    padding-inline: 36px;
+    font-size: 18px;
+  }
+
+  .s {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

@@ -1,33 +1,11 @@
 import Image from "next/image";
-import { Tag } from "@/components/Tag/Tag";
+import type { ReactNode } from "react";
+import { Glass } from "@/components/Glass/Glass";
 import { IconButton } from "@/components/IconButton/IconButton";
-
-type ProductCardSize = "xs" | "s" | "m" | "l";
-type TagSize = "s" | "m" | "l";
-
-const TAG_SIZE: Record<ProductCardSize, TagSize> = {
-  xs: "s",
-  s: "s",
-  m: "m",
-  l: "l",
-};
-
-const EYEBROW_SIZE_VAR: Record<ProductCardSize, string> = {
-  xs: "var(--font-size-product-card-eyebrow-xs)",
-  s: "var(--font-size-product-card-eyebrow-s)",
-  m: "var(--font-size-product-card-eyebrow-m)",
-  l: "var(--font-size-product-card-eyebrow-l)",
-};
-
-const TITLE_SIZE_VAR: Record<ProductCardSize, string> = {
-  xs: "var(--font-size-product-card-title-xs)",
-  s: "var(--font-size-product-card-title-s)",
-  m: "var(--font-size-product-card-title-m)",
-  l: "var(--font-size-product-card-title-l)",
-};
+import { Tag } from "@/components/Tag/Tag";
+import styles from "./ProductCard.module.css";
 
 type ProductCardProps = {
-  size: ProductCardSize;
   client: string;
   title: string;
   discipline: string;
@@ -35,23 +13,25 @@ type ProductCardProps = {
   mediaSrc: string;
   mediaAlt: string;
   /**
-   * How the media sits in its square: "cover" crops to fill (photos),
+   * How the media sits in its frame: "cover" crops to fill (photos),
    * "contain" shows the whole image (UI mockups that must not be cropped).
    */
   mediaFit?: "cover" | "contain";
-  /**
-   * Fills the width of its parent instead of Figma's default fixed
-   * 448px — used inside Product Card Group, where the parent grid
-   * controls each card's width (equal columns, or full width when
-   * stacked).
-   */
+  /** The image runs up to the right edge of the card. */
+  mediaBleed?: boolean;
+  /** Drawing shown instead of the image. */
+  media?: ReactNode;
+  /** Fills the width of its parent instead of a fixed width. */
   fill?: boolean;
-  /** Title may wrap and push the tag down instead of overflowing the 38px box. */
-  titleWraps?: boolean;
+  /** Third plate behind the card, on the widest viewport. */
+  deep?: boolean;
+  glow?: boolean;
+  /** From 900px up: media on the left, text beside it. */
+  wide?: boolean;
+  headingLevel?: "h2" | "h3";
 };
 
 export function ProductCard({
-  size,
   client,
   title,
   discipline,
@@ -59,69 +39,48 @@ export function ProductCard({
   mediaSrc,
   mediaAlt,
   mediaFit = "cover",
+  mediaBleed = false,
+  media,
   fill = false,
-  titleWraps = false,
+  deep = false,
+  glow = false,
+  wide = false,
+  headingLevel: Heading = "h3",
 }: ProductCardProps) {
-  const tagSize = TAG_SIZE[size];
-
   return (
-    <div
-      // The whole card is one tile: the arrow link is stretched over it, so
-      // hovering anywhere darkens the card and hovers the arrow with it.
-      className={`relative flex ${fill ? "w-full" : "w-[var(--product-card-width)]"} flex-col items-center bg-surface-subtle transition-colors hover:bg-[var(--color-surface-subtle-hover)] has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-[-2px] has-[a:focus-visible]:outline-accent`}
-      style={{
-        gap: "var(--product-card-gap)",
-        paddingBlock: "var(--product-card-padding-block)",
-      }}
+    <Glass
+      as="article"
+      layers={deep ? 3 : 2}
+      radius={24}
+      glow={glow}
+      // The whole card is one tile: the arrow link is stretched over it.
+      className={`${styles.card}${fill ? "" : ` ${styles.fixed}`}${wide ? ` ${styles.wide}` : ""}`}
     >
-      <div
-        className="flex w-full flex-col"
-        style={{
-          gap: "var(--product-card-inner-gap)",
-          paddingInline: "var(--product-card-media-inset, 0px)",
-        }}
-      >
-        <p
-          className="text-center font-semibold text-text-primary"
-          style={{
-            fontSize: EYEBROW_SIZE_VAR[size],
-            lineHeight: "var(--product-card-eyebrow-lh, normal)",
-          }}
+      {media ? (
+        <div className={styles.drawing}>{media}</div>
+      ) : (
+        <div
+          className={`${styles.media}${mediaFit === "contain" ? ` ${styles.contain}` : ""}${mediaBleed ? ` ${styles.bleed}` : ""}`}
         >
-          {client}
-        </p>
-        <div className="relative aspect-square w-full">
           <Image
             src={mediaSrc}
             alt={mediaAlt}
             fill
-            className={mediaFit === "contain" ? "object-contain" : "object-cover"}
+            sizes="(min-width: 1800px) 450px, (min-width: 1440px) 350px, (min-width: 900px) 33vw, 100vw"
+            className={styles.image}
           />
         </div>
-      </div>
-
-      <div
-        className="flex w-full flex-col items-center"
-        style={{ gap: "var(--product-card-inner-gap)" }}
-      >
-        <p
-          className="w-full text-center font-medium text-text-primary"
-          // Figma's title is a fixed 38px-tall box: a longer title wraps and
-          // overflows it instead of pushing the tag down.
-          style={{
-            fontSize: TITLE_SIZE_VAR[size],
-            lineHeight: "normal",
-            ...(titleWraps ? { minHeight: "38px" } : { height: "38px" }),
-          }}
-        >
-          {title}
-        </p>
-        <Tag type="secondary" size={tagSize}>
+      )}
+      <div className={styles.text}>
+        <p className={styles.client}>{client}</p>
+        <Heading className={styles.title}>{title}</Heading>
+        <Tag type="secondary" size="l">
           {discipline}
         </Tag>
+        <div className={styles.action}>
+          <IconButton size="l" href={href} ariaLabel={`View project: ${title}`} stretch />
+        </div>
       </div>
-
-      <IconButton size="l" href={href} ariaLabel={`View project: ${title}`} stretch />
-    </div>
+    </Glass>
   );
 }

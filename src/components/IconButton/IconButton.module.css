@@ -1,0 +1,82 @@
+.root {
+  display: inline-flex;
+  flex: none;
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.disc {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border-radius: 50%;
+  transition: filter 0.2s ease;
+}
+
+.l .disc {
+  width: 56px;
+  height: 56px;
+}
+
+.m .disc {
+  width: 48px;
+  height: 48px;
+}
+
+.s .disc {
+  width: 34px;
+  height: 34px;
+}
+
+.icon {
+  width: 36%;
+  height: 36%;
+}
+
+.live:hover .disc,
+.hover .disc {
+  filter: brightness(1.15);
+}
+
+.live:active .disc,
+.pressed .disc {
+  filter: brightness(0.92);
+}
+
+.stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.stretch:focus-visible {
+  outline: none;
+}
+
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .l .disc {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .l .disc {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .l .disc {
+    width: 64px;
+    height: 64px;
+  }
+}

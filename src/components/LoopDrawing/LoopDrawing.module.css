@@ -1,0 +1,10 @@
+.loop {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.active {
+  filter: drop-shadow(0 0 12px rgba(134, 98, 255, 0.8));
+}

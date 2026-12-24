@@ -1,0 +1,152 @@
+.bar {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding-top: var(--nav-top);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.item {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--nav-font-size);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.itemIcon {
+  color: var(--color-accent);
+}
+
+.item:hover {
+  color: var(--color-accent-hover);
+}
+
+.active {
+  color: var(--color-accent);
+}
+
+.active .label {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.logo {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--nav-logo-size);
+  height: var(--nav-logo-size);
+}
+
+.logoImage {
+  object-fit: cover;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -8px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.menuIcon {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+.menuIcon i {
+  position: absolute;
+  top: 8px;
+  right: 4px;
+  left: 4px;
+  height: 2px;
+  background: var(--color-text-primary);
+  border-radius: 2px;
+}
+
+.menuIcon i:nth-child(2) {
+  top: 13.33px;
+}
+
+.menuIcon i:nth-child(3) {
+  top: 18.66px;
+}
+
+.menuIcon i:nth-child(4) {
+  top: 24px;
+  left: 16px;
+  background: var(--color-accent);
+}
+
+.sticky {
+  --nav-logo-size: 48px;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding-block: 8px;
+  visibility: hidden;
+  background: rgba(38, 40, 46, 0.86);
+  border-bottom: 1px solid rgba(170, 160, 255, 0.28);
+  box-shadow:
+    0 14px 30px -12px rgba(0, 0, 0, 0.7),
+    0 1px 18px rgba(124, 98, 255, 0.16);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transform: translateY(-110%);
+  transition:
+    transform 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+    visibility 0.5s;
+}
+
+.stuck {
+  visibility: visible;
+  transform: none;
+}
+
+@media (min-width: 900px) {
+  .item {
+    display: flex;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .sticky {
+    --nav-logo-size: 60px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .sticky {
+    --nav-logo-size: 72px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .sticky {
+    --nav-logo-size: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky,
+  .item {
+    transition: none;
+  }
+}

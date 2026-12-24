@@ -1,33 +1,82 @@
-/*
- * Marquee for M/S/XS (<1200px). The track renders the logo sequence
- * twice back to back and animates by exactly -50% of its own width
- * (max-content, so that's exactly one full sequence) — since both
- * halves are identical, the loop point is visually seamless with no
- * jump or reset.
- */
-
-.viewport {
-  overflow: hidden;
+.section {
+  position: relative;
+  isolation: isolate;
 }
 
-.track {
+.logos {
+  --scale: 0.72px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 36px;
+  list-style: none;
+}
+
+.pill {
   display: flex;
   align-items: center;
-  width: max-content;
-  animation: marquee 30s linear infinite;
+  justify-content: center;
+  height: 80px;
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.75);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
+.logo {
+  width: calc(var(--w) * var(--scale));
+  height: calc(var(--h) * var(--scale));
+  object-fit: contain;
+  opacity: 0.88;
+  filter: brightness(0) invert(1);
+}
+
+@media (min-width: 600px) {
+  .logos {
+    --scale: 0.62px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+@media (min-width: 900px) {
+  .logos {
+    --scale: 0.85px;
+    gap: 24px;
+    margin-top: 44px;
   }
-  to {
-    transform: translateX(-50%);
+
+  .pill {
+    height: 100px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .logos {
+    --scale: 0.61px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .pill {
+    height: 78px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .logos {
+    --scale: 0.74px;
+  }
+
+  .pill {
+    height: 92px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .logos {
+    --scale: 1px;
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .pill {
+    height: 120px;
   }
 }

@@ -1,0 +1,271 @@
+.card {
+  --inset: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--inset) var(--inset) 34px;
+  text-align: center;
+  transition: filter 0.2s ease;
+}
+
+.card:hover {
+  filter: brightness(1.06);
+}
+
+.card:has(a:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.fixed {
+  width: 448px;
+  max-width: 100%;
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.12;
+  border-radius: 14px;
+}
+
+.image {
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.contain .image {
+  padding: 20px;
+  object-fit: contain;
+}
+
+/* Up to the glass edge itself: past the card padding, minus the rim. */
+.bleed {
+  transform: translateX(calc(var(--inset) - 1.5px));
+}
+
+.bleed .image {
+  border-radius: 0;
+}
+
+.drawing {
+  width: 100%;
+  padding: 14px 6px 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
+.client {
+  margin-top: 22px;
+  font-weight: var(--font-weight-medium);
+  font-size: 17px;
+  line-height: 24px;
+  color: var(--color-accent);
+}
+
+.title {
+  margin-block: 4px 16px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.3px;
+}
+
+.action {
+  margin-top: 24px;
+}
+
+@media (min-width: 600px) {
+  .card {
+    --inset: 16px;
+  }
+
+  .title {
+    font-size: 26px;
+    line-height: 34px;
+  }
+}
+
+@media (min-width: 900px) {
+  .card {
+    --inset: 10px;
+    padding-bottom: 24px;
+  }
+
+  .media {
+    aspect-ratio: 1;
+  }
+
+  .contain .image {
+    padding: 10px;
+  }
+
+  .client {
+    font-size: 15px;
+  }
+
+  .title {
+    font-size: 19px;
+    line-height: 27px;
+  }
+
+  .card:not(.wide) .text > span {
+    height: 34px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+
+  .card.wide {
+    flex-direction: row;
+    gap: 36px;
+    padding: 24px 28px;
+    text-align: left;
+  }
+
+  .wide .drawing {
+    flex: 0 0 41%;
+    padding: 0;
+  }
+
+  .wide .text {
+    flex: 1 1 0;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .wide .client {
+    margin-top: 0;
+  }
+
+  .wide .title {
+    font-size: 29px;
+    line-height: 39px;
+  }
+
+  .wide .action {
+    margin-top: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .card {
+    --inset: 14px;
+    padding-bottom: 34px;
+  }
+
+  .contain .image {
+    padding: 20px;
+  }
+
+  .client {
+    font-size: 17px;
+  }
+
+  .title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .card:not(.wide) .text > span {
+    height: 38px;
+    padding-inline: 18px;
+    font-size: 15px;
+  }
+
+  .card.wide {
+    gap: 64px;
+    padding: 30px 40px;
+  }
+
+  .wide .drawing {
+    flex-basis: 370px;
+  }
+
+  .wide .title {
+    font-size: 32px;
+    line-height: 42px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .card {
+    --inset: 16px;
+  }
+
+  .title {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .card.wide {
+    gap: 84px;
+    padding: 36px 52px;
+  }
+
+  .wide .drawing {
+    flex-basis: 430px;
+  }
+
+  .wide .title {
+    font-size: 36px;
+    line-height: 46px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .card {
+    --inset: 20px;
+    padding-bottom: 44px;
+  }
+
+  .contain .image {
+    padding: 28px;
+  }
+
+  .client {
+    margin-top: 30px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .title {
+    margin-bottom: 20px;
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .action {
+    margin-top: 32px;
+  }
+
+  .card:not(.wide) .text > span {
+    height: 42px;
+    padding-inline: 20px;
+    font-size: 16px;
+  }
+
+  .card.wide {
+    gap: 120px;
+    padding: 44px 72px;
+  }
+
+  .wide .drawing {
+    flex-basis: 560px;
+  }
+
+  .wide .title {
+    font-size: 42px;
+    line-height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

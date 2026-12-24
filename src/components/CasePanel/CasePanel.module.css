@@ -1,0 +1,52 @@
+.header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.intro {
+  max-width: 760px;
+  margin: 14px auto 0;
+}
+
+.narrow {
+  max-width: 620px;
+}
+
+.panel {
+  margin-right: calc(2 * var(--stack));
+  padding: 28px 16px 32px;
+}
+
+@media (min-width: 600px) {
+  .panel {
+    padding: 34px 24px 40px;
+  }
+}
+
+@media (min-width: 900px) {
+  .header {
+    margin-bottom: 40px;
+  }
+
+  .panel {
+    padding: 40px 32px 48px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .panel {
+    padding: 44px 38px 52px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .panel {
+    padding: 52px 46px 60px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .panel {
+    padding: 64px 60px 72px;
+  }
+}

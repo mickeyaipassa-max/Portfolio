@@ -41,11 +41,11 @@ export default function CaseAsr() {
         <CaseFacts />
       </div>
 
-      <div className={`grid-container ${styles.challenge}`}>
+      <div className="grid-container section">
         <CaseChallenge />
       </div>
 
-      <div className={`grid-container ${styles.section} ${styles.journey}`}>
+      <div className="grid-container section">
         <PhotoTextCard
           backPhoto={{
             src: "/case-asr/journey-back.webp",
@@ -63,38 +63,35 @@ export default function CaseAsr() {
             "Rather than starting with screens, I started by looking at the existing application journey as a whole. I mapped the flow from start to finish and combined this with available data, existing UX knowledge and the different requirements surrounding the application process.",
             "This helped me identify where customers experienced friction, where similar problems were solved in different ways, and where product-specific solutions had created unnecessary complexity.",
           ]}
-          shadow
-          variant="tight"
+          screens
         />
       </div>
 
-      <div className={`grid-container ${styles.section} ${styles.findings}`}>
+      <div className={`grid-container section ${styles.findings}`}>
         <CaseFindings />
       </div>
 
-      <div className={`grid-container ${styles.section} ${styles.conclusion}`}>
+      <div className={`grid-container section ${styles.conclusion}`}>
         <CaseConclusion />
       </div>
 
-      <div className={`grid-container ${styles.section} ${styles.principles}`}>
+      <div className="grid-container section">
         <CasePrinciples />
       </div>
 
-      <div className={`grid-container ${styles.section} ${styles.behaviour}`}>
+      <div className="grid-container section">
         <CaseBehaviour />
       </div>
 
-      <div className={`grid-container ${styles.section} ${styles.carousel}`}>
+      <div className="section">
         <CaseCarousel />
       </div>
 
-      <div className={`grid-container ${styles.section} ${styles.results}`}>
+      <div className="grid-container section">
         <CaseResults />
       </div>
 
-      <div className={`grid-container ${styles.section} ${styles.footer}`}>
-        <Footer hrefs={NAV_HREFS} />
-      </div>
+      <Footer hrefs={NAV_HREFS} />
     </div>
   );
 }

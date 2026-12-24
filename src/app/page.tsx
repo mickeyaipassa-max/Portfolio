@@ -5,6 +5,7 @@ import { AboutIntro } from "@/components/AboutIntro/AboutIntro";
 import { Contact } from "@/components/Contact/Contact";
 import { Footer } from "@/components/Footer/Footer";
 import { CardGrid, type Service } from "@/components/CardGrid/CardGrid";
+import { Halo } from "@/components/Glass/Glass";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { ProductCardGroup } from "@/components/ProductCardGroup/ProductCardGroup";
 import { PROJECTS } from "@/components/ProductCardGroup/projects";
@@ -38,66 +39,52 @@ const HOW_I_WORK: [Service, Service, Service, Service] = [
   },
 ];
 
+const HREFS = {
+  "latest-work": "/latest-work",
+  "about-me": "/about",
+  expertises: "/expertises",
+  contact: "/contact",
+};
+
 export default function Home() {
   return (
-    <>
-      {/* Temporary test hrefs for visual validation only — Figma defines no
-          link destinations, so these are not part of the component's design.
-          No activeItem here: Home has no corresponding nav section, so every
-          item stays in its default state. */}
-      <Navigation
-        hrefs={{
-          "latest-work": "/latest-work",
-          "about-me": "/about",
-          expertises: "/expertises",
-          contact: "/contact",
-        }}
-      />
+    <div className={styles.page}>
+      <Navigation hrefs={HREFS} />
       <Hero />
 
-      <div className={`grid-container ${styles.heroToIlto}`}>
+      <div className={`grid-container ${styles.first}`}>
         <IHeartTo />
       </div>
 
-      <div className={`grid-container ${styles.iltoToHeading}`}>
+      <section className="grid-container section">
+        <Halo left="18%" top="100px" width="70%" height="800px" strength={0.35} />
         <SectionHeading>Latest work...</SectionHeading>
-      </div>
+        <div className={styles.cards}>
+          <ProductCardGroup projects={PROJECTS} deep />
+        </div>
+      </section>
 
-      <div className="grid-container relative isolate mt-6">
-        <div className={styles.orangeBackdrop} aria-hidden="true" />
-        <ProductCardGroup projects={PROJECTS} />
-      </div>
-
-      <div className={`grid-container ${styles.pcgToHowIWorkHeading}`}>
+      <section className="grid-container section">
+        <Halo left="40%" top="40px" width="60%" height="540px" strength={0.26} />
         <SectionHeading>How I work</SectionHeading>
-      </div>
+        <div className={styles.cards}>
+          <CardGrid services={HOW_I_WORK} />
+        </div>
+      </section>
 
-      <div className={`grid-container ${styles.howIWorkHeadingToCards}`}>
-        <CardGrid services={HOW_I_WORK} />
-      </div>
-
-      <div className={`grid-container ${styles.howIWorkToLogoCarousel}`}>
+      <div className="grid-container section">
         <LogoCarousel />
       </div>
 
-      <div className={`${styles.aboutIntroWrap} ${styles.logoCarouselToAboutIntro}`}>
+      <div className={`grid-container section ${styles.intro}`}>
         <AboutIntro />
       </div>
 
-      <div className={`${styles.contactWrap} ${styles.aboutIntroToContact}`}>
+      <div className="grid-container section">
         <Contact />
       </div>
 
-      <div className={`${styles.contactWrap} ${styles.contactToFooter}`}>
-        <Footer
-          hrefs={{
-            "latest-work": "/latest-work",
-            "about-me": "#about-me",
-            expertises: "/expertises",
-            contact: "/contact",
-          }}
-        />
-      </div>
-    </>
+      <Footer hrefs={HREFS} />
+    </div>
   );
 }

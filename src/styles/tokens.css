@@ -1,225 +1,131 @@
 /*
- * Design tokens — derived from Figma "Portfolio" page (Home section,
- * 6 breakpoint frames: XS <599, S 600-899, M 900-1199, L 1200-1439,
- * XL 1440-1799, XXL 1800+). No Figma variables/styles exist in the file;
- * these are the literal values applied on canvas.
+ * Design tokens for the dark glass design ("glasvariant" on the design
+ * canvas). The canvas has one board per viewport: XS 390, S 600, M 900,
+ * L 1200, XL 1440 and XXL 1800. Every value below is the one its board uses.
  * --font-family-base is supplied by next/font (see layout.tsx).
  */
 
 :root {
   /* Color */
-  --color-background: #ffffff;
-  --color-text-primary: #000000;
-  --color-text-secondary: #595959;
-  --color-accent: #ff4d00;
-  --color-accent-hover: #ff8000;
-  --color-accent-pressed: #d44000;
-  --color-disabled-bg: #c1c1c1;
-  --color-disabled-text: #636363;
-  --color-brand-black: #1d1d1d;
-  --color-border-subtle: #c7c7c7;
-  --color-surface-subtle: #f9f9f9;
-  --color-surface-subtle-hover: #f0f0f0;
-  --color-surface-muted: #d4d4d4;
-  --color-surface-accent-subtle: #fff6f1;
+  --color-text-primary: #f5f4fc;
+  --color-text-secondary: #c9cbd3;
+  --color-accent: #c9baff;
+  --color-accent-hover: #b9a6ff;
+  --color-number: #a3a6b4;
+  --color-placeholder: #9a9ca8;
+
+  /* Glass */
+  --glass-face: linear-gradient(135deg, #2f363f 0%, #272b31 34%, #23262b 62%, #262430 100%);
+  --glass-face-dim: linear-gradient(135deg, #3a3d44 0%, #31343a 45%, #2b2d33 100%);
+  --glass-edge: linear-gradient(
+    120deg,
+    #b4c8ff 0%,
+    rgba(150, 170, 255, 0.55) 26%,
+    rgba(150, 130, 255, 0.42) 58%,
+    #a862ff 88%,
+    #c79bff 100%
+  );
+  --glass-edge-dim: linear-gradient(
+    120deg,
+    rgba(190, 200, 255, 0.42) 0%,
+    rgba(160, 160, 220, 0.16) 40%,
+    rgba(160, 130, 255, 0.42) 100%
+  );
+  --glass-edge-chip: linear-gradient(120deg, #aebfff, rgba(150, 130, 255, 0.45) 45%, #a566ff);
+  --glass-edge-bright: linear-gradient(120deg, #ffffff 0%, #b9c6ff 30%, #a48cff 62%, #f3e9ff 92%);
+  --glass-fill-primary: linear-gradient(100deg, #4a6be0 0%, #6257e2 42%, #7a42de 74%, #963cdc 100%);
+  --glass-fill-chip: linear-gradient(105deg, #343a44, #303239 50%, #342f40);
 
   /* Font weight */
-  --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --font-weight-black: 900;
+  --font-weight-bold: 700;
 
-  /* Type scale — base values = XS (<599px) */
-  --font-size-heading-primary: 24px;
-  --font-size-heading-secondary: 16px;
-  --font-size-subheading: 14px;
-  --font-size-body: 12px;
-  /* --font-size-hero and --font-size-nav-link are intentionally unset
-     below 900px: both are hidden on S/XS by design. */
+  /* Type */
+  --h2-size: 32px;
+  --h2-line: 40px;
+  --card-title-size: 19px;
+  --body-size: 16px;
 
-  /* Button component: Size is an explicit prop (S/M/L), not
-     viewport-driven — Figma defines it as 3 fixed component variants
-     with no confirmed breakpoint mapping, unlike nav-link/hero.
-     Measured directly from the "Button" component set. */
-  --font-size-button-s: 14px;
-  --font-size-button-m: 16px;
-  --font-size-button-l: 18px;
-  --button-padding-block-s: 12px;
-  --button-padding-block-m: 16px;
-  --button-padding-block-l: 16px;
-  --button-padding-inline: 40px;
-  --button-radius: 8px;
+  /* Navigation and footer */
+  --nav-logo-size: 76px;
+  --nav-top: 16px;
+  --nav-font-size: 16px;
+  --footer-logo-size: 96px;
 
-  /* Tag component: also an explicit S/M/L prop, measured directly from
-     the "Tag" component set. Numerically coincides with the Button
-     scale but kept separate — Figma has no shared variable tying them
-     together, so this isn't assumed to be one system. */
-  --font-size-tag-s: 14px;
-  --font-size-tag-m: 16px;
-  --font-size-tag-l: 18px;
-  --tag-padding-block: 8px;
-  --tag-padding-inline-s: 16px;
-  --tag-padding-inline-m: 24px;
-  --tag-padding-inline-l: 24px;
-  --tag-radius: 90px;
-
-  /* Card component: Size is an explicit prop (S/M/L). Width is fixed
-     at 388px in Figma (layoutSizingHorizontal: FIXED); height is HUG
-     (content-driven), so no height token is needed. */
-  --card-width: 388px;
-  --card-radius: 16px;
-  --card-gap: 10px;
-  --card-padding-s: 24px 16px;
-  --card-padding-m: 32px 24px;
-  --card-padding-l: 40px 24px;
-  --font-size-card-title-s: 16px;
-  --font-size-card-title-m: 18px;
-  --font-size-card-title-l: 20px;
-  --font-size-card-body-s: 14px;
-  --font-size-card-body-m: 16px;
-  --font-size-card-body-l: 18px;
-
-  /* Icon Card component: Size is an explicit prop (S/M/L). Padding
-     (40px block / 24px inline), radius and the icon's own 40x40 size
-     are constant across all three sizes — measured directly from the
-     "Icon Card" component set; only font sizes and the
-     description-to-Tag gap actually scale down. */
-  --font-size-icon-card-title-s: 16px;
-  --font-size-icon-card-title-m: 18px;
-  --font-size-icon-card-title-l: 20px;
-  --font-size-icon-card-body-s: 14px;
-  --font-size-icon-card-body-m: 16px;
-  --font-size-icon-card-body-l: 18px;
-  --icon-card-body-gap-s: 32px;
-  --icon-card-body-gap-m: 40px;
-  --icon-card-body-gap-l: 40px;
-
-  /* Product Card component: Size is an explicit prop (S/M/L/XS).
-     Media area is a fixed 448px square at every size — only the
-     eyebrow/title text and the nested Tag/Button size scale down.
-     Measured directly from the "Product Card" component set. */
-  --product-card-width: 448px;
-  --product-card-gap: 56px;
-  --product-card-padding-block: 24px;
-  --product-card-inner-gap: 16px;
-  --font-size-product-card-eyebrow-xs: 16px;
-  --font-size-product-card-eyebrow-s: 20px;
-  --font-size-product-card-eyebrow-m: 20px;
-  --font-size-product-card-eyebrow-l: 24px;
-  --font-size-product-card-title-xs: 20px;
-  --font-size-product-card-title-s: 24px;
-  --font-size-product-card-title-m: 28px;
-  --font-size-product-card-title-l: 32px;
-
-  /* Product Card Group: a 3-column row of Product Cards (no gap —
-     each card's own bg-surface-subtle provides the visual separation)
-     that stacks vertically below 900px. Measured from the "Product
-     Card Group" component set, which only defines 5 of our 6
-     breakpoints (no dedicated <600px variant) — below 600px this
-     extrapolates the same stacked layout, which is the closest
-     confirmed behavior. */
-  --product-card-group-padding: 16px;
-  --product-card-group-shadow: 0 0 12.9px rgba(0, 0, 0, 0.15);
-  --product-card-group-stack-gap: 16px;
-
-  /* Section heading (e.g. "Latest work..."): measured as a constant
-     40px Semi Bold at all 6 breakpoints on the Home page — does NOT
-     follow --font-size-heading-primary's responsive scale (24/32/40),
-     so kept as its own token rather than assumed to be the same
-     token the designer just forgot to update. */
-  --font-size-section-heading: 40px;
-
-  /* Navigation logo size — from the Navigatie component (Size4/5/6).
-     XS uses 84px, not Size6's 60px: every XS frame in Figma (Home, About
-     me, the case page) instantiates the Size5 variant (84px logo, 100px
-     bar) rather than Size6. */
-  --nav-logo-size: 84px;
-
-  /* Logo Carousel: measured from the "Logo Carousel" component set.
-     Container padding/radius/bg are constant at every breakpoint.
-     Heading size follows its own scale (24/32/40), breaking at 600px
-     and 1200px — not the same thresholds as --font-size-heading-primary
-     (600/900), so kept separate. Row gap has no clean pattern across
-     tiers, reproduced as measured. Each logo has two fixed sizes: the
-     "large" set (XXL/XL, 1440px+) and the "small" set used everywhere
-     below that, including inside the marquee — a real 2-tier scale
-     confirmed by identical values at L/M/S/XS, not fluid. */
-  --logo-carousel-radius: 16px;
-  --logo-carousel-padding-block: 40px;
-  --logo-carousel-gap: 40px;
-  --font-size-logo-carousel-heading: 24px;
-  --logo-carousel-row-gap: 24px;
-
-  --logo-om-size: 63px;
-  --logo-lotus-w: 123px;
-  --logo-lotus-h: 23px;
-  --logo-asr-w: 136px;
-  --logo-asr-h: 83px;
-  --logo-freshcotton-w: 132px;
-  --logo-freshcotton-h: 21.91px;
-  --logo-rocketsourcers-w: 183px;
-  --logo-rocketsourcers-h: 27px;
-  --logo-knaap-w: 121px;
-  --logo-knaap-h: 17px;
+  /* Layout: offset of the glass plates behind a card, card padding, gap
+     between cards, gap between page sections. */
+  --stack: 6px;
+  --card-padding: 20px;
+  --card-gap: 24px;
+  --section-gap: 72px;
+  --tile-size: 46px;
 }
 
 @media (min-width: 600px) {
   :root {
-    --font-size-heading-primary: 32px;
-    --font-size-body: 14px;
-    --nav-logo-size: 84px;
-    --font-size-logo-carousel-heading: 32px;
-    --logo-carousel-row-gap: 40px;
+    --h2-size: 36px;
+    --h2-line: 44px;
+    --footer-logo-size: 100px;
+    --stack: 7px;
+    --card-padding: 24px;
+    --section-gap: 80px;
+    --tile-size: 48px;
   }
 }
 
 @media (min-width: 900px) {
   :root {
-    --font-size-hero: 80px;
-    --font-size-nav-link: 14px;
-    --font-size-heading-primary: 40px;
-    --font-size-subheading: 16px;
+    --nav-logo-size: 80px;
+    --nav-top: 18px;
+    --nav-font-size: 15px;
+    --card-gap: 22px;
+    --section-gap: 92px;
   }
 }
 
 @media (min-width: 1200px) {
   :root {
-    --font-size-hero: 100px;
-    --font-size-heading-secondary: 18px;
-    --font-size-subheading: 24px;
-    --nav-logo-size: 88px;
-    --font-size-logo-carousel-heading: 40px;
-    --logo-carousel-row-gap: 24px;
+    --nav-logo-size: 84px;
+    --footer-logo-size: 105px;
+    --stack: 8px;
+    --card-gap: 26px;
+    --section-gap: 96px;
   }
 }
 
 @media (min-width: 1440px) {
   :root {
-    --font-size-hero: 140px;
-    --font-size-nav-link: 16px;
-    --font-size-heading-secondary: 20px;
-    --font-size-subheading: 32px;
-    --font-size-body: 16px;
-    --nav-logo-size: 112px;
-    --logo-carousel-row-gap: 32px;
-    --logo-om-size: 78px;
-    --logo-lotus-w: 147.52px;
-    --logo-lotus-h: 27.88px;
-    --logo-asr-w: 160px;
-    --logo-asr-h: 77px;
-    --logo-freshcotton-w: 190.99px;
-    --logo-freshcotton-h: 31.7px;
-    --logo-rocketsourcers-w: 217px;
-    --logo-rocketsourcers-h: 32px;
-    --logo-knaap-w: 161px;
-    --logo-knaap-h: 22px;
+    --h2-size: 40px;
+    --h2-line: 48px;
+    --card-title-size: 21px;
+    --body-size: 17px;
+    --nav-logo-size: 100px;
+    --nav-top: 20px;
+    --nav-font-size: 16px;
+    --footer-logo-size: 125px;
+    --stack: 9px;
+    --card-padding: 28px;
+    --card-gap: 28px;
+    --section-gap: 112px;
+    --tile-size: 56px;
   }
 }
 
 @media (min-width: 1800px) {
   :root {
-    --font-size-nav-link: 18px;
+    --h2-size: 48px;
+    --h2-line: 56px;
+    --card-title-size: 22px;
+    --body-size: 18px;
     --nav-logo-size: 120px;
-    --logo-carousel-row-gap: 80px;
+    --nav-top: 28px;
+    --nav-font-size: 18px;
+    --footer-logo-size: 150px;
+    --stack: 12px;
+    --card-padding: 34px;
+    --card-gap: 32px;
+    --section-gap: 140px;
+    --tile-size: 64px;
   }
 }

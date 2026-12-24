@@ -1,0 +1,135 @@
+.portrait {
+  --wall-from: -2;
+  --wall-to: -1;
+  position: absolute;
+  width: calc(366 * var(--unit));
+  height: calc(480 * var(--unit));
+  pointer-events: none;
+}
+
+.photo,
+.shadow {
+  position: absolute;
+  max-width: none;
+  width: calc(366 * var(--unit));
+  height: calc(480 * var(--unit));
+  object-fit: cover;
+}
+
+.photo {
+  top: 0;
+  left: 0;
+  transform: scaleX(-1);
+}
+
+.floorLight,
+.wall,
+.floor,
+.contact {
+  position: absolute;
+}
+
+.floorLight {
+  left: calc(-276 * var(--unit));
+  top: calc(324 * var(--unit));
+  width: calc(1000 * var(--unit));
+  height: calc(260 * var(--unit));
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(172, 164, 226, 0.3) 0%,
+    rgba(150, 140, 214, 0.15) 45%,
+    rgba(140, 130, 210, 0) 100%
+  );
+}
+
+.wall {
+  left: calc(-100 * var(--unit));
+  top: calc(-196 * var(--unit));
+  width: calc(760 * var(--unit));
+  height: calc(553 * var(--unit));
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent calc(var(--wall-from) * var(--unit)),
+    #000 calc(var(--wall-to) * var(--unit))
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent calc(var(--wall-from) * var(--unit)),
+    #000 calc(var(--wall-to) * var(--unit))
+  );
+}
+
+.wallFar {
+  left: calc(178 * var(--unit));
+  top: calc(206 * var(--unit));
+  opacity: 0.5;
+  filter: brightness(0) blur(calc(13 * var(--unit)));
+  transform: scale(-1.1, 1.1);
+  transform-origin: 50% 100%;
+}
+
+.wallNear {
+  left: calc(128 * var(--unit));
+  top: calc(204 * var(--unit));
+  opacity: 0.3;
+  filter: brightness(0) blur(calc(7 * var(--unit)));
+  transform: scaleX(-1);
+}
+
+.floor {
+  left: calc(-100 * var(--unit));
+  top: calc(353 * var(--unit));
+  width: calc(800 * var(--unit));
+  height: calc(200 * var(--unit));
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 calc(9 * var(--unit)));
+  mask-image: linear-gradient(180deg, transparent 0, #000 calc(9 * var(--unit)));
+}
+
+.floorShadow {
+  left: calc(100 * var(--unit));
+  top: calc(-353 * var(--unit));
+  opacity: 0.66;
+  filter: brightness(0) blur(calc(7 * var(--unit)));
+  transform: translate(calc(26 * var(--unit)), calc(4 * var(--unit))) skewX(-58deg) scale(-1, 0.3);
+  transform-origin: 50% 88%;
+}
+
+/* Where the shoes and chair legs touch the floor. */
+.contact {
+  background: rgba(4, 4, 10, 0.7);
+  border-radius: 50%;
+}
+
+.contact1 {
+  left: calc(122 * var(--unit));
+  top: calc(452 * var(--unit));
+  width: calc(96 * var(--unit));
+  height: calc(20 * var(--unit));
+  filter: blur(calc(7 * var(--unit)));
+}
+
+.contact2 {
+  left: calc(42 * var(--unit));
+  top: calc(382 * var(--unit));
+  width: calc(104 * var(--unit));
+  height: calc(18 * var(--unit));
+  filter: blur(calc(7 * var(--unit)));
+}
+
+.contact3 {
+  left: calc(191 * var(--unit));
+  top: calc(382 * var(--unit));
+  width: calc(46 * var(--unit));
+  height: calc(12 * var(--unit));
+  filter: blur(calc(5 * var(--unit)));
+}
+
+.contact4 {
+  left: calc(292 * var(--unit));
+  top: calc(324.5 * var(--unit));
+  width: calc(40 * var(--unit));
+  height: calc(11 * var(--unit));
+  filter: blur(calc(5 * var(--unit)));
+}

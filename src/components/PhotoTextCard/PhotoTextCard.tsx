@@ -1,8 +1,10 @@
+import { Halo } from "@/components/Glass/Glass";
+import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import styles from "./PhotoTextCard.module.css";
 
 /**
- * Oversized-image crop, expressed exactly as Figma stores it (percentages
- * of the photo box). Omitted for a plain object-fit:cover fill.
+ * Oversized-image crop, in percentages of the photo box. Omitted for a plain
+ * object-fit: cover fill.
  */
 type Crop = { width: string; height: string; left: string; top: string };
 
@@ -12,99 +14,25 @@ export type PhotoTextCardProps = {
   backPhoto: PhotoTextCardPhoto;
   frontPhoto: PhotoTextCardPhoto;
   heading: string;
-  /**
-   * Second heading line. Below XXL a hard line break sits before it
-   * (Figma's heading has a manual "\n" there); at XXL it flows on.
-   */
+  /** Second heading line. */
   headingSecondLine?: string;
   subheading?: string;
   paragraphs: string[];
-  /** Soft drop shadow (0 0 12.9px, 15%) on both photos. */
-  shadow?: boolean;
-  /**
-   * "tight" is how the "Understanding the existing journey" instance is
-   * set in Figma: body copy stays 14px until L (1200px) instead of
-   * stepping up to 16px already at M, and the stacked text block has
-   * different paddings (see the CSS).
-   */
-  variant?: "default" | "tight";
+  /** Screens of a product instead of photos: softer edge, no coloured glow. */
+  screens?: boolean;
 };
 
 function PhotoImage({ photo }: { photo: PhotoTextCardPhoto }) {
-  if (photo.crop) {
-    return (
-      <div className={styles.photoCrop}>
-        <img
-          src={photo.src}
-          alt={photo.alt}
-          className={styles.photoCropImg}
-          style={photo.crop}
-        />
-      </div>
-    );
-  }
-  return <img src={photo.src} alt={photo.alt} className={styles.photoCoverImg} />;
-}
-
-function PhotoStack({
-  className,
-  backPhoto,
-  frontPhoto,
-  shadow,
-}: {
-  className: string;
-  backPhoto: PhotoTextCardPhoto;
-  frontPhoto: PhotoTextCardPhoto;
-  shadow: boolean;
-}) {
-  const shadowClass = shadow ? ` ${styles.shadowed}` : "";
   return (
-    <div className={className}>
-      <div className={`${styles.photoBack}${shadowClass}`}>
-        <PhotoImage photo={backPhoto} />
-      </div>
-      <div className={`${styles.photoFront}${shadowClass}`}>
-        <PhotoImage photo={frontPhoto} />
-      </div>
-    </div>
-  );
-}
-
-function TextContent({
-  heading,
-  headingSecondLine,
-  subheading,
-  paragraphs,
-  variant,
-}: Pick<
-  PhotoTextCardProps,
-  "heading" | "headingSecondLine" | "subheading" | "paragraphs" | "variant"
->) {
-  return (
-    <div className={styles.textCard}>
-      <p className={`${styles.heading}${headingSecondLine ? ` ${styles.headingMulti}` : ""}`}>
-        {heading}
-        {headingSecondLine && (
-          <>
-            {" "}
-            <br className={styles.headingBreak} />
-            {headingSecondLine}
-          </>
-        )}
-      </p>
-      {subheading && (
-        <div className={styles.subheadingWrap}>
-          <p className={styles.subheading}>{subheading}</p>
-        </div>
-      )}
-      <div className={`${styles.body}${variant === "tight" ? ` ${styles.bodyCompact}` : ""}`}>
-        {paragraphs.map((text, i) => (
-          <p key={i} className={i > 0 ? styles.spaced : undefined}>
-            {text}
-          </p>
-        ))}
-      </div>
-    </div>
+    // Free crops that object-fit can't express.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={photo.src}
+      alt={photo.alt}
+      className={photo.crop ? styles.cropped : styles.cover}
+      style={photo.crop}
+      loading="lazy"
+    />
   );
 }
 
@@ -115,35 +43,37 @@ export function PhotoTextCard({
   headingSecondLine,
   subheading,
   paragraphs,
-  shadow = false,
-  variant = "default",
+  screens = false,
 }: PhotoTextCardProps) {
-  const text = { heading, headingSecondLine, subheading, paragraphs, variant };
   return (
-    <div className={`${styles.card}${variant === "tight" ? ` ${styles.tight}` : ""}`}>
-      <div className={styles.stacked}>
-        <PhotoStack
-          className={styles.stackedPhotos}
-          backPhoto={backPhoto}
-          frontPhoto={frontPhoto}
-          shadow={shadow}
-        />
-        <div className={styles.stackedContent}>
-          <TextContent {...text} />
+    <section className={`${styles.card}${screens ? ` ${styles.screens}` : ""}`}>
+      <Halo left="0%" top="-40px" width="60%" height="600px" strength={0.24} />
+      <div className={styles.photos}>
+        <div className={`${styles.photo} ${styles.back}`}>
+          <PhotoImage photo={backPhoto} />
+        </div>
+        <div className={`${styles.photo} ${styles.front}`}>
+          <PhotoImage photo={frontPhoto} />
         </div>
       </div>
-
-      <div className={styles.row}>
-        <PhotoStack
-          className={styles.rowPhotos}
-          backPhoto={backPhoto}
-          frontPhoto={frontPhoto}
-          shadow={shadow}
-        />
-        <div className={styles.rowContent}>
-          <TextContent {...text} />
+      <div className={styles.text}>
+        <SectionHeading align="start">
+          {heading}
+          {headingSecondLine && (
+            <>
+              {" "}
+              <br />
+              {headingSecondLine}
+            </>
+          )}
+        </SectionHeading>
+        {subheading && <p className={styles.subheading}>{subheading}</p>}
+        <div className={styles.body}>
+          {paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

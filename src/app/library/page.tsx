@@ -3,6 +3,7 @@ import { IconButton } from "@/components/IconButton/IconButton";
 import { Tag } from "@/components/Tag/Tag";
 import { Card } from "@/components/Card/Card";
 import { IconCard } from "@/components/IconCard/IconCard";
+import { PROJECTS } from "@/components/ProductCardGroup/projects";
 import { ProductCard } from "@/components/ProductCard/ProductCard";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 
@@ -135,7 +136,7 @@ function NavItemDemo({
   size: "s" | "m" | "l";
   state: "default" | "hover" | "active";
 }) {
-  const textColor = state === "default" ? "#000000" : "var(--color-accent)";
+  const textColor = state === "default" ? "var(--color-text-primary)" : "var(--color-accent)";
   const underline = state === "active";
 
   return (
@@ -161,8 +162,6 @@ const BUTTON_TYPES = ["primary", "secondary"] as const;
 const BUTTON_STATES = ["default", "hover", "pressed", "disabled"] as const;
 const TAG_TYPES = ["primary", "secondary"] as const;
 const SIZES = ["s", "m", "l"] as const;
-const PRODUCT_CARD_SIZES = ["xs", "s", "m", "l"] as const;
-
 export default function LibraryPage() {
   return (
     <div className="mx-auto flex max-w-[1900px] flex-col gap-16 p-8">
@@ -471,33 +470,10 @@ export default function LibraryPage() {
         </div>
       </section>
 
-      {/* Product Card — Size only (XS/S/M/L), no other states */}
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-semibold">Product Card</h2>
-        <p className="text-sm text-text-secondary">
-          4 varianten: Size (XS/S/M/L). Media-vlak is in Figma een lege
-          video-fill (placeholder zonder bronbestand) — hier vervangen door
-          een bestaande projectfoto ter demonstratie. Hergebruikt Tag
-          (Secondary) en Icon Button (altijd Size=L, ongeacht de kaartgrootte
-          — bevestigd in Figma).
-        </p>
-        <div className="flex flex-wrap items-start gap-6">
-          {PRODUCT_CARD_SIZES.map((size) => (
-            <div key={size} className="flex flex-col gap-2">
-              <p className="text-sm font-medium text-text-secondary uppercase">
-                {size}
-              </p>
-              <ProductCard
-                size={size}
-                client="a.s.r. Nederland"
-                title="Service & Contact"
-                discipline="Ux & Ui Design"
-                href="#"
-                mediaSrc="/hero/photo.webp"
-                mediaAlt="Placeholder projectafbeelding"
-              />
-            </div>
-          ))}
+        <div className="flex flex-wrap items-start gap-10">
+          <ProductCard {...PROJECTS[0]} />
         </div>
       </section>
 

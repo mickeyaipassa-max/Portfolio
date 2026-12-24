@@ -1,4 +1,6 @@
-import Image from "next/image";
+import { Eyebrow, Glass, Halo, Icon, PillLayers } from "@/components/Glass/Glass";
+import { Relief } from "@/components/Glass/Relief";
+import { SeatedPortrait } from "@/components/SeatedPortrait/SeatedPortrait";
 import { ContactForm } from "./ContactForm";
 import styles from "./ContactHero.module.css";
 
@@ -22,11 +24,13 @@ function DetailRow({
 }) {
   return (
     <a href={href} className={styles.detail}>
-      <span className={styles.pill}>{pill}</span>
+      <span className={styles.pill}>
+        <PillLayers tone="primary" />
+        {pill}
+      </span>
       <span className={styles.detailItem}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- 24px Feather SVGs */}
-        <img src={`/contact/${icon}.svg`} alt="" aria-hidden="true" className={styles.detailIcon} />
-        <span className={styles.detailText}>{text}</span>
+        <Icon src={`/contact/${icon}.svg`} size={22} className={styles.detailIcon} />
+        {text}
       </span>
     </a>
   );
@@ -34,49 +38,47 @@ function DetailRow({
 
 export function ContactHero() {
   return (
-    <section className={`grid-container ${styles.hero}`} aria-labelledby="contact-title">
-      <span className={styles.word} aria-hidden="true">
-        CONTACT
-      </span>
+    <div className={`grid-container ${styles.hero}`}>
+      <div className={styles.stage}>
+        <Halo left="30%" top="0px" width="70%" height="800px" strength={0.38} />
+        <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
+        <h1 className={styles.word}>
+          <Relief name="contact" alt="Contact" eager />
+        </h1>
 
-      <div className={styles.cols}>
-        <div className={styles.left}>
-          <div className={`${styles.card} ${styles.intro} ${styles.blur}`}>
-            <div className={styles.heading}>
-              <p className={`${styles.label} ${styles.labelWide}`}>LET&apos;S WORK TOGETHER</p>
-              <h1 id="contact-title" className={styles.title}>
+        <div className={styles.photo}>
+          <SeatedPortrait className={styles.person} />
+        </div>
+
+        <div className={styles.cols}>
+          <div className={styles.left}>
+            <Glass className={styles.card}>
+              <Eyebrow>Let&rsquo;s work together</Eyebrow>
+              <h2 className={styles.title}>
                 Looking for a product designer who turns ideas into{" "}
                 <span className={styles.accent}>impact?</span>
-              </h1>
-            </div>
-            <p className={styles.body}>
-              I&apos;m open to new opportunities, from full-time roles to freelance projects.
-              Let&apos;s connect and explore how I can help your team.
-            </p>
+              </h2>
+              <p className="body-text">
+                I&apos;m open to new opportunities, from full-time roles to freelance projects.
+                Let&apos;s connect and explore how I can help your team.
+              </p>
+            </Glass>
+
+            <Glass className={styles.card}>
+              <Eyebrow as="h2">Contact details</Eyebrow>
+              <div className={styles.details}>
+                <DetailRow pill="Mail me" icon="mail" href={`mailto:${EMAIL}`} text={EMAIL} />
+                <DetailRow pill="Call me" icon="phone" href={PHONE_HREF} text={PHONE} />
+              </div>
+            </Glass>
           </div>
 
-          <div className={`${styles.card} ${styles.details}`}>
-            <p className={`${styles.label} ${styles.labelTight}`}>CONTACT DETAILS</p>
-            <DetailRow pill="Mail me" icon="mail" href={`mailto:${EMAIL}`} text={EMAIL} />
-            <DetailRow pill="Call me" icon="phone" href={PHONE_HREF} text={PHONE} />
-          </div>
-        </div>
-
-        <div className={`${styles.card} ${styles.message} ${styles.blur}`}>
-          <p className={`${styles.label} ${styles.labelTight}`}>SEND A MESSAGE</p>
-          <ContactForm />
+          <Glass className={`${styles.card} ${styles.message}`}>
+            <Eyebrow as="h2">Send a message</Eyebrow>
+            <ContactForm />
+          </Glass>
         </div>
       </div>
-      <div className={styles.photo}>
-        <Image
-          src="/contact/photo-chair.webp"
-          alt="Mickey Aipassa zittend in een fauteuil met een laptop"
-          fill
-          sizes="(min-width: 1440px) 607px, (min-width: 1200px) 589px, (min-width: 900px) 427px, (min-width: 600px) 321px, 244px"
-          className={styles.photoImg}
-          priority
-        />
-      </div>
-    </section>
+    </div>
   );
 }

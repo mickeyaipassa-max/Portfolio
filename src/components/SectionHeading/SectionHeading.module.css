@@ -1,0 +1,10 @@
+.heading {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--h2-size);
+  line-height: var(--h2-line);
+  letter-spacing: -0.8px;
+}
+
+.center {
+  text-align: center;
+}

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import "@/styles/tokens.css";
@@ -18,10 +18,17 @@ export const metadata: Metadata = {
   description: "Portfolio of Mickey Aipassa",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#36383e",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        <div className="site">{children}</div>
+      </body>
     </html>
   );
 }

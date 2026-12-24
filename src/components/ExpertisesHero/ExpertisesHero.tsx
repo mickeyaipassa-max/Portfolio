@@ -1,12 +1,14 @@
 import Image from "next/image";
 import { Button } from "@/components/Button/Button";
+import { Eyebrow, Glass, Halo, Icon } from "@/components/Glass/Glass";
+import { Relief } from "@/components/Glass/Relief";
 import styles from "./ExpertisesHero.module.css";
 
 const AREAS: [string, string][] = [
-  ["01", "PRODUCT STRATEGY & DISCOVERY"],
-  ["02", "UX DESIGN & OPTIMISATION"],
-  ["03", "UI DESIGN & DESIGN SYSTEMS"],
-  ["04", "AI-DRIVEN DESIGN & PROTOTYPING"],
+  ["01", "Product strategy & discovery"],
+  ["02", "UX design & optimisation"],
+  ["03", "UI design & design systems"],
+  ["04", "AI-driven design & prototyping"],
 ];
 
 // [label, Feather icon file in /public/expertises/skills]
@@ -33,81 +35,84 @@ const TITLE = "From complex challenges to meaningful digital experiences.";
 const BODY =
   "I combine product thinking, UX design, and experimentation to turn complex challenges into intuitive digital experiences that deliver value for users and businesses.";
 
-// Figma has no link destinations for these; the CV file doesn't exist yet.
+// The CV file doesn't exist yet.
 const WORK_HREF = "/#contact";
 const CV_HREF = "#";
 
-function ButtonSet({ size, className }: { size: "l" | "m" | "s"; className: string }) {
-  return (
-    <div className={className}>
-      <Button type="primary" size={size} href={WORK_HREF}>
-        Let&rsquo;s work together
-      </Button>
-      <Button type="secondary" size={size} href={CV_HREF}>
-        Download CV
-      </Button>
-    </div>
-  );
-}
-
 export function ExpertisesHero() {
   return (
-    <section className={`grid-container ${styles.hero}`} aria-labelledby="expertises-title">
-      <span className={styles.word} aria-hidden="true">
-        EXPERTISES
-      </span>
-
-      <div className={styles.portrait}>
-        <Image
-          src="/expertises/portrait-cutout.webp"
-          alt="Portret van Mickey Aipassa"
-          width={1452}
-          height={2580}
-          sizes="(min-width: 1800px) 840px, (min-width: 1440px) 630px, (min-width: 1200px) 525px, (min-width: 900px) 531px, (min-width: 600px) 409px, 307px"
-          className={styles.portraitImg}
-          priority
-        />
-      </div>
-
-      <div className={styles.cols}>
-        <div className={styles.left}>
-          <div className={`${styles.card} ${styles.areas}`}>
-            <p className={`${styles.label} ${styles.labelTight}`}>AREAS OF EXPERTISE</p>
-            {AREAS.map(([n, name]) => (
-              <p key={n} className={styles.area}>
-                <span className={styles.areaNumber}>{n}</span>
-                <span className={styles.areaName}>{name}</span>
-              </p>
-            ))}
-          </div>
-
-          <div className={`${styles.card} ${styles.copy}`}>
-            <div className={styles.heading}>
-              <p className={`${styles.label} ${styles.labelWide}`}>EXPERTISE</p>
-              <h1 id="expertises-title" className={styles.title}>
-                {TITLE}
-              </h1>
-            </div>
-            <p className={styles.body}>{BODY}</p>
-            <ButtonSet size="l" className={styles.buttonsL} />
-            <ButtonSet size="m" className={styles.buttonsM} />
-            <ButtonSet size="s" className={styles.buttonsS} />
-          </div>
+    <div className={`grid-container ${styles.hero}`}>
+      <div className={styles.stage}>
+        <Halo left="35%" top="0px" width="70%" height="900px" strength={0.34} />
+        <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
+        <span aria-hidden="true" className={`${styles.portrait} ${styles.light}`} />
+        <h1 className={styles.word}>
+          <Relief name="expertises" alt="Expertises" eager />
+        </h1>
+        <div aria-hidden="true" className={styles.shadowBox}>
+          <Image
+            src="/expertises/portrait-cutout.webp"
+            alt=""
+            width={1452}
+            height={2580}
+            sizes="200px"
+            className={styles.shadow}
+          />
+        </div>
+        <div className={styles.portrait}>
+          <Image
+            src="/expertises/portrait-cutout.webp"
+            alt="Portret van Mickey Aipassa"
+            width={1452}
+            height={2580}
+            sizes="(min-width: 1800px) 840px, (min-width: 1440px) 630px, (min-width: 900px) 556px, (min-width: 600px) 409px, 307px"
+            className={styles.portraitImg}
+            preload
+          />
         </div>
 
-        <div className={`${styles.card} ${styles.skills}`}>
-          <p className={`${styles.label} ${styles.labelTight}`}>SKILLS</p>
-          <ul className={styles.skillList}>
-            {SKILLS.map(([name, icon]) => (
-              <li key={name} className={styles.skill}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- 24px Feather SVGs */}
-                <img src={`/expertises/skills/${icon}.svg`} alt="" aria-hidden="true" className={styles.skillIcon} />
-                <span>{name}</span>
-              </li>
-            ))}
-          </ul>
+        <div className={styles.cols}>
+          <div className={styles.left}>
+            <Glass className={`${styles.card} ${styles.areas}`}>
+              <Eyebrow as="h2">Areas of expertise</Eyebrow>
+              <ul className={styles.areaList}>
+                {AREAS.map(([n, name]) => (
+                  <li key={n} className={styles.area}>
+                    <span className={styles.areaNumber}>{n}</span>
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </Glass>
+
+            <Glass className={`${styles.card} ${styles.copy}`}>
+              <Eyebrow>Expertise</Eyebrow>
+              <h2 className={styles.title}>{TITLE}</h2>
+              <p className="body-text">{BODY}</p>
+              <div className={styles.buttons}>
+                <Button type="primary" size="s" href={WORK_HREF}>
+                  Let&rsquo;s work together
+                </Button>
+                <Button type="secondary" size="s" href={CV_HREF}>
+                  Download CV
+                </Button>
+              </div>
+            </Glass>
+          </div>
+
+          <Glass className={`${styles.card} ${styles.skills}`}>
+            <Eyebrow as="h2">Skills</Eyebrow>
+            <ul className={styles.skillList}>
+              {SKILLS.map(([name, icon]) => (
+                <li key={name} className={styles.skill}>
+                  <Icon src={`/expertises/skills/${icon}.svg`} size={22} className={styles.skillIcon} />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </Glass>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

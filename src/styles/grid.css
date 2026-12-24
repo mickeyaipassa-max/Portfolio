@@ -1,5 +1,5 @@
 /*
- * Responsive grid foundation — derived from Figma "Grid & Marges" spec.
+ * Responsive grid foundation, the same margins as the design boards.
  * Below 1200px: --content-max-width is unset, so the container is fluid
  * (100% minus a fixed margin). At 1200px+, content caps at a fixed max
  * width and centers, with the margin growing fluidly beyond its minimum.
@@ -45,4 +45,19 @@
 .grid-container {
   width: min(100% - (var(--grid-margin) * 2), var(--content-max-width, 9999px));
   margin-inline: auto;
+}
+
+/* A page section: vertical rhythm, and its own stacking context so glows can
+   sit behind its content. */
+.section {
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--section-gap);
+}
+
+/* Running text in the quiet colour. */
+.body-text {
+  font-size: var(--body-size);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
 }

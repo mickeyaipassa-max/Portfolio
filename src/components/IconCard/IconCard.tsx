@@ -1,92 +1,37 @@
+import { Glass, Tile } from "@/components/Glass/Glass";
 import { Tag } from "@/components/Tag/Tag";
 import styles from "./IconCard.module.css";
 
-type IconCardSize = "s" | "m" | "l";
-
-const TITLE_SIZE_VAR: Record<IconCardSize, string> = {
-  s: "var(--font-size-icon-card-title-s)",
-  m: "var(--font-size-icon-card-title-m)",
-  l: "var(--font-size-icon-card-title-l)",
-};
-
-const BODY_SIZE_VAR: Record<IconCardSize, string> = {
-  s: "var(--font-size-icon-card-body-s)",
-  m: "var(--font-size-icon-card-body-m)",
-  l: "var(--font-size-icon-card-body-l)",
-};
-
-const BODY_GAP_VAR: Record<IconCardSize, string> = {
-  s: "var(--icon-card-body-gap-s)",
-  m: "var(--icon-card-body-gap-m)",
-  l: "var(--icon-card-body-gap-l)",
-};
-
 type IconCardProps = {
-  size: IconCardSize;
+  size: "s" | "m" | "l";
   icon: string;
-  /** Omit for cards without tags (Figma hides the whole Tags group). */
+  /** Up to three tags, side by side at the bottom of the card. */
   tag?: string;
-  /**
-   * Second and third tag, shown side by side after `tag` (max 3). Each
-   * mirrors Figma's "Show tag 2"/"Show tag 3" booleans — presence
-   * (a non-empty string) is the on/off switch, so most usages just omit
-   * these rather than passing a boolean.
-   */
   tag2?: string;
   tag3?: string;
   title: string;
-  /** Line breaks ("\n") are kept, like Figma's text node. */
   description: React.ReactNode;
 };
 
-export function IconCard({
-  size,
-  icon,
-  tag,
-  tag2,
-  tag3,
-  title,
-  description,
-}: IconCardProps) {
+export function IconCard({ size, icon, tag, tag2, tag3, title, description }: IconCardProps) {
+  const tags = [tag, tag2, tag3].filter((t): t is string => Boolean(t));
+  // Three tags only fit next to each other in a smaller size.
+  const tagSize = tags.length > 1 && size === "l" ? "m" : size;
+
   return (
-    <div className={styles.card}>
-      <img src={icon} alt="" aria-hidden="true" className={styles.icon} />
-      <p
-        className="font-semibold text-text-primary"
-        style={{ fontSize: TITLE_SIZE_VAR[size], lineHeight: 1.4 }}
-      >
-        {title}
-      </p>
-      <div className={styles.body} style={{ gap: BODY_GAP_VAR[size] }}>
-        <p
-          className="text-text-primary"
-          style={{
-            fontSize: BODY_SIZE_VAR[size],
-            lineHeight: 1.5,
-            whiteSpace: "pre-line",
-            height: "var(--icon-card-description-height, auto)",
-          }}
-        >
-          {description}
-        </p>
-        {tag && (
-          <div className={styles.tags}>
-            <Tag type="secondary" size={size}>
-              {tag}
+    <Glass className={styles.card}>
+      <Tile icon={icon} />
+      <p className={styles.title}>{title}</p>
+      <div className={styles.body}>{description}</div>
+      {tags.length > 0 && (
+        <div className={styles.tags}>
+          {tags.map((t) => (
+            <Tag key={t} type="secondary" size={tagSize}>
+              {t}
             </Tag>
-            {tag2 && (
-              <Tag type="secondary" size={size}>
-                {tag2}
-              </Tag>
-            )}
-            {tag3 && (
-              <Tag type="secondary" size={size}>
-                {tag3}
-              </Tag>
-            )}
-          </div>
-        )}
-      </div>
-    </div>
+          ))}
+        </div>
+      )}
+    </Glass>
   );
 }

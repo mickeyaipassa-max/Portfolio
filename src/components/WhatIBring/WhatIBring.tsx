@@ -1,4 +1,6 @@
 import { Card } from "@/components/Card/Card";
+import { Halo } from "@/components/Glass/Glass";
+import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import styles from "./WhatIBring.module.css";
 
 const CARDS: {
@@ -6,7 +8,6 @@ const CARDS: {
   title: string;
   description: string | string[];
   skills: string;
-  skillsItalic?: boolean;
 }[] = [
   {
     tag: "Strategy",
@@ -29,7 +30,6 @@ const CARDS: {
     description:
       "I care about the details that make an experience feel right. With a background in branding and visual design, I create interfaces that are intuitive, consistent and recognisable, and build systems that help teams maintain that quality at scale.",
     skills: "UI design · Design systems · Components · Figma · Branding · Visual identity",
-    skillsItalic: false,
   },
   {
     tag: "AI driven",
@@ -45,7 +45,8 @@ const CARDS: {
 export function WhatIBring() {
   return (
     <div className={styles.section}>
-      <p className={styles.heading}>What I bring</p>
+      <Halo left="35%" top="40px" width="65%" height="560px" strength={0.28} />
+      <SectionHeading>What I bring</SectionHeading>
       <div className={styles.grid}>
         {CARDS.map((card) => (
           <Card key={card.tag} size="l" fill {...card} />

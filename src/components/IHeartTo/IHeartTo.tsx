@@ -1,3 +1,5 @@
+import { Glass, Halo, Tile } from "@/components/Glass/Glass";
+import { Relief } from "@/components/Glass/Relief";
 import styles from "./IHeartTo.module.css";
 
 type Item = {
@@ -42,88 +44,28 @@ const ITEMS: Item[] = [
   },
 ];
 
-function ItemContent({
-  item,
-  titleStyle,
-  descStyle,
-  skillsStyle,
-}: {
-  item: Item;
-  titleStyle: React.CSSProperties;
-  descStyle: React.CSSProperties;
-  skillsStyle: React.CSSProperties;
-}) {
-  return (
-    <>
-      <img src={item.icon} alt="" aria-hidden="true" className={styles.icon} />
-      <p className="font-semibold text-text-primary" style={titleStyle}>
-        {item.title}
-      </p>
-      <p className="text-text-primary" style={descStyle}>
-        {item.description}
-      </p>
-      <p className="italic" style={skillsStyle}>
-        <span className="font-semibold text-accent">Skills: </span>
-        <span className="text-text-primary">{item.skills}</span>
-      </p>
-    </>
-  );
-}
-
 export function IHeartTo() {
-  const wideTextStyle = (varName: string): React.CSSProperties => ({
-    fontSize: `var(${varName})`,
-    lineHeight: 1.5,
-  });
-  const wideTitleStyle: React.CSSProperties = {
-    fontSize: "var(--font-size-ilto-title)",
-    lineHeight: 1.4,
-  };
-
   return (
-    <>
-      {/* >=900px: image column beside a list of 4 items */}
-      <div className={styles.wide}>
-        <div className={styles.imageColumn}>
-          <img
-            src="/ilto/i-love-to-stacked.svg"
-            alt="I love to"
-            className={styles.vector}
-          />
+    <div className={styles.section}>
+      <Halo left="-6%" top="-60px" width="70%" height="600px" strength={0.22} tone="blue" />
+      <Glass layers={2} radius={26} tone="dim" className={styles.panel}>
+        <div className={styles.word}>
+          <Relief name="i-love-to" alt="I love to" />
         </div>
-
         <div className={styles.list}>
           {ITEMS.map((item) => (
-            <div key={item.title} className={styles.item}>
-              <ItemContent
-                item={item}
-                titleStyle={wideTitleStyle}
-                descStyle={wideTextStyle("--font-size-ilto-desc")}
-                skillsStyle={wideTextStyle("--font-size-ilto-skills")}
-              />
-            </div>
+            <Glass key={item.title} className={styles.item}>
+              <Tile icon={item.icon} className={styles.tile} />
+              <p className={styles.title}>{item.title}</p>
+              <p className={styles.description}>{item.description}</p>
+              <p className={styles.skills}>
+                <span className={styles.skillsLabel}>Skills: </span>
+                {item.skills}
+              </p>
+            </Glass>
           ))}
         </div>
-      </div>
-
-      {/* <900px: horizontal "I love to" graphic, then 4 stacked items */}
-      <div className={styles.narrow}>
-        <img
-          src="/ilto/i-love-to-horizontal.svg"
-          alt="I love to"
-          className="mb-6 w-full"
-        />
-        {ITEMS.map((item) => (
-          <div key={item.title} className={styles.item}>
-            <ItemContent
-              item={item}
-              titleStyle={{ fontSize: 14, lineHeight: 1.4 }}
-              descStyle={{ fontSize: 14, lineHeight: 1.5 }}
-              skillsStyle={{ fontSize: 14, lineHeight: 1.5 }}
-            />
-          </div>
-        ))}
-      </div>
-    </>
+      </Glass>
+    </div>
   );
 }

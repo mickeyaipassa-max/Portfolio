@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { HeroAboutMe } from "@/components/HeroAboutMe/HeroAboutMe";
 import { MyStory } from "@/components/MyStory/MyStory";
+import { Halo } from "@/components/Glass/Glass";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { IconCard } from "@/components/IconCard/IconCard";
 import { Quote } from "@/components/Quote/Quote";
@@ -69,78 +70,55 @@ const HOW_I_WORK: {
   },
 ];
 
+const HREFS = {
+  "latest-work": "/latest-work",
+  "about-me": "/about",
+  expertises: "/expertises",
+  contact: "/contact",
+};
+
 export default function AboutMe() {
   return (
-    <>
-      {/* Temporary test hrefs for visual validation only — Figma defines no
-          link destinations, so these are not part of the component's design. */}
-      <Navigation
-        hrefs={{
-          "latest-work": "/latest-work",
-          "about-me": "/about",
-          expertises: "/expertises",
-          contact: "/contact",
-        }}
-        activeItem="about-me"
-      />
+    <div className={styles.page}>
+      <Navigation hrefs={HREFS} activeItem="about-me" />
 
-      <div className={`grid-container ${styles.navToHero}`}>
+      <div className={`grid-container ${styles.hero}`}>
         <HeroAboutMe />
       </div>
 
-      <div className={`grid-container ${styles.heroToMyStory}`}>
+      <div className={`grid-container ${styles.story}`}>
         <MyStory />
       </div>
 
-      <div className={`grid-container ${styles.myStoryToHowItWork} ${styles.howItWork}`}>
+      <section className="grid-container section">
+        <Halo left="15%" top="160px" width="75%" height="800px" strength={0.34} />
         <SectionHeading>How I work</SectionHeading>
-        <p className={styles.howItWorkIntro}>
-          Good design starts with understanding what we&rsquo;re trying to
-          achieve, for the people using the product and for the organisation
-          behind it. I don&rsquo;t believe in following a design process just
-          for the sake of it. Every challenge is different. What matters is
-          asking the right questions, making ideas tangible and learning as
-          quickly as possible.
+        <p className={styles.intro}>
+          Good design starts with understanding what we&rsquo;re trying to achieve, for the people
+          using the product and for the organisation behind it. I don&rsquo;t believe in following a
+          design process just for the sake of it. Every challenge is different. What matters is
+          asking the right questions, making ideas tangible and learning as quickly as possible.
         </p>
-        <div className={`relative isolate ${styles.howItWorkGridWrap}`}>
-          <div className={styles.howItWorkBackdrop} aria-hidden="true" />
-          <div className={styles.howItWorkGrid}>
-            {HOW_I_WORK.map((item) => (
-              <IconCard
-                key={item.title}
-                size="l"
-                icon={item.icon}
-                title={item.title}
-                description={item.description}
-                tag={item.tag}
-              />
-            ))}
-          </div>
+        <div className={styles.cards}>
+          {HOW_I_WORK.map((item) => (
+            <IconCard key={item.title} size="l" {...item} />
+          ))}
         </div>
-      </div>
+      </section>
 
-      <div className={`grid-container ${styles.howItWorkToQuote}`}>
+      <div className="grid-container section">
         <Quote />
       </div>
 
-      <div className={`grid-container ${styles.quoteToWhatIBring}`}>
+      <div className="grid-container section">
         <WhatIBring />
       </div>
 
-      <div className={`grid-container ${styles.whatIBringToPhotoTextCard}`}>
+      <div className={`grid-container section ${styles.pixels}`}>
         <PhotoTextCard {...BEYOND_THE_PIXELS} />
       </div>
 
-      <div className={`grid-container ${styles.photoTextCardToFooter}`}>
-        <Footer
-          hrefs={{
-            "latest-work": "/latest-work",
-            "about-me": "/about",
-            expertises: "/expertises",
-            contact: "/contact",
-          }}
-        />
-      </div>
-    </>
+      <Footer hrefs={HREFS} />
+    </div>
   );
 }

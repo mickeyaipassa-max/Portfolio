@@ -1,144 +1,90 @@
-/*
- * "Footer" — measured from the Footer component set (2245:1083 XXL,
- * 2247:1060 XL, 2247:1126 L, 2248:1134 M, 2249:1171 S, 2249:1235 XS),
- * as it stands in Figma now: one centered, stacked composition at every
- * size (an earlier version had a left-aligned logo + nav row from L up
- * on a white ground). Logo, nav links, divider, copyright with 40px block
- * padding and deliberately no background: the page's white shows through,
- * on every page that uses the Footer.
- *
- * What still varies is only spacing: the gap between logo and nav
- * (24px below L; 9/25/33px at L/XL/XXL, where Figma puts a 1px spacer
- * between them with a 4/12/16px gap on each side), the nav's own gap
- * (16px column at S/XS; a row of 24/16/24/80px from M up) and the gap
- * to the divider and copyright (24px below L, 32px from L up). The
- * inline padding is 16px at S/XS only; the copyright keeps one line from
- * M up and wraps at S/XS.
- *
- * Logo is a constant 84px and nav-link text a constant 18px at every
- * breakpoint in Figma — unlike the top Navigation's own fluid
- * --nav-logo-size/--font-size-nav-link scale, so this uses its own
- * fixed values rather than those tokens.
- */
-
 .footer {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
   width: 100%;
-  padding: 40px 16px;
-}
-
-.top {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
+  margin-top: auto;
+  padding: var(--section-gap) 24px 44px;
 }
 
 .logo {
   position: relative;
   display: block;
-  width: 84px;
-  height: 84px;
-  flex-shrink: 0;
+  flex: none;
+  width: var(--footer-logo-size);
+  height: var(--footer-logo-size);
+}
+
+.logoImage {
+  object-fit: cover;
 }
 
 .nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 4px;
+  padding-block: 4px;
 }
 
 .link {
   display: flex;
   align-items: center;
-  height: 42px;
-  color: var(--color-text-primary);
-}
-
-.link:hover {
-  color: var(--color-accent);
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--nav-font-size);
+  white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
 .icon {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
+  color: var(--color-accent);
 }
 
-.linkLabel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  font-size: 18px;
-  font-weight: var(--font-weight-medium);
-  white-space: nowrap;
-}
-
-.divider {
-  /* Figma's Divider is a fixed 10x1 dash in every Footer variant */
-  width: 10px;
-  height: 1px;
-  flex-shrink: 0;
-  background: var(--color-border-subtle);
+.link:hover {
+  color: var(--color-accent-hover);
 }
 
 .copyright {
+  margin-top: 6px;
   font-size: 14px;
-  line-height: normal;
-  color: var(--color-text-secondary);
+  line-height: 20px;
   text-align: center;
+  color: var(--color-text-secondary);
 }
 
 @media (min-width: 900px) {
   .footer {
-    padding-inline: 0;
+    gap: 28px;
   }
 
   .nav {
     flex-direction: row;
-    gap: 24px;
-  }
-
-  .copyright {
-    white-space: nowrap;
+    gap: 44px;
   }
 }
 
 @media (min-width: 1200px) {
-  .footer {
-    gap: 32px;
-  }
-
-  .top {
-    gap: 9px;
-  }
-
   .nav {
-    gap: 16px;
+    gap: 52px;
   }
 }
 
 @media (min-width: 1440px) {
-  .top {
-    gap: 25px;
-  }
-
   .nav {
-    gap: 24px;
+    gap: 64px;
   }
 }
 
 @media (min-width: 1800px) {
-  .top {
-    gap: 33px;
+  .footer {
+    padding-top: 106px;
   }
 
   .nav {
-    gap: 80px;
+    gap: 88px;
   }
 }
