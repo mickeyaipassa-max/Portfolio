@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Icon } from "@/components/Glass/Glass";
+import { MobileMenu } from "./MobileMenu";
+import { NavLink, useOpenAtTop } from "./NavLink";
 import styles from "./Navigation.module.css";
 
 type NavKey = "latest-work" | "about-me" | "expertises" | "contact";
@@ -18,7 +19,12 @@ const NAV_ITEMS: { key: NavKey; label: string; icon: string }[] = [
 type NavigationProps = {
   hrefs: Record<NavKey, string>;
   activeItem?: NavKey;
-  onMenuToggle?: () => void;
+};
+
+type NavRowProps = NavigationProps & {
+  menuId: string;
+  menuOpen: boolean;
+  onMenuOpen: (event: MouseEvent<HTMLButtonElement>) => void;
 };
 
 function NavItem({
@@ -33,26 +39,26 @@ function NavItem({
   isActive: boolean;
 }) {
   return (
-    <Link
+    <NavLink
       href={href}
       aria-current={isActive ? "page" : undefined}
       className={`${styles.item}${isActive ? ` ${styles.active}` : ""}`}
     >
       <Icon src={icon} size={24} className={styles.itemIcon} />
       <span className={styles.label}>{label}</span>
-    </Link>
+    </NavLink>
   );
 }
 
 function Logo() {
   return (
-    <Link href="/" aria-label="Home" className={styles.logo}>
+    <NavLink href="/" aria-label="Home" className={styles.logo}>
       <Image src="/glass/portrait.webp" alt="" fill sizes="120px" className={styles.logoImage} preload />
-    </Link>
+    </NavLink>
   );
 }
 
-function NavRow({ hrefs, activeItem, onMenuToggle }: NavigationProps) {
+function NavRow({ hrefs, activeItem, menuId, menuOpen, onMenuOpen }: NavRowProps) {
   const renderItem = (item: (typeof NAV_ITEMS)[number]) => (
     <NavItem
       key={item.key}
@@ -68,7 +74,15 @@ function NavRow({ hrefs, activeItem, onMenuToggle }: NavigationProps) {
       {NAV_ITEMS.slice(0, 2).map(renderItem)}
       <Logo />
       {NAV_ITEMS.slice(2).map(renderItem)}
-      <button type="button" aria-label="Menu" onClick={onMenuToggle} className={styles.menu}>
+      <button
+        type="button"
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-expanded={menuOpen}
+        aria-controls={menuId}
+        onClick={onMenuOpen}
+        className={styles.menu}
+      >
         <span className={styles.menuIcon} aria-hidden="true">
           <i />
           <i />
@@ -85,11 +99,14 @@ function NavRow({ hrefs, activeItem, onMenuToggle }: NavigationProps) {
  * and a sticky copy of dark glass that is pinned to the top of the viewport.
  * The sticky one only slides in once the regular header has scrolled out of
  * view, with a smaller logo on most viewports. It is fixed, so it never takes
- * up space in the layout.
+ * up space in the layout. Both open the same menu on small screens.
  */
 export function Navigation(props: NavigationProps) {
   const barRef = useRef<HTMLElement>(null);
   const [stuck, setStuck] = useState(false);
+  const [opener, setOpener] = useState<HTMLElement | null>(null);
+  const menuId = useId();
+  useOpenAtTop();
 
   useEffect(() => {
     const bar = barRef.current;
@@ -101,10 +118,17 @@ export function Navigation(props: NavigationProps) {
     return () => observer.disconnect();
   }, []);
 
+  const rowProps: NavRowProps = {
+    ...props,
+    menuId,
+    menuOpen: opener !== null,
+    onMenuOpen: (event) => setOpener(event.currentTarget),
+  };
+
   return (
     <>
       <nav ref={barRef} aria-label="Hoofdnavigatie" className={styles.bar}>
-        <NavRow {...props} />
+        <NavRow {...rowProps} />
       </nav>
 
       <nav
@@ -113,8 +137,20 @@ export function Navigation(props: NavigationProps) {
         inert={!stuck}
         className={`${styles.sticky}${stuck ? ` ${styles.stuck}` : ""}`}
       >
-        <NavRow {...props} />
+        <NavRow {...rowProps} />
       </nav>
+
+      <MobileMenu
+        id={menuId}
+        items={NAV_ITEMS.map(({ key, label, icon }) => ({
+          label,
+          icon,
+          href: props.hrefs[key],
+          isActive: props.activeItem === key,
+        }))}
+        opener={opener}
+        onClose={() => setOpener(null)}
+      />
     </>
   );
 }
