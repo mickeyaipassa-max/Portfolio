@@ -1,0 +1,30 @@
+.video {
+  width: 100%;
+  height: auto;
+  background: #24262b;
+  border-radius: 14px;
+}
+
+.large {
+  display: none;
+}
+
+.small {
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .large {
+    display: block;
+  }
+
+  .small {
+    display: none;
+  }
+}
+
+@media (min-width: 1800px) {
+  .video {
+    border-radius: 16px;
+  }
+}

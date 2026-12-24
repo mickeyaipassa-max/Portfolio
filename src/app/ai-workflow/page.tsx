@@ -4,22 +4,20 @@ import { Navigation } from "@/components/Navigation/Navigation";
 import { Footer } from "@/components/Footer/Footer";
 import {
   AiHero,
-  AiMeta,
-  AiChallenge,
-  AiProcess,
-  AiFriction,
-  AiQuote,
+  AiFacts,
+  AiProblem,
   AiLoop,
-  AiTried,
-  AiRules,
-  AiOutcomes,
-  AiResults,
+  AiSteps,
+  AiExample,
+  AiControl,
+  AiGoal,
+  AiClosing,
 } from "@/components/AiWorkflow/AiSections";
-import { HowItWorks } from "@/components/AiWorkflow/HowItWorks";
+import { MotionArea } from "@/components/AiWorkflow/Motion";
 import { pageMetadata } from "@/lib/seo";
 import styles from "./ai-workflow.module.css";
 
-// Monospace for the terminal, code and token labels — only loaded on this page.
+// Monospace for the review package — only loaded on this page.
 const mono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
@@ -29,7 +27,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = pageMetadata({
   title: "AI-powered UX workflow — a.s.r. Nederland",
   description:
-    "How I introduced AI into the UX process at a.s.r. Nederland: UX builds with Claude Code on a local copy of the Design System, frontend keeps control, and simple changes go live within a week instead of months.",
+    "How I designed an AI-powered way of working at a.s.r. Nederland with one source, the code: Claude does the work, a person decides, and development stays in control.",
   path: "/ai-workflow",
 });
 
@@ -42,31 +40,19 @@ const NAV_HREFS = {
 
 export default function AiWorkflow() {
   return (
-    <div className={`${styles.page} ${mono.variable}`}>
+    <MotionArea className={`${styles.page} ${mono.variable}`}>
       <Navigation hrefs={NAV_HREFS} />
 
       <div className={`grid-container ${styles.hero}`}>
         <AiHero />
       </div>
 
-      <div className={`grid-container ${styles.meta}`}>
-        <AiMeta />
+      <div className={`grid-container ${styles.facts}`}>
+        <AiFacts />
       </div>
 
       <div className="grid-container section">
-        <AiChallenge />
-      </div>
-
-      <div className="grid-container section">
-        <AiProcess />
-      </div>
-
-      <div className="grid-container section">
-        <AiFriction />
-      </div>
-
-      <div className="grid-container section">
-        <AiQuote />
+        <AiProblem />
       </div>
 
       <div className="grid-container section">
@@ -74,26 +60,26 @@ export default function AiWorkflow() {
       </div>
 
       <div className="grid-container section">
-        <HowItWorks />
+        <AiSteps />
       </div>
 
       <div className="grid-container section">
-        <AiTried />
+        <AiExample />
       </div>
 
       <div className="grid-container section">
-        <AiRules />
+        <AiControl />
       </div>
 
       <div className="grid-container section">
-        <AiOutcomes />
+        <AiGoal />
       </div>
 
       <div className="grid-container section">
-        <AiResults />
+        <AiClosing />
       </div>
 
       <Footer hrefs={NAV_HREFS} />
-    </div>
+    </MotionArea>
   );
 }

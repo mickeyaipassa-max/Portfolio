@@ -85,10 +85,10 @@
   }
 }
 
-@media (max-width: 899.98px) {
+@media (min-width: 600px) and (max-width: 899.98px) {
   .compact {
     --icon-size: 36px;
-    --title-size: 14px;
+    --title-size: 15px;
     --text-size: 13px;
     --toggle-width: 38px;
     gap: 10px;
