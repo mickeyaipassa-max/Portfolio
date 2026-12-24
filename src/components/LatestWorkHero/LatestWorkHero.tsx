@@ -1,6 +1,6 @@
+import Image from "next/image";
 import { Halo } from "@/components/Glass/Glass";
 import { Relief } from "@/components/Glass/Relief";
-import { LoopDrawing } from "@/components/LoopDrawing/LoopDrawing";
 import { ProductCard } from "@/components/ProductCard/ProductCard";
 import { ProductCardGroup } from "@/components/ProductCardGroup/ProductCardGroup";
 import { AI_PROJECT, PROJECTS } from "@/components/ProductCardGroup/projects";
@@ -19,7 +19,23 @@ export function LatestWorkHero() {
         <ProductCardGroup projects={PROJECTS} headingLevel="h2" />
         {/* The 4th project has a row of its own from 900px up. */}
         <div data-reveal className={styles.row}>
-          <ProductCard {...AI_PROJECT} fill wide glow headingLevel="h2" media={<LoopDrawing />} />
+          <ProductCard
+            {...AI_PROJECT}
+            fill
+            wide
+            glow
+            headingLevel="h2"
+            media={
+              <Image
+                src={AI_PROJECT.mediaSrc}
+                alt={AI_PROJECT.mediaAlt}
+                width={969}
+                height={767}
+                sizes="(min-width: 1800px) 560px, (min-width: 1200px) 430px, (min-width: 900px) 300px, 90vw"
+                className={styles.sketch}
+              />
+            }
+          />
         </div>
       </div>
     </div>

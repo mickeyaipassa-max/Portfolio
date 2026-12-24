@@ -7,8 +7,8 @@ export const PROJECTS: [Project, Project, Project] = [
     title: "Generic purchase flow",
     discipline: "Ux & Ui Design",
     href: "/caseasr",
-    mediaSrc: "/product-cards/asr-purchase-flow.webp",
-    mediaAlt: "Two screens of the redesigned insurance application flow",
+    mediaSrc: "/product-cards/asr-nederland.webp",
+    mediaAlt: "a.s.r. Nederland project",
     mediaFit: "contain",
   },
   {
@@ -31,13 +31,12 @@ export const PROJECTS: [Project, Project, Project] = [
 ];
 
 // The AI workflow case: the 4th project, shown on its own row on Latest work
-// (with the loop drawing instead of the image).
+// with the image from the hero of the case.
 export const AI_PROJECT: Project = {
   client: "a.s.r. Nederland",
   title: "AI-powered UX workflow",
   discipline: "AI, UX & Design System",
   href: "/ai-workflow",
-  mediaSrc: "/product-cards/ai-workflow.webp",
-  mediaAlt:
-    "The loop Understand, Design, Build, Validate around real components from the a.s.r. Design System",
+  mediaSrc: "/ai-workflow/sketch-to-component.webp",
+  mediaAlt: "A paper sketch of a form that turns into a real interface component",
 };
