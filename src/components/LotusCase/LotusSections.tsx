@@ -120,6 +120,65 @@ export function LotusFacts() {
   );
 }
 
+/* ───────── Private preview ───────── */
+
+const PREVIEW = [
+  {
+    src: "/lotus/preview-invitation.webp",
+    alt: "Desktop page with the title Eletre, a letter to partners and a photo of the car",
+    width: 825,
+    height: 768,
+    sizes:
+      "(min-width: 1800px) 606px, (min-width: 1440px) 452px, (min-width: 1200px) 378px, (min-width: 900px) 772px, 90vw",
+    title: "The invitation",
+    text: "A letter to partners, with one button to book a day.",
+  },
+  {
+    src: "/lotus/preview-booking.webp",
+    alt: "Dark booking form with yellow lines and a yellow confirm button",
+    width: 463,
+    height: 465,
+    sizes:
+      "(min-width: 1800px) 562px, (min-width: 1440px) 420px, (min-width: 1200px) 350px, (min-width: 900px) 370px, (min-width: 600px) 45vw, 90vw",
+    title: "The booking",
+    text: "Name, email and diet, plus a promise to keep the car a secret.",
+  },
+  {
+    src: "/lotus/preview-details.webp",
+    alt: "Long desktop page with the car, the location, three key figures and the interior",
+    width: 828,
+    height: 1395,
+    sizes:
+      "(min-width: 1800px) 336px, (min-width: 1440px) 250px, (min-width: 1200px) 210px, (min-width: 900px) 370px, (min-width: 600px) 45vw, 90vw",
+    title: "The details",
+    text: "The address, travel times and parking, next to the car.",
+  },
+];
+
+export function LotusPreview() {
+  return (
+    <>
+      <Halo left="25%" top="120px" width="80%" height="80%" strength={0.13} tone="yellow" />
+      <Halo left="-10%" top="0" width="70%" height="85%" strength={0.3} />
+      <div data-reveal className={styles.sectionHead}>
+        <h2 className={styles.heading}>First, a private preview</h2>
+        <p className="body-text">
+          Before the world saw the car, partners were invited to Vianen in the Netherlands, in March
+          2022. They got their own page.
+        </p>
+      </div>
+      <ul data-reveal-children className={styles.preview}>
+        {PREVIEW.map(({ title, text, alt, ...image }) => (
+          <li key={title}>
+            <Image {...image} alt={alt} className={styles.previewImage} />
+            <Item title={title} text={text} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 /* ───────── Five screens ───────── */
 
 const PARTS: { screen: Screen; title: string; text: string }[] = [
@@ -154,11 +213,11 @@ export function LotusScreens() {
   return (
     <>
       <Halo left="5%" top="60px" width="90%" height="90%" strength={0.32} />
-      <div data-reveal className={styles.screensHead}>
-        <h2 className={styles.heading}>Everything for one event, on one website</h2>
+      <div data-reveal className={styles.sectionHead}>
+        <h2 className={styles.heading}>Then Monaco: everything on one website</h2>
         <p className="body-text">
-          The site takes a guest from the invitation to the front door. Each part answers one
-          question, on one screen.
+          The site for the main event takes a guest from the invitation to the front door. Each part
+          answers one question, on one screen.
         </p>
       </div>
       <ul data-reveal-children className={styles.screens}>
@@ -169,6 +228,72 @@ export function LotusScreens() {
               sizes="(min-width: 1800px) 282px, (min-width: 1440px) 211px, (min-width: 1200px) 178px, (min-width: 900px) 220px, (min-width: 600px) 214px, 40vw"
             />
             <Item title={title} text={text} className={styles.screenText} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+/* ───────── Every screen ───────── */
+
+const TABLETS = [
+  {
+    src: "/lotus/tablet-location.webp",
+    alt: "Tablet with the yellow location page",
+    width: 1019,
+    height: 780,
+    title: "Location",
+    text: "The car runs off the screen, the address stands next to it.",
+  },
+  {
+    src: "/lotus/tablet-countdown.webp",
+    alt: "Tablet with the countdown: See you in Monaco",
+    width: 1018,
+    height: 779,
+    title: "Countdown",
+    text: "A yellow photo, a short line and four numbers.",
+  },
+  {
+    src: "/lotus/tablet-calendar.webp",
+    alt: "Tablet with a calendar to choose a date and time",
+    width: 1018,
+    height: 780,
+    title: "Pick a time",
+    text: "Guests choose the date and confirm in one window.",
+  },
+];
+
+export function LotusDevices() {
+  return (
+    <>
+      <Halo left="10%" top="140px" width="80%" height="40%" strength={0.16} tone="yellow" />
+      <Halo left="10%" top="35%" width="90%" height="65%" strength={0.34} />
+      <div data-reveal className={styles.sectionHead}>
+        <h2 className={styles.heading}>The same site on every screen</h2>
+        <p className="body-text">
+          From a large desktop screen to a tablet: the parts stay the same, only the layout changes.
+        </p>
+      </div>
+      <div data-reveal className={styles.devices}>
+        <Image
+          src="/lotus/devices.webp"
+          alt="A desktop screen with the title Eletre, a laptop with the yellow location page and a laptop with the countdown"
+          width={2400}
+          height={1125}
+          sizes="(min-width: 1800px) 1400px, (min-width: 1440px) 1160px, (min-width: 1200px) 980px, 100vw"
+        />
+      </div>
+      <ul data-reveal-children className={styles.tablets}>
+        {TABLETS.map(({ title, text, alt, ...image }) => (
+          <li key={title}>
+            <Image
+              {...image}
+              alt={alt}
+              sizes="(min-width: 1800px) 496px, (min-width: 1440px) 371px, (min-width: 1200px) 311px, (min-width: 900px) 242px, (min-width: 600px) 50vw, 90vw"
+              className={styles.tablet}
+            />
+            <Item title={title} text={text} className={styles.tabletText} />
           </li>
         ))}
       </ul>
@@ -284,6 +409,44 @@ export function LotusMobile() {
         <Phone screen="count" sizes={sizes} className={styles.duoFront} />
       </div>
     </div>
+  );
+}
+
+/* ───────── Recommendation ───────── */
+
+export function LotusRecommendation() {
+  return (
+    <>
+      <Halo left="-4%" top="20px" width="50%" height="420px" strength={0.16} tone="yellow" />
+      <Halo left="30%" top="-20px" width="70%" height="460px" strength={0.34} />
+      <CasePanel>
+        <figure data-reveal className={styles.recommendation}>
+          <blockquote>
+            <p className={styles.quoteLead}>
+              “Mickey is fantastic to work with. He combines a strong knowledge of UX with great
+              design skills and zero ego.
+            </p>
+            <p className={styles.quoteRest}>
+              He can easily tell clients what the best options are, but also listen and collaborate
+              very well on other’s ideas. As part of my team, he worked on designing and launching
+              complex brand websites, eCom sites and IOT interface designs.”
+            </p>
+          </blockquote>
+          <Image
+            src="/lotus/fanny-favre.webp"
+            alt="Portrait of Fanny Favre"
+            width={480}
+            height={480}
+            sizes="(min-width: 1800px) 260px, (min-width: 1440px) 220px, (min-width: 1200px) 184px, 150px"
+            className={styles.portrait}
+          />
+          <figcaption>
+            <span className={styles.itemTitle}>Fanny Favre</span>
+            <span className={styles.itemText}>Event Manager, Lotus Cars Europe</span>
+          </figcaption>
+        </figure>
+      </CasePanel>
+    </>
   );
 }
 

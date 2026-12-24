@@ -4,9 +4,12 @@ import { Footer } from "@/components/Footer/Footer";
 import {
   LotusHero,
   LotusFacts,
+  LotusPreview,
   LotusScreens,
+  LotusDevices,
   LotusStyle,
   LotusMobile,
+  LotusRecommendation,
   LotusClosing,
 } from "@/components/LotusCase/LotusSections";
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
@@ -41,7 +44,15 @@ export default function LotusCars() {
       </div>
 
       <div className="grid-container section">
+        <LotusPreview />
+      </div>
+
+      <div className="grid-container section">
         <LotusScreens />
+      </div>
+
+      <div className="grid-container section">
+        <LotusDevices />
       </div>
 
       <div className="grid-container section">
@@ -50,6 +61,10 @@ export default function LotusCars() {
 
       <div className="grid-container section">
         <LotusMobile />
+      </div>
+
+      <div className="grid-container section">
+        <LotusRecommendation />
       </div>
 
       <div className="grid-container section">
