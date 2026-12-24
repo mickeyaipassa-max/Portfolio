@@ -1,0 +1,956 @@
+/* ───────── Shared ───────── */
+
+.heading {
+  font-weight: var(--font-weight-semibold);
+  font-size: 29px;
+  line-height: 1.14;
+  letter-spacing: -0.6px;
+  text-wrap: balance;
+}
+
+.phone {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 26px 28px rgba(0, 0, 0, 0.55));
+}
+
+.itemTitle {
+  margin-bottom: 6px;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--card-title-size);
+  line-height: calc(var(--card-title-size) + 8px);
+}
+
+.itemText {
+  font-size: var(--body-size);
+  line-height: calc(var(--body-size) + 9px);
+  color: var(--color-text-secondary);
+}
+
+/* ───────── Hero ───────── */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.heroText {
+  position: relative;
+  z-index: 1;
+}
+
+.heroEyebrow {
+  margin-bottom: 12px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+}
+
+.heroSubtitle {
+  margin-top: 27px;
+  font-size: calc(var(--body-size) + 1px);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.heroLead {
+  margin-bottom: 8px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+/* The car is cut off on the right, so it always runs up to the window edge. */
+.heroMedia {
+  position: relative;
+  isolation: isolate;
+  width: 90.6%;
+  aspect-ratio: 310 / 342;
+  margin: 26px calc(var(--grid-margin) * -1) 0 auto;
+}
+
+.car {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+
+.heroPhone {
+  position: absolute;
+  bottom: 0;
+  left: -4.5%;
+  width: 42%;
+}
+
+/* ───────── Facts ───────── */
+
+.facts {
+  padding-right: var(--stack);
+}
+
+.factsCard {
+  padding: 20px 20px 22px;
+}
+
+.factsList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 20px;
+}
+
+.fact {
+  padding: 2px 0;
+}
+
+.fact dt {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-text-secondary);
+}
+
+.fact dd {
+  margin-top: 2px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 17px;
+  line-height: 27px;
+}
+
+/* ───────── Five screens ───────── */
+
+.screensHead p {
+  max-width: 620px;
+  margin-top: 16px;
+}
+
+.screens {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  margin-top: 36px;
+  list-style: none;
+}
+
+.screens li {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.screens li:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.screens .phone {
+  flex: none;
+  width: 39.8%;
+}
+
+.screenText {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ───────── Visual style ───────── */
+
+.style {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Part of the location screen, without the phone around it. */
+.detail {
+  aspect-ratio: 432 / 430;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.detail img {
+  width: 123.15%;
+  max-width: none;
+  height: auto;
+  margin: -34.7% 0 0 -11.6%;
+}
+
+.colors {
+  display: flex;
+  height: 84px;
+  margin-top: 16px;
+  overflow: hidden;
+  list-style: none;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(190, 186, 220, 0.18);
+}
+
+.colors li {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  min-width: 0;
+  padding: 10px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.colors .yellow {
+  flex-grow: 2.2;
+  color: #111111;
+  background: #fff200;
+}
+
+.colors .black {
+  flex-grow: 1.2;
+  color: #ffffff;
+  background: #111111;
+}
+
+.colors .white {
+  color: #111111;
+  background: #ffffff;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 20px;
+  margin-top: 34px;
+  list-style: none;
+}
+
+.choices li {
+  padding: 2px 0;
+}
+
+/* ───────── Mobile ───────── */
+
+.mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.mobileIntro {
+  max-width: 560px;
+  margin-top: 16px;
+}
+
+.mobileList {
+  margin-top: 22px;
+  list-style: none;
+}
+
+.mobileList li {
+  padding: 15px 0;
+  border-top: 1px solid rgba(190, 186, 220, 0.18);
+}
+
+.duo {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: min(100%, 279px);
+  aspect-ratio: 186 / 236;
+  margin-inline: auto;
+}
+
+.duo .phone {
+  position: absolute;
+  width: 53.8%;
+}
+
+.duoBack {
+  top: 13.6%;
+  right: 0;
+}
+
+.duoFront {
+  top: 0;
+  left: 0;
+}
+
+/* ───────── Closing ───────── */
+
+.closing {
+  text-align: center;
+}
+
+.closingLine {
+  font-weight: var(--font-weight-semibold);
+  font-size: 32px;
+  line-height: 1.16;
+  letter-spacing: -1px;
+}
+
+.closingLine span {
+  color: var(--color-accent);
+}
+
+.closingButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+/* ───────── S ───────── */
+
+@media (min-width: 600px) {
+  .heading {
+    font-size: 34px;
+    letter-spacing: -0.8px;
+  }
+
+  .heroEyebrow {
+    margin-bottom: 19px;
+    font-size: 26px;
+  }
+
+  .heroSubtitle {
+    margin-top: 36px;
+  }
+
+  .heroLead {
+    font-size: 20px;
+  }
+
+  .heroMedia {
+    width: 87.7%;
+    max-width: 560px;
+    aspect-ratio: 470 / 500;
+  }
+
+  .heroPhone {
+    left: -8.5%;
+    width: 40.4%;
+  }
+
+  .factsCard {
+    padding: 22px 24px 24px;
+  }
+
+  .factsList {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  .fact {
+    padding: 2px 18px;
+  }
+
+  .fact:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .fact:nth-child(even) {
+    border-left: 1px solid rgba(190, 186, 220, 0.18);
+  }
+
+  .fact dd {
+    font-size: 16px;
+  }
+
+  .screens {
+    gap: 40px;
+  }
+
+  .screens li {
+    gap: 40px;
+  }
+
+  .screens .phone {
+    width: 214px;
+  }
+
+  .colors {
+    height: 96px;
+  }
+
+  .colors li {
+    padding: 14px;
+    font-size: 16px;
+  }
+
+  .choices {
+    row-gap: 22px;
+  }
+
+  .mobileList {
+    margin-top: 24px;
+  }
+
+  .mobileList li {
+    padding: 16px 0;
+  }
+
+  .duo {
+    width: 365px;
+  }
+
+  .closingLine {
+    font-size: 42px;
+  }
+}
+
+/* ───────── M ───────── */
+
+@media (min-width: 900px) {
+  .heading {
+    font-size: 38px;
+    letter-spacing: -0.9px;
+  }
+
+  .hero {
+    min-height: 420px;
+  }
+
+  .heroText {
+    padding-top: 20px;
+  }
+
+  .heroEyebrow {
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  .heroSubtitle {
+    max-width: 322px;
+    margin-top: 28px;
+    font-size: calc(var(--body-size) + 2px);
+  }
+
+  .heroLead {
+    font-size: 19px;
+  }
+
+  .heroMedia {
+    position: absolute;
+    top: 0;
+    right: calc((100% - 100vw) / 2);
+    width: 430px;
+    max-width: none;
+    height: 440px;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+
+  .car {
+    bottom: -6px;
+  }
+
+  .heroPhone {
+    left: -52px;
+    width: 164px;
+  }
+
+  .factsCard {
+    padding: 24px 28px 26px;
+  }
+
+  .factsList {
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .fact {
+    padding: 2px 24px;
+  }
+
+  .fact dd {
+    font-size: 17px;
+  }
+
+  .screens {
+    flex-flow: row wrap;
+    gap: 52px 56px;
+    justify-content: center;
+    max-width: 900px;
+    margin: 44px auto 0;
+  }
+
+  .screens li,
+  .screens li:nth-child(even) {
+    flex: 0 0 220px;
+    flex-direction: column;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .screens .phone {
+    width: 100%;
+  }
+
+  .screenText {
+    flex: none;
+  }
+
+  .detail {
+    aspect-ratio: 432 / 325;
+  }
+
+  .colors {
+    height: 110px;
+  }
+
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 30px;
+  }
+
+  .choices li {
+    padding: 2px 26px;
+  }
+
+  .choices li:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .choices li:nth-child(even) {
+    border-left: 1px solid rgba(190, 186, 220, 0.18);
+  }
+
+  .mobile {
+    flex-direction: row;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .mobileText {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .mobileList li {
+    padding: 14px 0;
+  }
+
+  .duo {
+    width: 372px;
+  }
+}
+
+/* ───────── L ───────── */
+
+@media (min-width: 1200px) {
+  .heading {
+    letter-spacing: -1px;
+  }
+
+  .hero {
+    min-height: 520px;
+  }
+
+  .heroText {
+    padding-top: 38px;
+  }
+
+  .heroEyebrow {
+    margin-bottom: 17px;
+    font-size: 28px;
+  }
+
+  .heroSubtitle {
+    max-width: 440px;
+    margin-top: 33px;
+  }
+
+  .heroLead {
+    font-size: 21px;
+  }
+
+  .heroMedia {
+    top: -10px;
+    width: 560px;
+    height: 540px;
+  }
+
+  .car {
+    bottom: -8px;
+  }
+
+  .heroPhone {
+    left: -60px;
+    width: 196px;
+  }
+
+  .factsCard {
+    padding: 24px 26px;
+  }
+
+  .factsList {
+    grid-template-columns: 1.15fr 0.7fr 1.4fr 0.8fr;
+  }
+
+  .fact,
+  .fact:nth-child(odd) {
+    padding: 2px 20px;
+  }
+
+  .fact:first-child {
+    padding-left: 0;
+  }
+
+  .fact + .fact {
+    border-left: 1px solid rgba(190, 186, 220, 0.18);
+  }
+
+  .fact dd {
+    font-size: 16px;
+  }
+
+  .screensHead {
+    display: flex;
+    gap: 60px;
+    align-items: flex-end;
+  }
+
+  .screensHead h2 {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .screensHead p {
+    flex: 0 0 390px;
+    margin-top: 0;
+  }
+
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px;
+    max-width: none;
+    margin-top: 46px;
+  }
+
+  .screens li,
+  .screens li:nth-child(even) {
+    gap: 28px;
+  }
+
+  .screens li:nth-child(even) {
+    padding-top: 38px;
+  }
+
+  .style {
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-columns: 410px minmax(0, 1fr);
+    column-gap: 42px;
+  }
+
+  .styleTitle {
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 36px;
+  }
+
+  .detail {
+    grid-row: 1 / 5;
+    grid-column: 1;
+    align-self: center;
+    aspect-ratio: 432 / 565;
+    margin-top: 0;
+    border-radius: 20px;
+  }
+
+  .choices {
+    grid-row: 3;
+    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    margin-top: 20px;
+  }
+
+  .choices li,
+  .choices li:nth-child(n) {
+    padding: 12px 0;
+    border-top: 1px solid rgba(190, 186, 220, 0.18);
+    border-left: 0;
+  }
+
+  .colors {
+    grid-row: 5;
+    grid-column: 1 / 3;
+    height: 112px;
+    margin-top: 34px;
+  }
+
+  .mobile {
+    gap: 72px;
+  }
+
+  .mobileList {
+    margin-top: 26px;
+  }
+
+  .mobileList li {
+    padding: 15px 0;
+  }
+
+  .duo {
+    width: 402px;
+  }
+
+  .closingLine {
+    font-size: 50px;
+  }
+}
+
+/* ───────── XL ───────── */
+
+@media (min-width: 1440px) {
+  .heading {
+    font-size: 46px;
+    letter-spacing: -1.1px;
+  }
+
+  .hero {
+    min-height: 620px;
+  }
+
+  .heroText {
+    padding-top: 48px;
+  }
+
+  .heroEyebrow {
+    margin-bottom: 20px;
+    font-size: 32px;
+  }
+
+  .heroSubtitle {
+    max-width: 520px;
+    margin-top: 37px;
+  }
+
+  .heroLead {
+    font-size: 23px;
+  }
+
+  .heroMedia {
+    top: -16px;
+    width: 680px;
+    height: 640px;
+  }
+
+  .car {
+    bottom: -10px;
+  }
+
+  .heroPhone {
+    left: -76px;
+    width: 236px;
+  }
+
+  .factsCard {
+    padding: 24px 28px 26px;
+  }
+
+  .factsList {
+    grid-template-columns: 1.1fr 0.8fr 1.3fr 0.8fr;
+  }
+
+  .fact,
+  .fact:nth-child(odd) {
+    padding: 2px 26px;
+  }
+
+  .fact:first-child {
+    padding-left: 0;
+  }
+
+  .fact dd {
+    font-size: 18px;
+  }
+
+  .screensHead p {
+    flex-basis: 460px;
+  }
+
+  .screens {
+    gap: 36px;
+    margin-top: 52px;
+  }
+
+  .screens li:nth-child(even) {
+    padding-top: 46px;
+  }
+
+  .style {
+    grid-template-columns: 500px minmax(0, 1fr);
+    column-gap: 58px;
+  }
+
+  .styleTitle {
+    font-size: 44px;
+  }
+
+  .choices {
+    margin-top: 24px;
+  }
+
+  .choices li,
+  .choices li:nth-child(n) {
+    padding: 14px 0;
+  }
+
+  .colors {
+    height: 130px;
+    margin-top: 40px;
+  }
+
+  .colors li {
+    padding: 16px;
+    font-size: 17px;
+  }
+
+  .mobile {
+    gap: 96px;
+  }
+
+  .mobileList {
+    margin-top: 30px;
+  }
+
+  .mobileList li {
+    padding: 17px 0;
+  }
+
+  .duo {
+    width: 465px;
+  }
+
+  .closingLine {
+    font-size: 60px;
+  }
+}
+
+/* ───────── XXL ───────── */
+
+@media (min-width: 1800px) {
+  .heading {
+    font-size: 56px;
+    letter-spacing: -1.2px;
+  }
+
+  .hero {
+    min-height: 740px;
+  }
+
+  .heroText {
+    padding-top: 56px;
+  }
+
+  .heroEyebrow {
+    margin-bottom: 27px;
+    font-size: 40px;
+  }
+
+  .heroSubtitle {
+    max-width: 640px;
+    margin-top: 46px;
+  }
+
+  .heroLead {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+
+  .heroMedia {
+    top: -20px;
+    width: 800px;
+    height: 760px;
+  }
+
+  .car {
+    bottom: -20px;
+  }
+
+  .heroPhone {
+    left: -90px;
+    width: 292px;
+  }
+
+  .factsCard {
+    padding: 28px 32px 30px;
+  }
+
+  .fact,
+  .fact:nth-child(odd) {
+    padding: 2px 32px;
+  }
+
+  .fact:first-child {
+    padding-left: 0;
+  }
+
+  .fact dd {
+    font-size: 20px;
+  }
+
+  .screensHead p {
+    flex-basis: 560px;
+  }
+
+  .screens {
+    gap: 48px;
+    margin-top: 60px;
+  }
+
+  .screens li:nth-child(even) {
+    padding-top: 56px;
+  }
+
+  .style {
+    grid-template-columns: 620px minmax(0, 1fr);
+    column-gap: 76px;
+  }
+
+  .styleTitle {
+    font-size: 56px;
+  }
+
+  .detail {
+    aspect-ratio: 432 / 430;
+  }
+
+  .choices {
+    margin-top: 30px;
+  }
+
+  .choices li,
+  .choices li:nth-child(n) {
+    padding: 17px 0;
+  }
+
+  .colors {
+    height: 150px;
+    margin-top: 48px;
+  }
+
+  .colors li {
+    padding: 18px;
+    font-size: 18px;
+  }
+
+  .mobile {
+    gap: 130px;
+  }
+
+  .mobileList {
+    margin-top: 34px;
+  }
+
+  .mobileList li {
+    padding: 20px 0;
+  }
+
+  .duo {
+    width: 558px;
+  }
+
+  .closingLine {
+    font-size: 72px;
+  }
+}

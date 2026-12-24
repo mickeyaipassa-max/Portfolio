@@ -1,0 +1,81 @@
+.page {
+  --section-gap: 68px;
+  display: flex;
+  flex-direction: column;
+  /* The car in the hero runs up to the edge of the window, scrollbar included. */
+  overflow-x: clip;
+}
+
+.hero {
+  margin-top: 32px;
+}
+
+.facts {
+  margin-top: 40px;
+}
+
+@media (min-width: 600px) {
+  .page {
+    --section-gap: 76px;
+  }
+
+  .hero {
+    margin-top: 38px;
+  }
+
+  .facts {
+    margin-top: 44px;
+  }
+}
+
+@media (min-width: 900px) {
+  .page {
+    --section-gap: 88px;
+  }
+
+  .hero {
+    margin-top: 60px;
+  }
+
+  .facts {
+    margin-top: 50px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page {
+    --section-gap: 96px;
+  }
+
+  .facts {
+    margin-top: 54px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .page {
+    --section-gap: 112px;
+  }
+
+  .hero {
+    margin-top: 64px;
+  }
+
+  .facts {
+    margin-top: 60px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .page {
+    --section-gap: 118px;
+  }
+
+  .hero {
+    margin-top: 76px;
+  }
+
+  .facts {
+    margin-top: 64px;
+  }
+}

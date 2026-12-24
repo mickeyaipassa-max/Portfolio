@@ -23,7 +23,7 @@ export const PROJECTS: [Project, Project, Project] = [
     client: "Lotus Cars",
     title: "Digital campaign",
     discipline: "Ux, Ui & Visual Design",
-    href: "#",
+    href: "/lotuscars",
     mediaSrc: "/product-cards/lotus-cars.webp",
     mediaAlt: "Lotus Cars project",
     mediaBleed: true,

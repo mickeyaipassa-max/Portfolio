@@ -15,6 +15,7 @@ export const RELIEF_WIDTHS = {
   "purchase-flow": { xs: 337, s: 532, m: 434, l: 585, xl: 691, xxl: 904 },
   "ai-powered-ux": { xs: 323, s: 509, m: 416, l: 560, xl: 662, xxl: 866 },
   "workflow": { xs: 238, s: 375, m: 306, l: 413, xl: 488, xxl: 638 },
+  "lotus-cars": { xs: 331, s: 520, m: 318, l: 426, xl: 514, xxl: 689 },
 } as const;
 
 export type ReliefName = keyof typeof RELIEF_WIDTHS;
