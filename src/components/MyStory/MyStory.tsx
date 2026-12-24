@@ -7,7 +7,7 @@ export function MyStory() {
     <section className={styles.section}>
       <Halo left="-6%" top="-60px" width="70%" height="600px" strength={0.22} tone="blue" />
       <Glass layers={2} radius={28} glow className={styles.panel}>
-        <div className={styles.text}>
+        <div data-reveal className={styles.text}>
           <SectionHeading align="start">My story</SectionHeading>
           <p className={styles.subheading}>Design has always been part of my life!</p>
           <div className={styles.body}>
@@ -39,7 +39,7 @@ export function MyStory() {
             </p>
           </div>
         </div>
-        <div className={styles.photo}>
+        <div data-reveal className={styles.photo}>
           {/* eslint-disable-next-line @next/next/no-img-element -- an oversized,
               shifted crop that object-fit can't express */}
           <img

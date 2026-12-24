@@ -18,7 +18,7 @@ export function LatestWorkHero() {
       <div className={styles.projects}>
         <ProductCardGroup projects={PROJECTS} headingLevel="h2" />
         {/* The 4th project has a row of its own from 900px up. */}
-        <div className={styles.row}>
+        <div data-reveal className={styles.row}>
           <ProductCard {...AI_PROJECT} fill wide glow headingLevel="h2" media={<LoopDrawing />} />
         </div>
       </div>

@@ -49,7 +49,7 @@ export function CaseFindings() {
         intro="The existing journeys revealed recurring issues across experience, consistency, accessibility and technology."
         narrow
       />
-      <div className={styles.cards}>
+      <div data-reveal-children className={styles.cards}>
         {FINDINGS.map((finding) => (
           <IconCard key={finding.title} size="l" {...finding} />
         ))}

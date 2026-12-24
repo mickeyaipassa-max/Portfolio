@@ -9,6 +9,12 @@
     opacity: 0;
   }
 
+  /* The pause button of a page (MotionArea) stops this as well. */
+  :global([data-motion="pause"]) .root [data-reveal-state] {
+    opacity: 1;
+    animation: none;
+  }
+
   .root [data-reveal-state="in"] {
     animation: reveal 0.8s cubic-bezier(0.45, 0, 0.55, 1) var(--reveal-delay, 0ms) backwards;
   }
@@ -17,6 +23,7 @@
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    /* Not transform: elements may have one of their own. */
+    translate: 0 14px;
   }
 }

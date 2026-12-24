@@ -78,7 +78,7 @@ export function CaseBehaviour() {
         title="Designing for human behaviour"
         intro="Principles gave us direction, but we also wanted to understand how we could reduce effort throughout the journey. We translated behavioural insights into four principles that could guide concrete design decisions."
       />
-      <div className={styles.cards}>
+      <div data-reveal-children className={styles.cards}>
         {PRINCIPLES.map((principle) => (
           <IconCard key={principle.title} size="m" {...principle} />
         ))}

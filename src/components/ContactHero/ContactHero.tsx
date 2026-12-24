@@ -51,7 +51,7 @@ export function ContactHero() {
         </div>
 
         <div className={styles.cols}>
-          <div className={styles.left}>
+          <div data-reveal-children className={styles.left}>
             <Glass className={styles.card}>
               <Eyebrow>Let&rsquo;s work together</Eyebrow>
               <h2 className={styles.title}>
@@ -73,7 +73,7 @@ export function ContactHero() {
             </Glass>
           </div>
 
-          <Glass className={`${styles.card} ${styles.message}`}>
+          <Glass reveal className={`${styles.card} ${styles.message}`}>
             <Eyebrow as="h2">Send a message</Eyebrow>
             <ContactForm />
           </Glass>

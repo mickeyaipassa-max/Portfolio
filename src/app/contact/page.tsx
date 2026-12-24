@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { ContactHero } from "@/components/ContactHero/ContactHero";
 import { Footer } from "@/components/Footer/Footer";
+import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,10 +21,10 @@ const HREFS = {
 
 export default function Contact() {
   return (
-    <>
+    <ScrollReveal>
       <Navigation hrefs={HREFS} activeItem="contact" />
       <ContactHero />
       <Footer hrefs={HREFS} />
-    </>
+    </ScrollReveal>
   );
 }

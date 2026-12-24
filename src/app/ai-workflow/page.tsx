@@ -14,6 +14,7 @@ import {
   AiClosing,
 } from "@/components/AiWorkflow/AiSections";
 import { MotionArea } from "@/components/AiWorkflow/Motion";
+import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { pageMetadata } from "@/lib/seo";
 import styles from "./ai-workflow.module.css";
 
@@ -41,45 +42,47 @@ const NAV_HREFS = {
 export default function AiWorkflow() {
   return (
     <MotionArea className={`${styles.page} ${mono.variable}`}>
-      <Navigation hrefs={NAV_HREFS} />
+      <ScrollReveal>
+        <Navigation hrefs={NAV_HREFS} />
 
-      <div className={`grid-container ${styles.hero}`}>
-        <AiHero />
-      </div>
+        <div className={`grid-container ${styles.hero}`}>
+          <AiHero />
+        </div>
 
-      <div className={`grid-container ${styles.facts}`}>
-        <AiFacts />
-      </div>
+        <div className={`grid-container ${styles.facts}`}>
+          <AiFacts />
+        </div>
 
-      <div className="grid-container section">
-        <AiProblem />
-      </div>
+        <div className="grid-container section">
+          <AiProblem />
+        </div>
 
-      <div className="grid-container section">
-        <AiLoop />
-      </div>
+        <div className="grid-container section">
+          <AiLoop />
+        </div>
 
-      <div className="grid-container section">
-        <AiSteps />
-      </div>
+        <div className="grid-container section">
+          <AiSteps />
+        </div>
 
-      <div className="grid-container section">
-        <AiExample />
-      </div>
+        <div className="grid-container section">
+          <AiExample />
+        </div>
 
-      <div className="grid-container section">
-        <AiControl />
-      </div>
+        <div className="grid-container section">
+          <AiControl />
+        </div>
 
-      <div className="grid-container section">
-        <AiGoal />
-      </div>
+        <div className="grid-container section">
+          <AiGoal />
+        </div>
 
-      <div className="grid-container section">
-        <AiClosing />
-      </div>
+        <div className="grid-container section">
+          <AiClosing />
+        </div>
 
-      <Footer hrefs={NAV_HREFS} />
+        <Footer hrefs={NAV_HREFS} />
+      </ScrollReveal>
     </MotionArea>
   );
 }

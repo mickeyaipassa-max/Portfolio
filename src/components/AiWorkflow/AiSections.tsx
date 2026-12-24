@@ -15,7 +15,11 @@ const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).j
 /* ───────── Shared ───────── */
 
 function Heading({ large = false, children }: { large?: boolean; children: ReactNode }) {
-  return <h2 className={cx(styles.heading, large && styles.headingLarge)}>{children}</h2>;
+  return (
+    <h2 data-reveal className={cx(styles.heading, large && styles.headingLarge)}>
+      {children}
+    </h2>
+  );
 }
 
 /** Soft green light that fades in and out, centred on a point of its parent. */
@@ -114,7 +118,7 @@ const FACTS = [
 export function AiFacts() {
   return (
     <section aria-label="Facts" className={styles.facts}>
-      <Glass className={styles.factsCard}>
+      <Glass reveal className={styles.factsCard}>
         <dl className={styles.factsList}>
           {FACTS.map(({ label, value }) => (
             <div key={label} className={styles.fact}>
@@ -155,14 +159,14 @@ export function AiProblem() {
       <Halo left="0%" top="-60px" width="100%" height="800px" strength={0.38} />
       <CasePanel>
         <div className={styles.problemTop}>
-          <div className={styles.problemText}>
+          <div data-reveal className={styles.problemText}>
             <Heading large>Two hours of work, months of waiting</Heading>
             <p className="body-text">
               It isn&rsquo;t the people. We build everything twice, and that takes the hours the
               backlog needs. So even a small change to a pattern stays on the shelf.
             </p>
           </div>
-          <div className={styles.houses}>
+          <div data-reveal className={styles.houses}>
             <div className={styles.housesImage}>
               <Image
                 src={`${ASSETS}/houses.webp`}
@@ -193,6 +197,7 @@ export function AiProblem() {
         <div
           role="img"
           aria-label="Two hours of work, followed by months of waiting"
+          data-reveal
           className={styles.time}
         >
           <div className={styles.timeLabels}>
@@ -208,7 +213,7 @@ export function AiProblem() {
           </div>
         </div>
 
-        <ul className={styles.causes}>
+        <ul data-reveal-children className={styles.causes}>
           {CAUSES.map(({ title, text }) => (
             <li key={title}>
               <h3 className={styles.itemTitle}>{title}</h3>
@@ -240,7 +245,7 @@ export function AiLoop() {
     <>
       <Halo left="35%" top="0px" width="65%" height="700px" strength={0.36} />
       <div className={styles.loop}>
-        <div className={styles.loopText}>
+        <div data-reveal className={styles.loopText}>
           <Heading>One continuous loop, with the code as the source</Heading>
           <p className="body-text">
             Claude does the work in every phase, but a person decides. UX in the first four,
@@ -248,7 +253,7 @@ export function AiLoop() {
           </p>
         </div>
 
-        <div className={styles.ring}>
+        <div data-reveal className={styles.ring}>
           <div className={styles.ringImage}>
             <Image
               src={`${ASSETS}/loop-ring.webp`}
@@ -274,7 +279,7 @@ export function AiLoop() {
           </ol>
         </div>
 
-        <Glass className={styles.robotCard}>
+        <Glass reveal className={styles.robotCard}>
           <Image
             src={`${ASSETS}/ai-robot.webp`}
             alt="The a.s.r. robot mascot with a laptop"
@@ -374,7 +379,7 @@ export function AiSteps() {
     <>
       <Halo left="0%" top="-60px" width="100%" height="900px" strength={0.36} />
       <CasePanel>
-        <div className={styles.stepsHead}>
+        <div data-reveal className={styles.stepsHead}>
           <Heading>How we make a new component</Heading>
           <p className="body-text">
             UX approves twice: the plan before there is any code, and the result before it is
@@ -382,7 +387,7 @@ export function AiSteps() {
           </p>
         </div>
 
-        <div className={styles.lanes}>
+        <div data-reveal className={styles.lanes}>
           {/* Row labels of the table; every task already names its owner. */}
           {[
             ["Claude", "does the work"],
@@ -430,7 +435,7 @@ export function AiSteps() {
           </p>
         </div>
 
-        <div className={styles.breaking}>
+        <div data-reveal className={styles.breaking}>
           <h3 className={styles.subTitle}>And if a change breaks something?</h3>
           <ul className={styles.breakingList}>
             {BREAKING.map(({ title, text }) => (
@@ -471,7 +476,7 @@ export function AiExample() {
   return (
     <div className={styles.example}>
       <Halo left="0%" top="60px" width="100%" height="900px" strength={0.34} />
-      <div className={styles.exampleHead}>
+      <div data-reveal className={styles.exampleHead}>
         <div>
           <Eyebrow>First example · Toggle Card</Eyebrow>
           <Heading>From design to review package in one day</Heading>
@@ -480,10 +485,10 @@ export function AiExample() {
       </div>
 
       <div className={styles.filmRow}>
-        <Glass layers={2} glow className={styles.film}>
+        <Glass layers={2} glow reveal className={styles.film}>
           <ToggleCardFilm label="3D animation in five phases: UX draws a blueprint, Claude turns it into a component, UX approves, everything is tested and development decides. The Toggle Card is ready." />
         </Glass>
-        <ul className={styles.figures}>
+        <ul data-reveal-children className={styles.figures}>
           {FIGURES.map(({ figure, text }) => (
             <li key={text}>
               <p className={cx(styles.figure, styles.accent)}>{figure}</p>
@@ -494,7 +499,7 @@ export function AiExample() {
       </div>
 
       <div className={styles.resultRow}>
-        <Glass className={styles.built}>
+        <Glass reveal className={styles.built}>
           <Image
             src={`${ASSETS}/toggle-card.png`}
             alt="The built Toggle Card in Dutch: three insurances with a tag or a toggle"
@@ -509,7 +514,7 @@ export function AiExample() {
             <ToggleCard on outline="brand" compact />
           </div>
         </Glass>
-        <div className={styles.package}>
+        <div data-reveal className={styles.package}>
           <div className={styles.packageBar}>
             <h3>
               <span aria-hidden="true">✱ </span>Review package
@@ -561,13 +566,13 @@ export function AiControl() {
     <>
       <Halo left="-2%" top="20px" width="60%" height="600px" strength={0.3} />
       <div className={styles.control}>
-        <div className={styles.controlText}>
+        <div data-reveal className={styles.controlText}>
           <Heading>Development stays in control</Heading>
           <p className="body-text">
             UX can&rsquo;t push anything to production. Development is the gate.
           </p>
         </div>
-        <div className={styles.gate}>
+        <div data-reveal className={styles.gate}>
           <Image
             src={`${ASSETS}/gate.webp`}
             alt="A gate with a green light, where a package passes through on a path"
@@ -577,7 +582,7 @@ export function AiControl() {
           />
           <Glow kind="lamp" x={70.9} y={4} size={33.3} />
         </div>
-        <ul className={styles.controlList}>
+        <ul data-reveal-children className={styles.controlList}>
           {CONTROL.map(({ icon, title, text }) => (
             <li key={title}>
               <Tile icon={`${ASSETS}/${icon}.svg`} />
@@ -608,7 +613,7 @@ export function AiGoal() {
       <Halo left="0%" top="-40px" width="100%" height="800px" strength={0.36} />
       <CasePanel>
         <div className={styles.goalTop}>
-          <div className={styles.goalText}>
+          <div data-reveal className={styles.goalText}>
             <Heading>
               Our goal: from six days <br className={styles.goalBreak} />
               to six hours
@@ -638,11 +643,12 @@ export function AiGoal() {
             width={917}
             height={587}
             sizes="(min-width: 1800px) 540px, (min-width: 600px) 440px, 80vw"
+            data-reveal
             className={styles.blocks}
           />
         </div>
-        <h3 className={cx(styles.subTitle, styles.targetsTitle)}>What the pilot has to show</h3>
-        <ul className={styles.targets}>
+        <h3 data-reveal className={cx(styles.subTitle, styles.targetsTitle)}>What the pilot has to show</h3>
+        <ul data-reveal-children className={styles.targets}>
           {TARGETS.map(({ figure, text }) => (
             <li key={figure}>
               <p className={styles.targetFigure}>{figure}</p>
@@ -662,7 +668,7 @@ export function AiClosing() {
     <>
       <Halo left="40%" top="-20px" width="60%" height="500px" strength={0.34} />
       <div className={styles.closing}>
-        <div className={styles.closingText}>
+        <div data-reveal className={styles.closingText}>
           <p className={styles.closingLine}>
             We take away <br />
             translation steps, <br />
@@ -677,7 +683,7 @@ export function AiClosing() {
             </Button>
           </div>
         </div>
-        <div className={styles.door}>
+        <div data-reveal className={styles.door}>
           <Glow kind="lamp" x={65.6} y={34.4} size={119} />
           <Image
             src={`${ASSETS}/door.webp`}

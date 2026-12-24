@@ -47,7 +47,7 @@ export function WhatIBring() {
     <div className={styles.section}>
       <Halo left="35%" top="40px" width="65%" height="560px" strength={0.28} />
       <SectionHeading>What I bring</SectionHeading>
-      <div className={styles.grid}>
+      <div data-reveal-children className={styles.grid}>
         {CARDS.map((card) => (
           <Card key={card.tag} size="l" fill {...card} />
         ))}

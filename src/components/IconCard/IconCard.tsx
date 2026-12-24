@@ -11,15 +11,17 @@ type IconCardProps = {
   tag3?: string;
   title: string;
   description: React.ReactNode;
+  /** Eases in on scroll by itself, when it is not part of a grid that does. */
+  reveal?: boolean;
 };
 
-export function IconCard({ size, icon, tag, tag2, tag3, title, description }: IconCardProps) {
+export function IconCard({ size, icon, tag, tag2, tag3, title, description, reveal }: IconCardProps) {
   const tags = [tag, tag2, tag3].filter((t): t is string => Boolean(t));
   // Three tags only fit next to each other in a smaller size.
   const tagSize = tags.length > 1 && size === "l" ? "m" : size;
 
   return (
-    <Glass className={styles.card}>
+    <Glass reveal={reveal} className={styles.card}>
       <Tile icon={icon} />
       <p className={styles.title}>{title}</p>
       <div className={styles.body}>{description}</div>

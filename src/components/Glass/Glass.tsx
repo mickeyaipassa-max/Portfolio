@@ -48,6 +48,8 @@ type GlassProps = {
   glow?: boolean;
   /** Lets what is behind the front plate shine through. */
   translucent?: boolean;
+  /** Eases in on scroll, on pages inside a ScrollReveal. */
+  reveal?: boolean;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
@@ -61,6 +63,7 @@ export function Glass({
   tone = "lit",
   glow = false,
   translucent = false,
+  reveal = false,
   className,
   style,
   children,
@@ -77,6 +80,7 @@ export function Glass({
   return (
     <Tag
       href={href}
+      data-reveal={reveal || undefined}
       className={`${styles.glass}${className ? ` ${className}` : ""}`}
       style={{ "--radius": `${radius}px`, ...style } as CSSProperties}
     >

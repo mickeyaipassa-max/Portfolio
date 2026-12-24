@@ -3,7 +3,7 @@ import styles from "./CaseConclusion.module.css";
 
 export function CaseConclusion() {
   return (
-    <div className={styles.conclusion}>
+    <div data-reveal className={styles.conclusion}>
       <Halo left="10%" top="-60px" width="80%" height="420px" strength={0.32} />
       <Eyebrow as="h2">What we concluded</Eyebrow>
       <p className={styles.quote}>

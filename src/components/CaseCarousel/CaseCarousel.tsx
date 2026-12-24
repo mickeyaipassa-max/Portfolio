@@ -175,13 +175,13 @@ export function CaseCarousel() {
           Foundation, <br className={styles.titleBreak} />
           six steps six goals
         </SectionHeading>
-        <p className={`body-text ${styles.intro}`}>
+        <p data-reveal className={`body-text ${styles.intro}`}>
           The design decisions at a glance. Each step shows the existing screen and its purpose
           within the insurance application flow.
         </p>
       </div>
 
-      <div className={styles.window} ref={windowRef} tabIndex={0} role="group" aria-label="Steps">
+      <div data-reveal className={styles.window} ref={windowRef} tabIndex={0} role="group" aria-label="Steps">
         <ol className={styles.track}>
           {STEPS.map((step, i) => (
             <li
@@ -215,7 +215,7 @@ export function CaseCarousel() {
         </ol>
       </div>
 
-      <div className={`grid-container ${styles.progress}`}>
+      <div data-reveal className={`grid-container ${styles.progress}`}>
         <div className={styles.indicators}>
           {STEPS.map((step, i) => (
             <button

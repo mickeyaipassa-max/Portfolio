@@ -48,7 +48,7 @@ export function PhotoTextCard({
   return (
     <section className={`${styles.card}${screens ? ` ${styles.screens}` : ""}`}>
       <Halo left="0%" top="-40px" width="60%" height="600px" strength={0.24} />
-      <div className={styles.photos}>
+      <div data-reveal className={styles.photos}>
         <div className={`${styles.photo} ${styles.back}`}>
           <PhotoImage photo={backPhoto} />
         </div>
@@ -56,7 +56,7 @@ export function PhotoTextCard({
           <PhotoImage photo={frontPhoto} />
         </div>
       </div>
-      <div className={styles.text}>
+      <div data-reveal className={styles.text}>
         <SectionHeading align="start">
           {heading}
           {headingSecondLine && (

@@ -104,7 +104,7 @@ export function ExpertisesWork() {
     <section className={`grid-container ${styles.work}`} aria-label="Expertises">
       <Halo left="20%" top="400px" width="80%" height="1200px" strength={0.26} />
       {EXPERTISES.map((e) => (
-        <article key={e.number} className={styles.row}>
+        <article key={e.number} data-reveal-children className={styles.row}>
           <Glass layers={2} glow className={styles.copy}>
             <div className={styles.head}>
               <span className={styles.number} aria-hidden="true">

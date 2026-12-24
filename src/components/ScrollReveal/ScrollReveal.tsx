@@ -7,7 +7,8 @@ import styles from "./ScrollReveal.module.css";
  * Lets parts of a page ease in the first time they are scrolled into view.
  * Components mark what may move: `data-reveal` on one element, or
  * `data-reveal-children` on a grid whose items follow each other. The marks do
- * nothing on pages without this wrapper.
+ * nothing on pages without this wrapper. A mark inside another mark is skipped,
+ * so nothing fades twice.
  *
  * Only what is below the fold gets hidden, and only from here: without
  * JavaScript, or with reduced motion, everything is simply there.
@@ -28,7 +29,9 @@ export function ScrollReveal({ className, children }: { className?: string; chil
 
     // Measure everything first, then hide, so the page is laid out only once.
     const below = [...root.querySelectorAll<HTMLElement>(TARGETS)].filter(
-      (element) => element.getBoundingClientRect().top >= window.innerHeight,
+      (element) =>
+        element.getBoundingClientRect().top >= window.innerHeight &&
+        !element.parentElement?.closest(TARGETS),
     );
 
     const waiting = new Set(below);
@@ -50,6 +53,8 @@ export function ScrollReveal({ className, children }: { className?: string; chil
           element.dataset.revealState = "in";
           observer.unobserve(element);
           waiting.delete(element);
+          // Paused: already visible, and it should not play later on.
+          if (element.closest('[data-motion="pause"]')) show(element);
         });
 
         // Jumped past these: they are already there when scrolling back up.

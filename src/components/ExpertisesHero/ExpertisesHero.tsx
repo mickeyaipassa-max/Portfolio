@@ -72,7 +72,7 @@ export function ExpertisesHero() {
         </div>
 
         <div className={styles.cols}>
-          <div className={styles.left}>
+          <div data-reveal-children className={styles.left}>
             <Glass className={`${styles.card} ${styles.areas}`}>
               <Eyebrow as="h2">Areas of expertise</Eyebrow>
               <ul className={styles.areaList}>
@@ -100,7 +100,7 @@ export function ExpertisesHero() {
             </Glass>
           </div>
 
-          <Glass className={`${styles.card} ${styles.skills}`}>
+          <Glass reveal className={`${styles.card} ${styles.skills}`}>
             <Eyebrow as="h2">Skills</Eyebrow>
             <ul className={styles.skillList}>
               {SKILLS.map(([name, icon]) => (

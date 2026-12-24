@@ -10,6 +10,7 @@ import { WhatIBring } from "@/components/WhatIBring/WhatIBring";
 import { PhotoTextCard } from "@/components/PhotoTextCard/PhotoTextCard";
 import { BEYOND_THE_PIXELS } from "@/components/PhotoTextCard/beyondThePixels";
 import { Footer } from "@/components/Footer/Footer";
+import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { pageMetadata } from "@/lib/seo";
 import styles from "./about.module.css";
 
@@ -79,7 +80,7 @@ const HREFS = {
 
 export default function AboutMe() {
   return (
-    <div className={styles.page}>
+    <ScrollReveal className={styles.page}>
       <Navigation hrefs={HREFS} activeItem="about-me" />
 
       <div className={`grid-container ${styles.hero}`}>
@@ -93,13 +94,13 @@ export default function AboutMe() {
       <section className="grid-container section">
         <Halo left="15%" top="160px" width="75%" height="800px" strength={0.34} />
         <SectionHeading>How I work</SectionHeading>
-        <p className={styles.intro}>
+        <p data-reveal className={styles.intro}>
           Good design starts with understanding what we&rsquo;re trying to achieve, for the people
           using the product and for the organisation behind it. I don&rsquo;t believe in following a
           design process just for the sake of it. Every challenge is different. What matters is
           asking the right questions, making ideas tangible and learning as quickly as possible.
         </p>
-        <div className={styles.cards}>
+        <div data-reveal-children className={styles.cards}>
           {HOW_I_WORK.map((item) => (
             <IconCard key={item.title} size="l" {...item} />
           ))}
@@ -119,6 +120,6 @@ export default function AboutMe() {
       </div>
 
       <Footer hrefs={HREFS} />
-    </div>
+    </ScrollReveal>
   );
 }

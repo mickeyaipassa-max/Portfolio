@@ -45,7 +45,7 @@ export function CasePrinciples() {
   return (
     <>
       <CaseHeader title="Our design principles" />
-      <div className={styles.cards}>
+      <div data-reveal-children className={styles.cards}>
         {PRINCIPLES.map((principle) => (
           <Card key={principle.title} size="m" fill {...principle} />
         ))}

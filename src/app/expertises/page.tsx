@@ -4,6 +4,7 @@ import { ExpertisesHero } from "@/components/ExpertisesHero/ExpertisesHero";
 import { ExpertisesWork } from "@/components/ExpertisesWork/ExpertisesWork";
 import { ExpertisesCta } from "@/components/ExpertisesCta/ExpertisesCta";
 import { Footer } from "@/components/Footer/Footer";
+import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -15,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Expertises() {
   return (
-    <>
+    <ScrollReveal>
       <Navigation
         hrefs={{
           "latest-work": "/latest-work",
@@ -36,6 +37,6 @@ export default function Expertises() {
           contact: "/contact",
         }}
       />
-    </>
+    </ScrollReveal>
   );
 }

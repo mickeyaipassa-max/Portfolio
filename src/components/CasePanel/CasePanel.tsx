@@ -14,7 +14,7 @@ export function CaseHeader({
   narrow?: boolean;
 }) {
   return (
-    <div className={styles.header}>
+    <div data-reveal className={styles.header}>
       <SectionHeading>{title}</SectionHeading>
       {intro && <p className={`body-text ${styles.intro}${narrow ? ` ${styles.narrow}` : ""}`}>{intro}</p>}
     </div>

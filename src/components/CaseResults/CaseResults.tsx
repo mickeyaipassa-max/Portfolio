@@ -52,13 +52,13 @@ export function ResultsSection({
   return (
     <div className={styles.section}>
       <Halo left="10%" top="-20px" width="80%" height="600px" strength={0.34} />
-      <div className={styles.tag}>
+      <div data-reveal className={styles.tag}>
         <Tag type="primary" size="m">
           RESULTS
         </Tag>
       </div>
       <CaseHeader title={title} intro={intro} />
-      <div className={styles.cards}>{children}</div>
+      <div data-reveal-children className={styles.cards}>{children}</div>
     </div>
   );
 }

@@ -9,7 +9,7 @@ export function ExpertisesCta() {
   return (
     <section className="grid-container section">
       <Halo left="10%" top="-60px" width="80%" height="420px" strength={0.34} />
-      <div className={styles.copy}>
+      <div data-reveal className={styles.copy}>
         <Eyebrow>Let&rsquo;s work together</Eyebrow>
         <h2 className={styles.title}>
           Looking for a product designer who turns ideas into{" "}

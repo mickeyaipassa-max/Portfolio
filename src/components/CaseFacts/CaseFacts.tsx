@@ -48,7 +48,7 @@ const ROLE = "Senior Product Designer";
 
 export function CaseFacts() {
   return (
-    <section aria-label="Facts" className={styles.facts}>
+    <section aria-label="Facts" data-reveal-children className={styles.facts}>
       {/* Widest viewport: five cards. Below it organisation and role share one. */}
       <Fact title="Role" className={styles.wide}>
         <p className={`body-text ${styles.text}`}>{ROLE}</p>

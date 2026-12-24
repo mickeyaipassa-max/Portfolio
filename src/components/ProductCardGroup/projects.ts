@@ -7,8 +7,8 @@ export const PROJECTS: [Project, Project, Project] = [
     title: "Generic purchase flow",
     discipline: "Ux & Ui Design",
     href: "/caseasr",
-    mediaSrc: "/product-cards/asr-nederland.webp",
-    mediaAlt: "a.s.r. Nederland project",
+    mediaSrc: "/product-cards/asr-purchase-flow.webp",
+    mediaAlt: "Two screens of the redesigned insurance application flow",
     mediaFit: "contain",
   },
   {

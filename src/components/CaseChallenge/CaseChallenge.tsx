@@ -6,7 +6,7 @@ import styles from "./CaseChallenge.module.css";
 export function CaseChallenge() {
   return (
     <CasePanel className={styles.challenge}>
-      <div>
+      <div data-reveal>
         <SectionHeading align="start">The challenge</SectionHeading>
         <p className={styles.subheading}>One flow, many products</p>
         <div className={`body-text ${styles.body}`}>
@@ -29,6 +29,7 @@ export function CaseChallenge() {
         </div>
       </div>
       <IconCard
+        reveal
         size="l"
         icon="/case-asr/icons/flag.svg"
         title="The goal was clear"

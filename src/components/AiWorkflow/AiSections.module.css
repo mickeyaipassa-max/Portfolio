@@ -315,6 +315,7 @@
 
 .ring {
   position: relative;
+  isolation: isolate;
   width: 96%;
   margin: 34px auto 0;
 }
@@ -674,6 +675,7 @@
 
 .gate {
   position: relative;
+  isolation: isolate;
   width: min(100%, 430px);
   margin: 34px auto 0;
 }
@@ -841,6 +843,7 @@
 
 .door {
   position: relative;
+  isolation: isolate;
   flex: none;
   width: 210px;
 }
