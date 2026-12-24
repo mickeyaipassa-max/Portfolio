@@ -13,9 +13,9 @@ export const PROJECTS: [Project, Project, Project] = [
   },
   {
     client: "RocketSourcers",
-    title: "New website",
-    discipline: "Ux, Ui & Visual Design",
-    href: "#",
+    title: "Public sector campaign",
+    discipline: "Ux, Ui & Campaign Design",
+    href: "/rocketsourcers",
     mediaSrc: "/product-cards/rocketsourcers.webp",
     mediaAlt: "RocketSourcers project",
   },

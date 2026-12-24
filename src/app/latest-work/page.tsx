@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Latest work — Mickey Aipassa",
   description:
-    "Selected work by Mickey Aipassa: a generic purchase flow for a.s.r. Nederland, a new website for RocketSourcers and a digital campaign for Lotus Cars.",
+    "Selected work by Mickey Aipassa: a generic purchase flow for a.s.r. Nederland, a public sector campaign for RocketSourcers and a digital campaign for Lotus Cars.",
   path: "/latest-work",
 });
 
