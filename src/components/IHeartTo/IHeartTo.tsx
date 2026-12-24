@@ -49,10 +49,10 @@ export function IHeartTo() {
     <div className={styles.section}>
       <Halo left="-6%" top="-60px" width="70%" height="600px" strength={0.22} tone="blue" />
       <Glass layers={2} radius={26} tone="dim" className={styles.panel}>
-        <div className={styles.word}>
+        <div data-reveal className={styles.word}>
           <Relief name="i-love-to" alt="I love to" />
         </div>
-        <div className={styles.list}>
+        <div data-reveal-children className={styles.list}>
           {ITEMS.map((item) => (
             <Glass key={item.title} className={styles.item}>
               <Tile icon={item.icon} className={styles.tile} />

@@ -10,7 +10,11 @@ export function SectionHeading({
   id?: string;
 }) {
   return (
-    <h2 id={id} className={`${styles.heading}${align === "center" ? ` ${styles.center}` : ""}`}>
+    <h2
+      id={id}
+      data-reveal
+      className={`${styles.heading}${align === "center" ? ` ${styles.center}` : ""}`}
+    >
       {children}
     </h2>
   );

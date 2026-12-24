@@ -45,7 +45,7 @@ export function Footer({ hrefs }: FooterProps) {
   const copyright = `© ${new Date().getFullYear()} Mickey Aipassa. All rights reserved.`;
 
   return (
-    <footer className={styles.footer}>
+    <footer data-reveal className={styles.footer}>
       <FooterLogo />
       <nav aria-label="Footer navigatie" className={styles.nav}>
         {FOOTER_LINKS.map((item) => (

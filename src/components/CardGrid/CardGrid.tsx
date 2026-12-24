@@ -14,7 +14,7 @@ type CardGridProps = {
 
 export function CardGrid({ services }: CardGridProps) {
   return (
-    <div className={styles.grid}>
+    <div data-reveal-children className={styles.grid}>
       {services.map((service) => (
         <Card key={service.tag} size="l" fill {...service} />
       ))}

@@ -10,7 +10,7 @@ const BODY =
 
 export function AboutIntro() {
   return (
-    <div className={styles.intro}>
+    <div data-reveal-children className={styles.intro}>
       <div className={styles.head}>
         <Relief name="hi" alt="Hi, I’m Mickey" fluid className={styles.word} />
         <div className={styles.photo}>

@@ -18,7 +18,7 @@ export function LogoCarousel() {
     <div className={styles.section}>
       <Halo left="10%" top="40px" width="80%" height="340px" strength={0.28} />
       <SectionHeading>Worked for</SectionHeading>
-      <ul className={styles.logos}>
+      <ul data-reveal-children className={styles.logos}>
         {LOGOS.map((logo) => (
           <Glass key={logo.alt} as="li" layers={0} radius={60} className={styles.pill}>
             {/* eslint-disable-next-line @next/next/no-img-element -- small SVG logos, turned white in CSS */}

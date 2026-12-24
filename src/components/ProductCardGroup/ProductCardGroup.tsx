@@ -23,7 +23,7 @@ type ProductCardGroupProps = {
 /** A row of projects; the middle one gets a soft glow. */
 export function ProductCardGroup({ projects, deep = false, headingLevel }: ProductCardGroupProps) {
   return (
-    <div className={`${styles.group}${deep ? ` ${styles.deep}` : ""}`}>
+    <div data-reveal-children className={`${styles.group}${deep ? ` ${styles.deep}` : ""}`}>
       {projects.map((project, i) => (
         <ProductCard
           key={project.title}

@@ -6,6 +6,7 @@ import { Contact } from "@/components/Contact/Contact";
 import { Footer } from "@/components/Footer/Footer";
 import { CardGrid, type Service } from "@/components/CardGrid/CardGrid";
 import { Halo } from "@/components/Glass/Glass";
+import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { ProductCardGroup } from "@/components/ProductCardGroup/ProductCardGroup";
 import { PROJECTS } from "@/components/ProductCardGroup/projects";
@@ -48,7 +49,7 @@ const HREFS = {
 
 export default function Home() {
   return (
-    <div className={styles.page}>
+    <ScrollReveal className={styles.page}>
       <Navigation hrefs={HREFS} />
       <Hero />
 
@@ -85,6 +86,6 @@ export default function Home() {
       </div>
 
       <Footer hrefs={HREFS} />
-    </div>
+    </ScrollReveal>
   );
 }
