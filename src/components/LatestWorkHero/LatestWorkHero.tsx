@@ -4,15 +4,13 @@ import { Halo } from "@/components/Glass/Glass";
 import { Accent, Headline } from "@/components/Headline/Headline";
 import { ProductCard } from "@/components/ProductCard/ProductCard";
 import { ProductCardGroup } from "@/components/ProductCardGroup/ProductCardGroup";
-import {
-  ADMINISTRATOR_PROJECT,
-  AI_PROJECT,
-  HELP_PROJECT,
-  PROJECTS,
-} from "@/components/ProductCardGroup/projects";
+import { allProjects } from "@/components/ProductCardGroup/projects";
+import type { Lang } from "@/lib/i18n";
 import styles from "./LatestWorkHero.module.css";
 
-export function LatestWorkHero() {
+export function LatestWorkHero({ lang }: { lang: Lang }) {
+  const { row, ai, help, administrator } = allProjects(lang);
+
   return (
     <div className={`grid-container ${styles.hero}`}>
       <Halo left="30%" top="0px" width="70%" height="900px" strength={0.34} />
@@ -21,24 +19,25 @@ export function LatestWorkHero() {
       <Headline
         lines={[
           <Fragment key="title">
-            Latest <Accent>work</Accent>
+            {lang === "nl" ? "Recent" : "Latest"} <Accent>{lang === "nl" ? "werk" : "work"}</Accent>
           </Fragment>,
         ]}
       />
       <div className={styles.projects}>
-        <ProductCardGroup projects={PROJECTS} headingLevel="h2" />
+        <ProductCardGroup lang={lang} projects={row} headingLevel="h2" />
         {/* The 4th project has a row of its own from 900px up. */}
         <div data-reveal className={styles.row}>
           <ProductCard
-            {...AI_PROJECT}
+            {...ai}
+            lang={lang}
             fill
             wide
             glow
             headingLevel="h2"
             media={
               <Image
-                src={AI_PROJECT.mediaSrc}
-                alt={AI_PROJECT.mediaAlt}
+                src={ai.mediaSrc}
+                alt={ai.mediaAlt}
                 width={969}
                 height={767}
                 sizes="(min-width: 1800px) 560px, (min-width: 1200px) 430px, (min-width: 900px) 300px, 90vw"
@@ -48,9 +47,10 @@ export function LatestWorkHero() {
           />
         </div>
         <div data-reveal-children className={styles.pair}>
-          {[HELP_PROJECT, ADMINISTRATOR_PROJECT].map((project) => (
+          {[help, administrator].map((project) => (
             <ProductCard
               key={project.href}
+              lang={lang}
               {...project}
               fill
               headingLevel="h2"
@@ -61,7 +61,7 @@ export function LatestWorkHero() {
                     alt={project.mediaAlt}
                     fill
                     sizes="(min-width: 1800px) 740px, (min-width: 1440px) 540px, (min-width: 1200px) 450px, (min-width: 900px) 350px, 90vw"
-                    className={project === HELP_PROJECT ? styles.cutOut : styles.screen}
+                    className={project === help ? styles.cutOut : styles.screen}
                   />
                 </div>
               }

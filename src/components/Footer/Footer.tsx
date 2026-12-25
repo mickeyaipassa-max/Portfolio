@@ -1,21 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CookieSettings } from "@/components/CookieNotice/CookieNotice";
 import { Icon } from "@/components/Glass/Glass";
+import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
+import { NAV_ITEMS } from "@/components/Navigation/navItems";
+import { pathTo, type Lang, type PageKey } from "@/lib/i18n";
 import styles from "./Footer.module.css";
 
-type FooterNavKey = "latest-work" | "about-me" | "expertises" | "contact";
-
-const FOOTER_LINKS: { key: FooterNavKey; label: string; icon: string }[] = [
-  { key: "latest-work", label: "Latest work", icon: "/nav/feather.svg" },
-  { key: "about-me", label: "About me", icon: "/nav/smile.svg" },
-  { key: "expertises", label: "Expertises", icon: "/nav/award.svg" },
-  { key: "contact", label: "Contact", icon: "/nav/message-circle.svg" },
-];
-
-type FooterProps = {
-  hrefs: Record<FooterNavKey, string>;
+const TEXT: Record<Lang, { nav: string; rights: string }> = {
+  en: { nav: "Footer navigation", rights: "All rights reserved." },
+  nl: { nav: "Footernavigatie", rights: "Alle rechten voorbehouden." },
 };
+
+type FooterProps = { lang: Lang; page: PageKey };
 
 function FooterLink({
   href,
@@ -34,27 +30,32 @@ function FooterLink({
   );
 }
 
-function FooterLogo() {
+function FooterLogo({ lang }: { lang: Lang }) {
   return (
-    <Link href="/" aria-label="Home" className={styles.logo}>
+    <Link href={pathTo("home", lang)} aria-label="Home" className={styles.logo}>
       <Image src="/glass/portrait.webp" alt="" fill sizes="150px" className={styles.logoImage} />
     </Link>
   );
 }
 
-export function Footer({ hrefs }: FooterProps) {
-  const copyright = `© ${new Date().getFullYear()} Mickey Aipassa. All rights reserved.`;
+export function Footer({ lang, page }: FooterProps) {
+  const copyright = `© ${new Date().getFullYear()} Mickey Aipassa. ${TEXT[lang].rights}`;
 
   return (
     <footer data-reveal className={styles.footer}>
-      <FooterLogo />
-      <nav aria-label="Footer navigatie" className={styles.nav}>
-        {FOOTER_LINKS.map((item) => (
-          <FooterLink key={item.key} href={hrefs[item.key]} label={item.label} icon={item.icon} />
+      <FooterLogo lang={lang} />
+      <nav aria-label={TEXT[lang].nav} className={styles.nav}>
+        {NAV_ITEMS.map((item) => (
+          <FooterLink
+            key={item.page}
+            href={pathTo(item.page, lang)}
+            label={item.label[lang]}
+            icon={item.icon}
+          />
         ))}
       </nav>
+      <LanguageSwitch lang={lang} page={page} size="full" />
       <p className={styles.copyright}>{copyright}</p>
-      <CookieSettings className={styles.cookies} />
     </footer>
   );
 }

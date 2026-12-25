@@ -1,4 +1,5 @@
 import { ProductCard } from "@/components/ProductCard/ProductCard";
+import type { Lang } from "@/lib/i18n";
 import styles from "./ProductCardGroup.module.css";
 
 export type Project = {
@@ -16,6 +17,7 @@ export type Project = {
 };
 
 type ProductCardGroupProps = {
+  lang: Lang;
   projects: Project[];
   /** Third plate behind the cards, on the widest viewport. */
   deep?: boolean;
@@ -23,12 +25,13 @@ type ProductCardGroupProps = {
 };
 
 /** A row of projects; the middle one gets a soft glow. */
-export function ProductCardGroup({ projects, deep = false, headingLevel }: ProductCardGroupProps) {
+export function ProductCardGroup({ lang, projects, deep = false, headingLevel }: ProductCardGroupProps) {
   return (
     <div data-reveal-children className={`${styles.group}${deep ? ` ${styles.deep}` : ""}`}>
       {projects.map((project, i) => (
         <ProductCard
           key={project.title}
+          lang={lang}
           fill
           deep={deep}
           glow={i === 1}

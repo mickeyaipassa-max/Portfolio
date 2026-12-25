@@ -1,0 +1,57 @@
+.switch {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+/* A tap area of at least 44px around a smaller pill. */
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.name {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.option:hover .name {
+  color: var(--color-accent-hover);
+}
+
+.option[aria-current="true"] .name {
+  color: var(--color-text-primary);
+  background: rgba(134, 98, 255, 0.22);
+  border-color: rgba(190, 176, 255, 0.36);
+}
+
+.short .name {
+  padding: 4px 7px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.full {
+  gap: 4px;
+}
+
+.full .name {
+  padding: 6px 14px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name {
+    transition: none;
+  }
+}

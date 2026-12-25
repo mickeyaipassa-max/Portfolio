@@ -3,22 +3,22 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import { Icon } from "@/components/Glass/Glass";
+import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
+import { pathTo, type Lang, type PageKey } from "@/lib/i18n";
 import { MobileMenu } from "./MobileMenu";
+import { NAV_ITEMS } from "./navItems";
 import { NavLink, useOpenAtTop } from "./NavLink";
 import styles from "./Navigation.module.css";
 
-type NavKey = "latest-work" | "about-me" | "expertises" | "contact";
-
-const NAV_ITEMS: { key: NavKey; label: string; icon: string }[] = [
-  { key: "latest-work", label: "Latest work", icon: "/nav/feather.svg" },
-  { key: "about-me", label: "About me", icon: "/nav/smile.svg" },
-  { key: "expertises", label: "Expertises", icon: "/nav/award.svg" },
-  { key: "contact", label: "Contact", icon: "/nav/message-circle.svg" },
-];
+const TEXT: Record<Lang, { main: string; sticky: string; openMenu: string }> = {
+  en: { main: "Main navigation", sticky: "Main navigation (sticky)", openMenu: "Open menu" },
+  nl: { main: "Hoofdnavigatie", sticky: "Hoofdnavigatie (vast)", openMenu: "Menu openen" },
+};
 
 type NavigationProps = {
-  hrefs: Record<NavKey, string>;
-  activeItem?: NavKey;
+  lang: Lang;
+  /** The page it is on: marks the item and points the language switch to its translation. */
+  page: PageKey;
 };
 
 type NavRowProps = NavigationProps & {
@@ -50,33 +50,30 @@ function NavItem({
   );
 }
 
-function Logo() {
+function Logo({ lang }: { lang: Lang }) {
   return (
-    <NavLink href="/" aria-label="Home" className={styles.logo}>
+    <NavLink href={pathTo("home", lang)} aria-label="Home" className={styles.logo}>
       <Image src="/glass/portrait.webp" alt="" fill sizes="120px" className={styles.logoImage} preload />
     </NavLink>
   );
 }
 
-function NavRow({ hrefs, activeItem, menuId, menuOpen, onMenuOpen }: NavRowProps) {
-  const renderItem = (item: (typeof NAV_ITEMS)[number]) => (
-    <NavItem
-      key={item.key}
-      href={hrefs[item.key]}
-      label={item.label}
-      icon={item.icon}
-      isActive={activeItem === item.key}
-    />
-  );
-
+function NavRow({ lang, page, menuId, menuOpen, onMenuOpen }: NavRowProps) {
   return (
     <div className={`grid-container ${styles.row}`}>
-      {NAV_ITEMS.slice(0, 2).map(renderItem)}
-      <Logo />
-      {NAV_ITEMS.slice(2).map(renderItem)}
+      <Logo lang={lang} />
+      {NAV_ITEMS.map((item) => (
+        <NavItem
+          key={item.page}
+          href={pathTo(item.page, lang)}
+          label={item.label[lang]}
+          icon={item.icon}
+          isActive={page === item.page}
+        />
+      ))}
       <button
         type="button"
-        aria-label="Open menu"
+        aria-label={TEXT[lang].openMenu}
         aria-haspopup="dialog"
         aria-expanded={menuOpen}
         aria-controls={menuId}
@@ -90,6 +87,7 @@ function NavRow({ hrefs, activeItem, menuId, menuOpen, onMenuOpen }: NavRowProps
           <i />
         </span>
       </button>
+      <LanguageSwitch lang={lang} page={page} className={styles.language} />
     </div>
   );
 }
@@ -101,7 +99,7 @@ function NavRow({ hrefs, activeItem, menuId, menuOpen, onMenuOpen }: NavRowProps
  * view, with a smaller logo on most viewports. It is fixed, so it never takes
  * up space in the layout. Both open the same menu on small screens.
  */
-export function Navigation(props: NavigationProps) {
+export function Navigation({ lang, page }: NavigationProps) {
   const barRef = useRef<HTMLElement>(null);
   const [stuck, setStuck] = useState(false);
   const [opener, setOpener] = useState<HTMLElement | null>(null);
@@ -119,7 +117,8 @@ export function Navigation(props: NavigationProps) {
   }, []);
 
   const rowProps: NavRowProps = {
-    ...props,
+    lang,
+    page,
     menuId,
     menuOpen: opener !== null,
     onMenuOpen: (event) => setOpener(event.currentTarget),
@@ -127,12 +126,12 @@ export function Navigation(props: NavigationProps) {
 
   return (
     <>
-      <nav ref={barRef} aria-label="Hoofdnavigatie" className={styles.bar}>
+      <nav ref={barRef} aria-label={TEXT[lang].main} className={styles.bar}>
         <NavRow {...rowProps} />
       </nav>
 
       <nav
-        aria-label="Hoofdnavigatie (vast)"
+        aria-label={TEXT[lang].sticky}
         aria-hidden={!stuck}
         inert={!stuck}
         className={`${styles.sticky}${stuck ? ` ${styles.stuck}` : ""}`}
@@ -142,12 +141,8 @@ export function Navigation(props: NavigationProps) {
 
       <MobileMenu
         id={menuId}
-        items={NAV_ITEMS.map(({ key, label, icon }) => ({
-          label,
-          icon,
-          href: props.hrefs[key],
-          isActive: props.activeItem === key,
-        }))}
+        lang={lang}
+        page={page}
         opener={opener}
         onClose={() => setOpener(null)}
       />

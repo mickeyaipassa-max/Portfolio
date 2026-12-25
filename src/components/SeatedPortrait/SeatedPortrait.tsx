@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { Lang } from "@/lib/i18n";
 import styles from "./SeatedPortrait.module.css";
 
 /*
@@ -10,7 +11,15 @@ import styles from "./SeatedPortrait.module.css";
  * places SeatedPhoto itself. There the light comes from behind, so the shadow
  * falls towards the viewer.
  */
-export function SeatedPortrait({ className, photo = true }: { className?: string; photo?: boolean }) {
+export function SeatedPortrait({
+  lang,
+  className,
+  photo = true,
+}: {
+  lang: Lang;
+  className?: string;
+  photo?: boolean;
+}) {
   const shadow = (name: string) => (
     <Image src="/glass/seated.webp" alt="" width={366} height={480} sizes="128px" className={`${styles.shadow} ${name}`} />
   );
@@ -36,17 +45,22 @@ export function SeatedPortrait({ className, photo = true }: { className?: string
       <i aria-hidden="true" className={`${styles.contact} ${styles.contact2}`} />
       <i aria-hidden="true" className={`${styles.contact} ${styles.contact3}`} />
       <i aria-hidden="true" className={`${styles.contact} ${styles.contact4}`} />
-      {photo && <SeatedPhoto />}
+      {photo && <SeatedPhoto lang={lang} />}
     </div>
   );
 }
 
+export const PORTRAIT_ALT: Record<Lang, string> = {
+  en: "Portrait of Mickey Aipassa",
+  nl: "Portret van Mickey Aipassa",
+};
+
 /** Only the photo, in the top left corner of its positioned parent. */
-export function SeatedPhoto({ src = "/glass/seated.webp" }: { src?: string }) {
+export function SeatedPhoto({ lang, src = "/glass/seated.webp" }: { lang: Lang; src?: string }) {
   return (
     <Image
       src={src}
-      alt="Portrait of Mickey Aipassa"
+      alt={PORTRAIT_ALT[lang]}
       width={366}
       height={480}
       sizes="(min-width: 1800px) 580px, (min-width: 900px) 490px, 380px"

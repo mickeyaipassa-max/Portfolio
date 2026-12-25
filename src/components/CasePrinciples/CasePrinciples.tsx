@@ -1,6 +1,10 @@
 import { Card } from "@/components/Card/Card";
 import { CaseHeader } from "@/components/CasePanel/CasePanel";
+import { translator, type Lang } from "@/lib/i18n";
+import { NL } from "@/texts/nl/caseasr";
 import styles from "./CasePrinciples.module.css";
+
+const texts = translator(NL);
 
 const PRINCIPLES = [
   {
@@ -39,15 +43,23 @@ const PRINCIPLES = [
     description:
       "Use shared patterns across products and channels, while using data and experimentation to continuously improve the experience.",
   },
-];
+] as const;
 
-export function CasePrinciples() {
+export function CasePrinciples({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
-      <CaseHeader title="Our design principles" />
+      <CaseHeader title={t("Our design principles")} />
       <div data-reveal-children className={styles.cards}>
-        {PRINCIPLES.map((principle) => (
-          <Card key={principle.title} size="m" fill {...principle} />
+        {PRINCIPLES.map(({ tag, title, description }) => (
+          <Card
+            key={title}
+            size="m"
+            fill
+            tag={t(tag)}
+            title={t(title)}
+            description={t(description)}
+          />
         ))}
       </div>
     </>

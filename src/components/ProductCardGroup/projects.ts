@@ -1,69 +1,140 @@
+import { pathTo, type Lang, type PageKey } from "@/lib/i18n";
 import type { Project } from "./ProductCardGroup";
 
-// The first three cases on the Latest work page.
-export const PROJECTS: [Project, Project, Project] = [
-  {
+type ProjectText = Pick<Project, "title" | "discipline" | "mediaAlt">;
+
+type ProjectSource = Omit<Project, keyof ProjectText | "href"> & {
+  page: PageKey;
+  text: Record<Lang, ProjectText>;
+};
+
+const SOURCES = {
+  purchase: {
+    page: "caseasr",
     client: "a.s.r. Nederland",
-    title: "Generic purchase flow",
-    discipline: "Ux & Ui Design",
-    href: "/caseasr",
     mediaSrc: "/product-cards/asr-nederland.webp",
-    mediaAlt: "a.s.r. Nederland project",
     mediaFit: "contain",
+    text: {
+      en: {
+        title: "Generic purchase flow",
+        discipline: "Ux & Ui Design",
+        mediaAlt: "a.s.r. Nederland project",
+      },
+      nl: {
+        title: "Generieke aankoopflow",
+        discipline: "UX- & UI-design",
+        mediaAlt: "Project voor a.s.r. Nederland",
+      },
+    },
   },
-  {
+  campaign: {
+    page: "rocketsourcers",
     client: "RocketSourcers",
-    title: "Public sector campaign",
-    discipline: "Ux, Ui & Campaign Design",
-    href: "/rocketsourcers",
     mediaSrc: "/rocketsourcers/slide-1.webp",
-    mediaAlt: "RocketSourcers ad: “Jullie volgende vacature hoeft niet bij nul te beginnen” (your next vacancy does not have to start from zero)",
     mediaFrame: true,
+    text: {
+      en: {
+        title: "Public sector campaign",
+        discipline: "Ux, Ui & Campaign Design",
+        mediaAlt:
+          "RocketSourcers ad: “Jullie volgende vacature hoeft niet bij nul te beginnen” (your next vacancy does not have to start from zero)",
+      },
+      nl: {
+        title: "Campagne voor de publieke sector",
+        discipline: "UX-, UI- & campagnedesign",
+        mediaAlt: "Advertentie van RocketSourcers: “Jullie volgende vacature hoeft niet bij nul te beginnen”",
+      },
+    },
   },
-  {
+  lotus: {
+    page: "lotuscars",
     client: "Lotus Cars",
-    title: "Digital campaign",
-    discipline: "Ux, Ui & Visual Design",
-    href: "/lotuscars",
     mediaSrc: "/product-cards/lotus-cars.webp",
-    mediaAlt: "Lotus Cars project",
     mediaBleed: true,
+    text: {
+      en: {
+        title: "Digital campaign",
+        discipline: "Ux, Ui & Visual Design",
+        mediaAlt: "Lotus Cars project",
+      },
+      nl: {
+        title: "Digitale campagne",
+        discipline: "UX-, UI- & visueel design",
+        mediaAlt: "Project voor Lotus Cars",
+      },
+    },
   },
-];
+  // With the image from the hero of the case.
+  ai: {
+    page: "ai-workflow",
+    client: "a.s.r. Nederland",
+    mediaSrc: "/ai-workflow/sketch-to-component.webp",
+    text: {
+      en: {
+        title: "AI-powered UX workflow",
+        discipline: "AI, UX & Design System",
+        mediaAlt: "A paper sketch of a form that turns into a real interface component",
+      },
+      nl: {
+        title: "UX-workflow met AI",
+        discipline: "AI, UX & designsysteem",
+        mediaAlt: "Een schets van een formulier op papier die verandert in een echt interfacecomponent",
+      },
+    },
+  },
+  help: {
+    page: "contextual-help",
+    client: "a.s.r. Nederland",
+    mediaSrc: "/contextual-help/chat-3d-tag.webp",
+    text: {
+      en: {
+        title: "AI chat as contextual help",
+        discipline: "Ux, Ui & Conversation Design",
+        mediaAlt:
+          "The question “Hulp nodig met kiezen?” (need help choosing?) as a 3D tag on the edge of the AI chat it opens",
+      },
+      nl: {
+        title: "AI-chat als hulp op het juiste moment",
+        discipline: "UX-, UI- & conversationdesign",
+        mediaAlt: "De vraag “Hulp nodig met kiezen?” als 3D-tag op de rand van de AI-chat die hij opent",
+      },
+    },
+  },
+  administrator: {
+    page: "acting-for-others",
+    client: "a.s.r. Nederland",
+    mediaSrc: "/acting-for-others/hero-1.webp",
+    text: {
+      en: {
+        title: "Sign-up flow for administrators",
+        discipline: "Ux, Ui & Form Design",
+        mediaAlt: "The first step of the sign-up form for administrators",
+      },
+      nl: {
+        title: "Aanmeldflow voor bewindvoerders",
+        discipline: "UX-, UI- & formulierdesign",
+        mediaAlt: "De eerste stap van het aanmeldformulier voor bewindvoerders",
+      },
+    },
+  },
+} as const satisfies Record<string, ProjectSource>;
 
-// The AI workflow case: the 4th project, shown on its own row on Latest work
-// with the image from the hero of the case.
-export const AI_PROJECT: Project = {
-  client: "a.s.r. Nederland",
-  title: "AI-powered UX workflow",
-  discipline: "AI, UX & Design System",
-  href: "/ai-workflow",
-  mediaSrc: "/ai-workflow/sketch-to-component.webp",
-  mediaAlt: "A paper sketch of a form that turns into a real interface component",
-};
+function project(key: keyof typeof SOURCES, lang: Lang): Project {
+  const { page, text, ...rest }: ProjectSource = SOURCES[key];
+  return { ...rest, ...text[lang], href: pathTo(page, lang) };
+}
 
-// The three cases on Home: the AI workflow takes the place of the purchase flow.
-export const HOME_PROJECTS: [Project, Project, Project] = [
-  { ...AI_PROJECT, mediaFit: "contain" },
-  PROJECTS[1],
-  PROJECTS[2],
-];
+/** The three cases on Home. */
+export function homeProjects(lang: Lang): Project[] {
+  return [{ ...project("ai", lang), mediaFit: "contain" }, project("campaign", lang), project("lotus", lang)];
+}
 
-// Two more a.s.r. cases, next to each other at the end of Latest work.
-export const HELP_PROJECT: Project = {
-  client: "a.s.r. Nederland",
-  title: "AI chat as contextual help",
-  discipline: "Ux, Ui & Conversation Design",
-  href: "/contextual-help",
-  mediaSrc: "/contextual-help/chat-3d-tag.webp",
-  mediaAlt: "The question “Hulp nodig met kiezen?” (need help choosing?) as a 3D tag on the edge of the AI chat it opens",
-};
-
-export const ADMINISTRATOR_PROJECT: Project = {
-  client: "a.s.r. Nederland",
-  title: "Sign-up flow for administrators",
-  discipline: "Ux, Ui & Form Design",
-  href: "/acting-for-others",
-  mediaSrc: "/acting-for-others/hero-1.webp",
-  mediaAlt: "The first step of the sign-up form for administrators",
-};
+/** All cases on Latest work: a row of three, the AI workflow on its own row, and a pair. */
+export function allProjects(lang: Lang) {
+  return {
+    row: [project("purchase", lang), project("campaign", lang), project("lotus", lang)],
+    ai: project("ai", lang),
+    help: project("help", lang),
+    administrator: project("administrator", lang),
+  };
+}

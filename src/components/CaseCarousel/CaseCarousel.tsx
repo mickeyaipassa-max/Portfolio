@@ -5,7 +5,11 @@ import Image from "next/image";
 import { Glass, Halo, PillLayers } from "@/components/Glass/Glass";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { Tag } from "@/components/Tag/Tag";
+import { translator, type Lang } from "@/lib/i18n";
+import { NL } from "@/texts/nl/caseasr-steps";
 import styles from "./CaseCarousel.module.css";
+
+const texts = translator(NL);
 
 const STEPS = [
   {
@@ -32,7 +36,7 @@ const STEPS = [
     title: "Succes",
     goal: "Goal: Confirm the successful submission of the application.",
   },
-];
+] as const;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -55,7 +59,8 @@ function ArrowIcon({ flipped = false }: { flipped?: boolean }) {
   );
 }
 
-export function CaseCarousel() {
+export function CaseCarousel({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   const windowRef = useRef<HTMLDivElement>(null);
   const moduleRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [active, setActive] = useState(0);
@@ -167,21 +172,20 @@ export function CaseCarousel() {
     <section
       className={styles.carousel}
       aria-roledescription="carousel"
-      aria-label="Foundation, six steps six goals"
+      aria-label={t("Foundation, six steps six goals")}
     >
       <Halo left="20%" top="160px" width="60%" height="700px" strength={0.3} />
       <div className="grid-container">
         <SectionHeading align="start">
-          Foundation, <br className={styles.titleBreak} />
-          six steps six goals
+          {t("Foundation,")} <br className={styles.titleBreak} />
+          {t("six steps six goals")}
         </SectionHeading>
         <p data-reveal className={`body-text ${styles.intro}`}>
-          The design decisions at a glance. Each step shows the existing screen and its purpose
-          within the insurance application flow.
+          {t("The design decisions at a glance. Each step shows the existing screen and its purpose within the insurance application flow.")}
         </p>
       </div>
 
-      <div data-reveal className={styles.window} ref={windowRef} tabIndex={0} role="group" aria-label="Steps">
+      <div data-reveal className={styles.window} ref={windowRef} tabIndex={0} role="group" aria-label={t("Steps")}>
         <ol className={styles.track}>
           {STEPS.map((step, i) => (
             <li
@@ -190,20 +194,20 @@ export function CaseCarousel() {
               ref={(el) => {
                 moduleRefs.current[i] = el;
               }}
-              aria-label={`Step ${i + 1} of ${STEPS.length}`}
+              aria-label={`${t("Step")} ${i + 1} ${t("of")} ${STEPS.length}`}
             >
               <Glass className={styles.card}>
                 <div className={styles.index}>
                   <span className={styles.number}>{pad(i + 1)}</span>
                   <Tag type="secondary" size="m">
-                    {`Step ${i + 1}`}
+                    {`${t("Step")} ${i + 1}`}
                   </Tag>
                 </div>
                 <h3 className={styles.stepTitle}>{step.title}</h3>
-                <p className="body-text">{step.goal}</p>
+                <p className="body-text">{t(step.goal)}</p>
                 <Image
                   src={`/case-asr/step-${i + 1}.webp`}
-                  alt={`Existing screen of step ${i + 1}: ${step.title}`}
+                  alt={`${t("Existing screen of step")} ${i + 1}: ${step.title}`}
                   width={924}
                   height={724}
                   sizes="(min-width: 1800px) 400px, 380px"
@@ -222,7 +226,7 @@ export function CaseCarousel() {
               key={step.title}
               type="button"
               className={`${styles.indicator}${i === shown ? ` ${styles.indicatorActive}` : ""}`}
-              aria-label={`Go to step ${i + 1}: ${step.title}`}
+              aria-label={`${t("Go to step")} ${i + 1}: ${step.title}`}
               aria-current={i === shown ? "step" : undefined}
               onClick={() => goTo(i)}
             >
@@ -238,7 +242,7 @@ export function CaseCarousel() {
           <button
             type="button"
             className={styles.navButton}
-            aria-label="Previous step"
+            aria-label={t("Previous step")}
             disabled={!canPrev}
             onClick={() => stepBy(-1)}
           >
@@ -248,7 +252,7 @@ export function CaseCarousel() {
           <button
             type="button"
             className={styles.navButton}
-            aria-label="Next step"
+            aria-label={t("Next step")}
             disabled={!canNext}
             onClick={() => stepBy(1)}
           >

@@ -1,6 +1,9 @@
+import { CONTACT_LABELS } from "@/components/Contact/Contact";
+import { LOOKING_FOR } from "@/components/Contact/lookingFor";
 import { Eyebrow, Glass, Halo, Icon, PillLayers } from "@/components/Glass/Glass";
 import { Accent, Headline } from "@/components/Headline/Headline";
 import { SeatedPortrait } from "@/components/SeatedPortrait/SeatedPortrait";
+import type { Lang } from "@/lib/i18n";
 import { ContactForm } from "./ContactForm";
 import styles from "./ContactHero.module.css";
 
@@ -36,7 +39,8 @@ function DetailRow({
   );
 }
 
-export function ContactHero() {
+export function ContactHero({ lang }: { lang: Lang }) {
+  const text = LOOKING_FOR[lang];
   return (
     <div className={`grid-container ${styles.hero}`}>
       <div className={styles.stage}>
@@ -45,35 +49,32 @@ export function ContactHero() {
         <Headline lines={[<Accent key="title">Contact</Accent>]} className={styles.word} />
 
         <div className={styles.photo}>
-          <SeatedPortrait className={styles.person} />
+          <SeatedPortrait lang={lang} className={styles.person} />
         </div>
 
         <div className={styles.cols}>
           <div data-reveal-children className={styles.left}>
             <Glass className={styles.card}>
-              <Eyebrow>Let&rsquo;s work together</Eyebrow>
+              <Eyebrow>{text.eyebrow}</Eyebrow>
               <h2 className={styles.title}>
-                Looking for a product designer who turns ideas into{" "}
-                <span className={styles.accent}>impact?</span>
+                {text.title}{" "}
+                <span className={styles.accent}>{text.accent}</span>
               </h2>
-              <p className="body-text">
-                I&apos;m open to new opportunities, from full-time roles to freelance projects.
-                Let&apos;s connect and explore how I can help your team.
-              </p>
+              <p className="body-text">{text.body}</p>
             </Glass>
 
             <Glass className={styles.card}>
-              <Eyebrow as="h2">Contact details</Eyebrow>
+              <Eyebrow as="h2">{lang === "nl" ? "Contactgegevens" : "Contact details"}</Eyebrow>
               <div className={styles.details}>
-                <DetailRow pill="Mail me" icon="mail" href={`mailto:${EMAIL}`} text={EMAIL} />
-                <DetailRow pill="Call me" icon="phone" href={PHONE_HREF} text={PHONE} />
+                <DetailRow pill={CONTACT_LABELS[lang].mail} icon="mail" href={`mailto:${EMAIL}`} text={EMAIL} />
+                <DetailRow pill={CONTACT_LABELS[lang].call} icon="phone" href={PHONE_HREF} text={PHONE} />
               </div>
             </Glass>
           </div>
 
           <Glass reveal className={`${styles.card} ${styles.message}`}>
-            <Eyebrow as="h2">Send a message</Eyebrow>
-            <ContactForm />
+            <Eyebrow as="h2">{lang === "nl" ? "Stuur een bericht" : "Send a message"}</Eyebrow>
+            <ContactForm lang={lang} />
           </Glass>
         </div>
       </div>

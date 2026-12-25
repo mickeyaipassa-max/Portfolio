@@ -1,6 +1,13 @@
 import type { MetadataRoute } from "next";
-import { PAGES, SITE_URL } from "@/lib/seo";
+import { LANGS, PAGE_KEYS, translatedPath } from "@/lib/i18n";
+import { absoluteUrl, languageAlternates } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PAGES.map((path) => ({ url: path === "/" ? SITE_URL : `${SITE_URL}${path}` }));
+  return LANGS.flatMap((lang) =>
+    PAGE_KEYS.flatMap((page) => {
+      const path = translatedPath(page, lang);
+      const languages = languageAlternates(page);
+      return path ? [{ url: absoluteUrl(path), ...(languages && { alternates: { languages } }) }] : [];
+    }),
+  );
 }

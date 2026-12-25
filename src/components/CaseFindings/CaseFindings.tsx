@@ -1,6 +1,10 @@
 import { IconCard } from "@/components/IconCard/IconCard";
 import { CaseHeader, CasePanel } from "@/components/CasePanel/CasePanel";
+import { translator, type Lang } from "@/lib/i18n";
+import { NL } from "@/texts/nl/caseasr";
 import styles from "./CaseFindings.module.css";
+
+const texts = translator(NL);
 
 const FINDINGS = [
   {
@@ -39,19 +43,26 @@ const FINDINGS = [
     description:
       "The technical setup made even small A/B tests development-heavy and slow to implement.",
   },
-];
+] as const;
 
-export function CaseFindings() {
+export function CaseFindings({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <CasePanel>
       <CaseHeader
-        title="What we found"
-        intro="The existing journeys revealed recurring issues across experience, consistency, accessibility and technology."
+        title={t("What we found")}
+        intro={t("The existing journeys revealed recurring issues across experience, consistency, accessibility and technology.")}
         narrow
       />
       <div data-reveal-children className={styles.cards}>
-        {FINDINGS.map((finding) => (
-          <IconCard key={finding.title} size="l" {...finding} />
+        {FINDINGS.map(({ icon, title, description }) => (
+          <IconCard
+            key={title}
+            size="l"
+            icon={icon}
+            title={t(title)}
+            description={t(description)}
+          />
         ))}
       </div>
     </CasePanel>

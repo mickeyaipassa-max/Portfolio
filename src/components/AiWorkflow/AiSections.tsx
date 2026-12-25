@@ -6,7 +6,12 @@ import { Eyebrow, Glass, Halo, Tile } from "@/components/Glass/Glass";
 import { Accent, Headline } from "@/components/Headline/Headline";
 import { ToggleCardFilm } from "./Motion";
 import { ToggleCard } from "./ToggleCard";
+import { pathTo, translator, type Lang } from "@/lib/i18n";
+import { NL } from "@/texts/nl/ai-workflow";
 import styles from "./AiSections.module.css";
+
+const texts = translator(NL);
+type Key = keyof typeof NL;
 
 const ASSETS = "/ai-workflow";
 
@@ -72,34 +77,43 @@ function Check({ size }: { size: number }) {
 
 /* ───────── Hero ───────── */
 
-export function AiHero() {
+export function AiHero({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <header className={styles.hero}>
       <Halo left="35%" top="-40px" width="70%" height="800px" strength={0.34} />
       <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
       <div className={styles.heroText}>
-        <p className={styles.heroEyebrow}>Introducing an</p>
+        <p className={styles.heroEyebrow}>{lang === "nl" ? "Dit is de" : "Introducing an"}</p>
         <Headline
           size="case"
-          lines={[
-            <Fragment key="ai">
-              <Accent>AI-powered</Accent> UX
-            </Fragment>,
-            "workflow",
-          ]}
+          lines={
+            lang === "nl"
+              ? [
+                  "UX-workflow",
+                  <Fragment key="ai">
+                    met <Accent>AI</Accent>
+                  </Fragment>,
+                ]
+              : [
+                  <Fragment key="ai">
+                    <Accent>AI-powered</Accent> UX
+                  </Fragment>,
+                  "workflow",
+                ]
+          }
         />
         <div className={styles.heroSubtitle}>
-          <p className={styles.heroLead}>From picture to product</p>
+          <p className={styles.heroLead}>{t("From picture to product")}</p>
           <p>
-            At a.s.r. we build everything twice: first in Figma, then in code. I designed a way of
-            working with one source, the code. Claude does the work, a person decides.
+            {t("At a.s.r. we build everything twice: first in Figma, then in code. I designed a way of working with one source, the code. Claude does the work, a person decides.")}
           </p>
         </div>
       </div>
       <div className={styles.heroMedia}>
         <Image
           src={`${ASSETS}/sketch-to-component.webp`}
-          alt="A paper sketch of a form that turns into a real interface component"
+          alt={t("A paper sketch of a form that turns into a real interface component")}
           width={969}
           height={767}
           sizes="(min-width: 1800px) 710px, (min-width: 1440px) 510px, (min-width: 1200px) 410px, (min-width: 900px) 330px, 90vw"
@@ -118,17 +132,18 @@ const FACTS = [
   { label: "Scope", value: "AI · UX · Design System · Workflow" },
   { label: "Organisation", value: "a.s.r. Nederland" },
   { label: "Status", value: "First component built, pilot is next" },
-];
+] as const;
 
-export function AiFacts() {
+export function AiFacts({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
-    <section aria-label="Facts" className={styles.facts}>
+    <section aria-label={t("Facts")} className={styles.facts}>
       <Glass reveal className={styles.factsCard}>
         <dl className={styles.factsList}>
           {FACTS.map(({ label, value }) => (
             <div key={label} className={styles.fact}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+              <dt>{t(label)}</dt>
+              <dd>{t(value)}</dd>
             </div>
           ))}
         </dl>
@@ -156,26 +171,26 @@ const CAUSES = [
     title: "A full backlog",
     text: "New components and small changes wait. Teams build around them.",
   },
-];
+] as const;
 
-export function AiProblem() {
+export function AiProblem({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="0%" top="-60px" width="100%" height="800px" strength={0.38} />
       <CasePanel>
         <div className={styles.problemTop}>
           <div data-reveal className={styles.problemText}>
-            <Heading large>Two hours of work, months of waiting</Heading>
+            <Heading large>{t("Two hours of work, months of waiting")}</Heading>
             <p className="body-text">
-              It isn&rsquo;t the people. We build everything twice, and that takes the hours the
-              backlog needs. So even a small change to a pattern stays on the shelf.
+              {t("It isn’t the people. We build everything twice, and that takes the hours the backlog needs. So even a small change to a pattern stays on the shelf.")}
             </p>
           </div>
           <div data-reveal className={styles.houses}>
             <div className={styles.housesImage}>
               <Image
                 src={`${ASSETS}/houses.webp`}
-                alt="Two identical houses: a glass blueprint on the left, the solid version on the right"
+                alt={t("Two identical houses: a glass blueprint on the left, the solid version on the right")}
                 width={921}
                 height={421}
                 sizes="(min-width: 1800px) 720px, (min-width: 1440px) 500px, (min-width: 1200px) 410px, (min-width: 900px) 560px, 80vw"
@@ -188,12 +203,12 @@ export function AiProblem() {
               <p>
                 <b>Figma</b>
                 <span className={styles.comma}>, </span>
-                <span>a rebuild</span>
+                <span>{t("a rebuild")}</span>
               </p>
               <p>
                 <b>Code</b>
                 <span className={styles.comma}>, </span>
-                <span>the real source</span>
+                <span>{t("the real source")}</span>
               </p>
             </div>
           </div>
@@ -201,16 +216,16 @@ export function AiProblem() {
 
         <div
           role="img"
-          aria-label="Two hours of work, followed by months of waiting"
+          aria-label={t("Two hours of work, followed by months of waiting")}
           data-reveal
           className={styles.time}
         >
           <div className={styles.timeLabels}>
             <p>
-              Work <span className={cx(styles.timeFigure, styles.accent)}>2 hours</span>
+              {t("Work")} <span className={cx(styles.timeFigure, styles.accent)}>{t("2 hours")}</span>
             </p>
             <p>
-              Waiting <span className={styles.timeFigure}>Months</span>
+              {t("Waiting")} <span className={styles.timeFigure}>{t("Months")}</span>
             </p>
           </div>
           <div className={styles.timeBar}>
@@ -221,8 +236,8 @@ export function AiProblem() {
         <ul data-reveal-children className={styles.causes}>
           {CAUSES.map(({ title, text }) => (
             <li key={title}>
-              <h3 className={styles.itemTitle}>{title}</h3>
-              <p className="body-text">{text}</p>
+              <h3 className={styles.itemTitle}>{t(title)}</h3>
+              <p className="body-text">{t(text)}</p>
             </li>
           ))}
         </ul>
@@ -240,21 +255,21 @@ const PHASES = [
   { name: "Build", who: "UX decides", x: 74.13, y: 78.63 },
   { name: "Validate", who: "UX decides", x: 23.63, y: 77.9 },
   { name: "Release", who: "Development decides", x: 10.13, y: 35.8 },
-];
+] as const;
 
 /** Every phase lights up for its share of a ten second round. */
 const PHASE_SECONDS = 2;
 
-export function AiLoop() {
+export function AiLoop({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="35%" top="0px" width="65%" height="700px" strength={0.36} />
       <div className={styles.loop}>
         <div data-reveal className={styles.loopText}>
-          <Heading>One continuous loop, with the code as the source</Heading>
+          <Heading>{t("One continuous loop, with the code as the source")}</Heading>
           <p className="body-text">
-            Claude does the work in every phase, but a person decides. UX in the first four,
-            development at release. Real components are the starting point and the result.
+            {t("Claude does the work in every phase, but a person decides. UX in the first four, development at release. Real components are the starting point and the result.")}
           </p>
         </div>
 
@@ -262,7 +277,7 @@ export function AiLoop() {
           <div className={styles.ringImage}>
             <Image
               src={`${ASSETS}/loop-ring.webp`}
-              alt="A ring with five green balls, one for each phase, and a person in the middle"
+              alt={t("A ring with five green balls, one for each phase, and a person in the middle")}
               width={800}
               height={620}
               sizes="(min-width: 1800px) 800px, (min-width: 1440px) 500px, (min-width: 1200px) 390px, 470px"
@@ -270,7 +285,7 @@ export function AiLoop() {
             {PHASES.map(({ name, x, y }, i) => (
               <Glow key={name} kind="phase" x={x} y={y} size={23.75} delay={i * PHASE_SECONDS} />
             ))}
-            <p className={styles.ringPerson}>A person decides</p>
+            <p className={styles.ringPerson}>{t("A person decides")}</p>
           </div>
           <ol className={styles.ringPhases}>
             {PHASES.map(({ name, who }, i) => (
@@ -278,7 +293,7 @@ export function AiLoop() {
                 <span aria-hidden="true" className={styles.phaseDot}>
                   <Glow kind="phase" x={50} y={50} size={290} delay={i * PHASE_SECONDS} />
                 </span>
-                <b>{name}</b> <span className={styles.phaseWho}>{who}</span>
+                <b>{t(name)}</b> <span className={styles.phaseWho}>{t(who)}</span>
               </li>
             ))}
           </ol>
@@ -287,17 +302,16 @@ export function AiLoop() {
         <Glass reveal className={styles.robotCard}>
           <Image
             src={`${ASSETS}/ai-robot.webp`}
-            alt="The a.s.r. robot mascot with a laptop"
+            alt={t("The a.s.r. robot mascot with a laptop")}
             width={1024}
             height={891}
             sizes="150px"
             className={styles.robot}
           />
           <div>
-            <h3 className={styles.itemTitle}>Better every round</h3>
+            <h3 className={styles.itemTitle}>{t("Better every round")}</h3>
             <p className="body-text">
-              Every review comment becomes a fixed rule for Claude, so we don&rsquo;t have to make
-              the same remark twice.
+              {t("Every review comment becomes a fixed rule for Claude, so we don’t have to make the same remark twice.")}
             </p>
           </div>
         </Glass>
@@ -308,9 +322,9 @@ export function AiLoop() {
 
 /* ───────── How we make a component ───────── */
 
-type Task = { text: string; approval?: boolean };
+type Task = { text: Key; approval?: boolean };
 
-const STEPS: { phase: string; claude: Task; ux: Task; development?: Task }[] = [
+const STEPS: { phase: Key; claude: Task; ux: Task; development?: Task }[] = [
   {
     phase: "Understand",
     claude: { text: "Finds what already exists and collects the sources" },
@@ -352,9 +366,20 @@ const BREAKING = [
     title: "One team tries it first",
     text: "They test the migration note before anything is merged.",
   },
-];
+] as const;
 
-function TaskCell({ who, task, step }: { who: "Claude" | "UX" | "Development"; task: Task; step: number }) {
+function TaskCell({
+  lang,
+  who,
+  task,
+  step,
+}: {
+  lang: Lang;
+  who: "Claude" | "UX" | "Development";
+  task: Task;
+  step: number;
+}) {
+  const t = texts(lang);
   return (
     <div
       className={cx(styles.task, task.approval && styles.approval, styles[`task${who}`])}
@@ -371,33 +396,33 @@ function TaskCell({ who, task, step }: { who: "Claude" | "UX" | "Development"; t
       {task.approval && (
         <p className={styles.approvalTitle}>
           <Check size={16} />
-          Approval
+          {t("Approval")}
         </p>
       )}
-      <p>{task.text}</p>
+      <p>{t(task.text)}</p>
     </div>
   );
 }
 
-export function AiSteps() {
+export function AiSteps({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="0%" top="-60px" width="100%" height="900px" strength={0.36} />
       <CasePanel>
         <div data-reveal className={styles.stepsHead}>
-          <Heading>How we make a new component</Heading>
+          <Heading>{t("How we make a new component")}</Heading>
           <p className="body-text">
-            UX approves twice: the plan before there is any code, and the result before it is
-            tested.
+            {t("UX approves twice: the plan before there is any code, and the result before it is tested.")}
           </p>
         </div>
 
         <div data-reveal className={styles.lanes}>
           {/* Row labels of the table; every task already names its owner. */}
           {[
-            ["Claude", "does the work"],
-            ["UX", "steers and decides"],
-            ["Development", "decides about code"],
+            [t("Claude"), t("does the work")],
+            [t("UX"), t("steers and decides")],
+            [t("Development"), t("decides about code")],
           ].map(([role, does], i) => (
             <div key={role} aria-hidden="true" className={styles.lane} style={{ gridRow: i + 2 }}>
               <p>{role}</p>
@@ -411,7 +436,7 @@ export function AiSteps() {
                   <span aria-hidden="true" className={styles.stepNumber}>
                     {i + 1}
                   </span>
-                  {phase}
+                  {t(phase)}
                   {i < STEPS.length - 1 && (
                     <svg
                       aria-hidden="true"
@@ -428,25 +453,25 @@ export function AiSteps() {
                   )}
                 </h3>
                 <div className={styles.stepTasks}>
-                  <TaskCell who="Claude" task={claude} step={i} />
-                  <TaskCell who="UX" task={ux} step={i} />
-                  {development && <TaskCell who="Development" task={development} step={i} />}
+                  <TaskCell lang={lang} who="Claude" task={claude} step={i} />
+                  <TaskCell lang={lang} who="UX" task={ux} step={i} />
+                  {development && <TaskCell lang={lang} who="Development" task={development} step={i} />}
                 </div>
               </li>
             ))}
           </ol>
           <p className={styles.noBuilding}>
-            No building. Development steps in when the package is complete and tested.
+            {t("No building. Development steps in when the package is complete and tested.")}
           </p>
         </div>
 
         <div data-reveal className={styles.breaking}>
-          <h3 className={styles.subTitle}>And if a change breaks something?</h3>
+          <h3 className={styles.subTitle}>{t("And if a change breaks something?")}</h3>
           <ul className={styles.breakingList}>
             {BREAKING.map(({ title, text }) => (
               <li key={title}>
-                <p className={styles.breakingTitle}>{title}</p>
-                <p className={styles.smallText}>{text}</p>
+                <p className={styles.breakingTitle}>{t(title)}</p>
+                <p className={styles.smallText}>{t(text)}</p>
               </li>
             ))}
           </ul>
@@ -465,7 +490,7 @@ const FIGURES = [
   },
   { figure: "2 hours", text: "of Claude working on design, code, tests and documentation" },
   { figure: "59", text: "new tests, which together touch all code of the component" },
-];
+] as const;
 
 const PACKAGE = [
   { part: "Component", detail: "built with existing tokens", done: true },
@@ -475,28 +500,29 @@ const PACKAGE = [
   { part: "Open questions", detail: "for development", done: true },
   { part: "Screen reader test", detail: "still to do", done: false },
   { part: "Development review", detail: "still to do", done: false },
-];
+] as const;
 
-export function AiExample() {
+export function AiExample({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <div className={styles.example}>
       <Halo left="0%" top="60px" width="100%" height="900px" strength={0.34} />
       <div data-reveal className={styles.exampleHead}>
         <div>
-          <Eyebrow>First example · Toggle Card</Eyebrow>
-          <Heading>From design to review package in one day</Heading>
+          <Eyebrow>{t("First example · Toggle Card")}</Eyebrow>
+          <Heading>{t("From design to review package in one day")}</Heading>
         </div>
       </div>
 
       <div className={styles.filmRow}>
         <Glass layers={2} glow reveal className={styles.film}>
-          <ToggleCardFilm label="3D animation in five phases: UX draws a blueprint, Claude turns it into a component, UX approves, everything is tested and development decides. The Toggle Card is ready." />
+          <ToggleCardFilm label={t("3D animation in five phases: UX draws a blueprint, Claude turns it into a component, UX approves, everything is tested and development decides. The Toggle Card is ready.")} />
         </Glass>
         <ul data-reveal-children className={styles.figures}>
           {FIGURES.map(({ figure, text }) => (
             <li key={text}>
-              <p className={cx(styles.figure, styles.accent)}>{figure}</p>
-              <p className="body-text">{text}</p>
+              <p className={cx(styles.figure, styles.accent)}>{t(figure)}</p>
+              <p className="body-text">{t(text)}</p>
             </li>
           ))}
         </ul>
@@ -506,7 +532,7 @@ export function AiExample() {
         <Glass reveal className={styles.built}>
           <Image
             src={`${ASSETS}/toggle-card.png`}
-            alt="The built Toggle Card in Dutch: three insurances with a tag or a toggle"
+            alt={t("The built Toggle Card in Dutch: three insurances with a tag or a toggle")}
             width={736}
             height={385}
             sizes="(min-width: 1800px) 716px, (min-width: 1440px) 560px, (min-width: 1200px) 450px, 75vw"
@@ -514,14 +540,14 @@ export function AiExample() {
           />
           {/* Too small to read on a phone: two live cards instead. */}
           <div className={styles.builtCards}>
-            <ToggleCard on={false} compact />
-            <ToggleCard on outline="brand" compact />
+            <ToggleCard lang={lang} on={false} compact />
+            <ToggleCard lang={lang} on outline="brand" compact />
           </div>
         </Glass>
         <div data-reveal className={styles.package}>
           <div className={styles.packageBar}>
             <h3>
-              <span aria-hidden="true">✱ </span>Review package
+              <span aria-hidden="true">✱ </span>{t("Review package")}
             </h3>
             <span>toggle-card</span>
           </div>
@@ -529,8 +555,8 @@ export function AiExample() {
             {PACKAGE.map(({ part, detail, done }) => (
               <li key={part} className={done ? undefined : styles.open}>
                 <span className={styles.packageMark}>{done ? <Check size={15} /> : <i />}</span>
-                <span className={styles.packagePart}>{part}</span>
-                <span className={styles.packageDetail}>{detail}</span>
+                <span className={styles.packagePart}>{t(part)}</span>
+                <span className={styles.packageDetail}>{t(detail)}</span>
               </li>
             ))}
           </ul>
@@ -563,23 +589,24 @@ const CONTROL = [
     title: "Merged by development",
     text: "Only after review and a green pipeline.",
   },
-];
+] as const;
 
-export function AiControl() {
+export function AiControl({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="-2%" top="20px" width="60%" height="600px" strength={0.3} />
       <div className={styles.control}>
         <div data-reveal className={styles.controlText}>
-          <Heading>Development stays in control</Heading>
+          <Heading>{t("Development stays in control")}</Heading>
           <p className="body-text">
-            UX can&rsquo;t push anything to production. Development is the gate.
+            {t("UX can’t push anything to production. Development is the gate.")}
           </p>
         </div>
         <div data-reveal className={styles.gate}>
           <Image
             src={`${ASSETS}/gate.webp`}
-            alt="A gate with a green light, where a package passes through on a path"
+            alt={t("A gate with a green light, where a package passes through on a path")}
             width={937}
             height={884}
             sizes="(min-width: 1800px) 690px, (min-width: 1200px) 520px, (min-width: 900px) 520px, 90vw"
@@ -591,8 +618,8 @@ export function AiControl() {
             <li key={title}>
               <Tile icon={`${ASSETS}/${icon}.svg`} />
               <div>
-                <h3 className={styles.itemTitle}>{title}</h3>
-                <p className={styles.smallText}>{text}</p>
+                <h3 className={styles.itemTitle}>{t(title)}</h3>
+                <p className={styles.smallText}>{t(text)}</p>
               </div>
             </li>
           ))}
@@ -609,9 +636,10 @@ const TARGETS = [
   { figure: "50%", text: "fewer developer hours" },
   { figure: "8 of 10", text: "merged without a rebuild" },
   { figure: "≤ today", text: "accessibility issues per pull request" },
-];
+] as const;
 
-export function AiGoal() {
+export function AiGoal({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="0%" top="-40px" width="100%" height="800px" strength={0.36} />
@@ -619,31 +647,30 @@ export function AiGoal() {
         <div className={styles.goalTop}>
           <div data-reveal className={styles.goalText}>
             <Heading>
-              Our goal: from six days <br className={styles.goalBreak} />
-              to six hours
+              {t("Our goal: from six days")} <br className={styles.goalBreak} />
+              {t("to six hours")}
             </Heading>
             <p className="body-text">
-              For one new component, UX and development together. Today is an estimate. A pilot of
-              twelve weeks measures both.
+              {t("For one new component, UX and development together. Today is an estimate. A pilot of twelve weeks measures both.")}
             </p>
             <dl className={styles.bars}>
               <div>
-                <dt>Today, estimate</dt>
+                <dt>{t("Today, estimate")}</dt>
                 <dd>
-                  <span aria-hidden="true" className={cx(styles.bar, styles.animated)} />6 days
+                  <span aria-hidden="true" className={cx(styles.bar, styles.animated)} />{t("6 days")}
                 </dd>
               </div>
               <div className={styles.barGoal}>
-                <dt>Goal</dt>
+                <dt>{t("Goal")}</dt>
                 <dd>
-                  <span aria-hidden="true" className={cx(styles.bar, styles.animated)} />6 hours
+                  <span aria-hidden="true" className={cx(styles.bar, styles.animated)} />{t("6 hours")}
                 </dd>
               </div>
             </dl>
           </div>
           <Image
             src={`${ASSETS}/blocks.webp`}
-            alt="Interface blocks, such as a button, a toggle and a card, fitted together into one component"
+            alt={t("Interface blocks, such as a button, a toggle and a card, fitted together into one component")}
             width={917}
             height={587}
             sizes="(min-width: 1800px) 540px, (min-width: 600px) 440px, 80vw"
@@ -651,12 +678,12 @@ export function AiGoal() {
             className={styles.blocks}
           />
         </div>
-        <h3 data-reveal className={cx(styles.subTitle, styles.targetsTitle)}>What the pilot has to show</h3>
+        <h3 data-reveal className={cx(styles.subTitle, styles.targetsTitle)}>{t("What the pilot has to show")}</h3>
         <ul data-reveal-children className={styles.targets}>
           {TARGETS.map(({ figure, text }) => (
             <li key={figure}>
-              <p className={styles.targetFigure}>{figure}</p>
-              <p className={styles.targetText}>{text}</p>
+              <p className={styles.targetFigure}>{t(figure)}</p>
+              <p className={styles.targetText}>{t(text)}</p>
             </li>
           ))}
         </ul>
@@ -667,23 +694,24 @@ export function AiGoal() {
 
 /* ───────── Closing ───────── */
 
-export function AiClosing() {
+export function AiClosing({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="40%" top="-20px" width="60%" height="500px" strength={0.34} />
       <div className={styles.closing}>
         <div data-reveal className={styles.closingText}>
           <p className={styles.closingLine}>
-            We take away <br />
-            translation steps, <br />
-            <span className={styles.accent}>not disciplines.</span>
+            {t("We take away")} <br />
+            {t("translation steps,")} <br />
+            <span className={styles.accent}>{t("not disciplines.")}</span>
           </p>
           <div className={styles.closingButtons}>
-            <Button type="primary" size="s" href="/latest-work">
-              View more work
+            <Button type="primary" size="s" href={pathTo("latest-work", lang)}>
+              {t("View more work")}
             </Button>
-            <Button type="secondary" size="s" href="/contact">
-              Contact me
+            <Button type="secondary" size="s" href={pathTo("contact", lang)}>
+              {t("Contact me")}
             </Button>
           </div>
         </div>
@@ -691,7 +719,7 @@ export function AiClosing() {
           <Glow kind="lamp" x={65.6} y={34.4} size={119} />
           <Image
             src={`${ASSETS}/door.webp`}
-            alt="A path of stepping stones to an open door with green light"
+            alt={t("A path of stepping stones to an open door with green light")}
             width={590}
             height={855}
             sizes="(min-width: 1800px) 360px, 310px"

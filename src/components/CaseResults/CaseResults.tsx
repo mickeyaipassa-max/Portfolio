@@ -2,9 +2,13 @@ import type { ReactNode } from "react";
 import { CaseHeader } from "@/components/CasePanel/CasePanel";
 import { Glass, Halo, Tile } from "@/components/Glass/Glass";
 import { Tag } from "@/components/Tag/Tag";
+import { translator, type Lang } from "@/lib/i18n";
+import { NL } from "@/texts/nl/caseasr";
 import styles from "./CaseResults.module.css";
 
-/** A large figure with an explanation; also used by the AI workflow case. */
+const texts = translator(NL);
+
+/** A large figure with an explanation. */
 export function ResultCard({
   icon,
   title,
@@ -41,10 +45,12 @@ export function ResultCard({
 
 /** The closing section of a case: "RESULTS" with two figures. */
 export function ResultsSection({
+  tag,
   title,
   intro,
   children,
 }: {
+  tag: string;
   title: string;
   intro: string;
   children: ReactNode;
@@ -54,7 +60,7 @@ export function ResultsSection({
       <Halo left="10%" top="-20px" width="80%" height="600px" strength={0.34} />
       <div data-reveal className={styles.tag}>
         <Tag type="primary" size="m">
-          RESULTS
+          {tag}
         </Tag>
       </div>
       <CaseHeader title={title} intro={intro} />
@@ -63,29 +69,31 @@ export function ResultsSection({
   );
 }
 
-export function CaseResults() {
+export function CaseResults({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <ResultsSection
-      title="Higher funnel conversion and more sales"
-      intro="The redesigned funnel helps a greater share of visitors complete their application (UX impact), resulting in more insurance policies sold (business impact)."
+      tag={t("RESULTS")}
+      title={t("Higher funnel conversion and more sales")}
+      intro={t("The redesigned funnel helps a greater share of visitors complete their application (UX impact), resulting in more insurance policies sold (business impact).")}
     >
       <ResultCard
         icon="/icon-card/users.svg"
-        title="UX impact"
+        title={t("UX impact")}
         figure="+51%"
-        label="Funnel conversion"
-        description="A greater share of visitors complete their application."
-        detailStrong="9.7% conversion"
-        detail="(vs. 6.4% previously)"
+        label={t("Funnel conversion")}
+        description={t("A greater share of visitors complete their application.")}
+        detailStrong={t("9.7% conversion")}
+        detail={t("(vs. 6.4% previously)")}
       />
       <ResultCard
         icon="/icon-card/pie-chart.svg"
-        title="Business impact"
+        title={t("Business impact")}
         figure="+50%"
-        label="Sales"
-        description="More insurance policies sold through the improved funnel."
-        detailStrong="318 sales"
-        detail="(vs. 212 previously)"
+        label={t("Sales")}
+        description={t("More insurance policies sold through the improved funnel.")}
+        detailStrong={t("318 sales")}
+        detail={t("(vs. 212 previously)")}
       />
     </ResultsSection>
   );

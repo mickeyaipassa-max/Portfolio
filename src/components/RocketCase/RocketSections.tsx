@@ -4,7 +4,20 @@ import { Button } from "@/components/Button/Button";
 import { CasePanel } from "@/components/CasePanel/CasePanel";
 import { Glass, Halo, Tile } from "@/components/Glass/Glass";
 import { Accent, Headline } from "@/components/Headline/Headline";
+import { pathTo, translator, type Lang } from "@/lib/i18n";
+import { NL } from "@/texts/nl/rocketsourcers";
 import styles from "./RocketSections.module.css";
+
+const texts = translator(NL);
+
+/** Both texts of every item of a list, in the language of the page. */
+function translated(
+  lang: Lang,
+  items: readonly { title: keyof typeof NL; text: keyof typeof NL }[],
+): Text[] {
+  const t = texts(lang);
+  return items.map(({ title, text }) => ({ title: t(title), text: t(text) }));
+}
 
 /* ───────── Shared ───────── */
 
@@ -99,19 +112,19 @@ function Slide({ name, alt, sizes }: { name: string; alt: string; sizes: string 
 
 /* ───────── Hero ───────── */
 
-export function RocketHero() {
+export function RocketHero({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <header className={styles.hero}>
       <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
       <div className={styles.heroText}>
-        <p className={styles.heroEyebrow}>Full campaign for</p>
+        <p className={styles.heroEyebrow}>{t("Full campaign for")}</p>
         {/* One name, over two lines. */}
         <Headline lines={["Rocket", <Accent key="sourcers">Sourcers</Accent>]} />
         <div className={styles.heroSubtitle}>
-          <p className={styles.heroLead}>From LinkedIn feed to filled-in form</p>
+          <p className={styles.heroLead}>{t("From LinkedIn feed to filled-in form")}</p>
           <p>
-            A landing page, two forms, SEO and GEO, and a LinkedIn ad. One story for recruiters in
-            the Dutch public sector.
+            {t("A landing page, two forms, SEO and GEO, and a LinkedIn ad. One story for recruiters in the Dutch public sector.")}
           </p>
         </div>
       </div>
@@ -125,7 +138,7 @@ export function RocketHero() {
           </div>
           <Image
             src="/rocketsourcers/page-desktop.webp"
-            alt="Desktop page in white and orange. The headline says: your next vacancy does not have to start from zero. Seven people look and point at each other."
+            alt={t("Desktop page in white and orange. The headline says: your next vacancy does not have to start from zero. Seven people look and point at each other.")}
             width={1700}
             height={1062}
             sizes="(min-width: 1800px) 820px, (min-width: 1440px) 640px, (min-width: 1200px) 520px, (min-width: 900px) 366px, 92vw"
@@ -135,7 +148,7 @@ export function RocketHero() {
         <div className={styles.heroPhone}>
           <Phone
             screen="phone-hero"
-            alt="The same page on a phone"
+            alt={t("The same page on a phone")}
             sizes="(min-width: 1800px) 176px, (min-width: 1440px) 138px, 116px"
             eager
           />
@@ -152,17 +165,18 @@ const FACTS = [
   { label: "Client", value: "RocketSourcers" },
   { label: "Audience", value: "Public sector recruiters" },
   { label: "Period", value: "December 2026" },
-];
+] as const;
 
-export function RocketFacts() {
+export function RocketFacts({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
-    <section aria-label="Facts" className={styles.facts}>
+    <section aria-label={t("Facts")} className={styles.facts}>
       <Glass reveal className={styles.factsCard}>
         <dl className={styles.factsList}>
           {FACTS.map(({ label, value }) => (
             <div key={label} className={styles.fact}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+              <dt>{t(label)}</dt>
+              <dd>{t(value)}</dd>
             </div>
           ))}
         </dl>
@@ -182,36 +196,34 @@ const WAYS_IN = [
     title: "Talk to a sourcer",
     text: "Plan a call about the roles that are hard to fill.",
   },
-];
+] as const;
 
-export function RocketChallenge() {
+export function RocketChallenge({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="30%" top="-20px" width="70%" height="520px" strength={0.32} />
       <CasePanel>
         <div className={styles.challenge}>
           <div data-reveal>
-            <h2 className={styles.heading}>Every vacancy started from zero</h2>
+            <h2 className={styles.heading}>{t("Every vacancy started from zero")}</h2>
             <p className={styles.challengeLead}>
-              Recruiters in government look for the same few specialists again and again. When a
-              vacancy closes, the contacts they made often fade.
+              {t("Recruiters in government look for the same few specialists again and again. When a vacancy closes, the contacts they made often fade.")}
             </p>
             <p className="body-text">
-              RocketSourcers builds a talent pool that stays. That is hard to explain in one line,
-              and the audience is small and busy.
+              {t("RocketSourcers builds a talent pool that stays. That is hard to explain in one line, and the audience is small and busy.")}
             </p>
             <p className="body-text">
-              So the campaign had to do two things: name their problem in seconds, and make the next
-              step feel small.
+              {t("So the campaign had to do two things: name their problem in seconds, and make the next step feel small.")}
             </p>
           </div>
           <div className={styles.waysIn}>
             <Glass reveal className={styles.box}>
               <Item
-                title="Two ways in"
-                text="Not everyone is ready to talk. That is why there are two next steps."
+                title={t("Two ways in")}
+                text={t("Not everyone is ready to talk. That is why there are two next steps.")}
               />
-              <Lines items={WAYS_IN} className={styles.waysInList} />
+              <Lines items={translated(lang, WAYS_IN)} className={styles.waysInList} />
             </Glass>
           </div>
         </div>
@@ -243,20 +255,20 @@ const ROUTE = [
     title: "Follow-up",
     text: "The worksheet by email, or a call within two working days.",
   },
-];
+] as const;
 
-export function RocketRoute() {
+export function RocketRoute({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="10%" top="60px" width="80%" height="460px" strength={0.32} />
-      <SectionHead title="One story, from feed to form">
-        Every step picks up where the last one stopped. The headline in the ad is the headline on
-        the page.
+      <SectionHead title={t("One story, from feed to form")}>
+        {t("Every step picks up where the last one stopped. The headline in the ad is the headline on the page.")}
       </SectionHead>
       <ol data-reveal-children className={styles.route}>
-        {ROUTE.map((step) => (
-          <li key={step.title}>
-            <IconBox {...step} row />
+        {ROUTE.map(({ icon, title, text }) => (
+          <li key={title}>
+            <IconBox icon={icon} title={t(title)} text={t(text)} row />
           </li>
         ))}
       </ol>
@@ -297,28 +309,28 @@ const QUESTIONS = [
     title: "What now?",
     text: "Two forms side by side on desktop, one after the other on a phone.",
   },
-];
+] as const;
 
-export function RocketPage() {
+export function RocketPage({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="5%" top="60px" width="90%" height="90%" strength={0.32} />
       <Halo left="0" top="200px" width="70%" height="600px" strength={0.14} tone="orange" />
-      <SectionHead title="One page that answers one question at a time">
-        A visitor from LinkedIn does not know the company yet. The order of the page follows the
-        questions in their head.
+      <SectionHead title={t("One page that answers one question at a time")}>
+        {t("A visitor from LinkedIn does not know the company yet. The order of the page follows the questions in their head.")}
       </SectionHead>
       {/* Scrolls sideways below 1200px, so it can be reached with the keyboard. */}
-      <div data-reveal role="group" aria-label="Five screens of the page" tabIndex={0} className={styles.scroller}>
+      <div data-reveal role="group" aria-label={t("Five screens of the page")} tabIndex={0} className={styles.scroller}>
         <ul className={styles.screens}>
           {QUESTIONS.map(({ screen, alt, title, text }) => (
             <li key={screen}>
               <Phone
                 screen={screen}
-                alt={alt}
+                alt={t(alt)}
                 sizes="(min-width: 1800px) 272px, (min-width: 1440px) 211px, (min-width: 1200px) 172px, 220px"
               />
-              <Item title={title} text={text} />
+              <Item title={t(title)} text={t(text)} />
             </li>
           ))}
         </ul>
@@ -334,7 +346,7 @@ const COLORS = [
   { name: "Deep orange", className: styles.deepOrange },
   { name: "Ink", className: styles.ink },
   { name: "Peach", className: styles.peach },
-];
+] as const;
 
 const CHOICES = [
   {
@@ -353,9 +365,10 @@ const CHOICES = [
     title: "Readable buttons",
     text: "White on bright orange had a contrast of 2.98 to 1. A deeper orange brought it to at least 4.59.",
   },
-];
+] as const;
 
-export function RocketStyle() {
+export function RocketStyle({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="-5%" top="40px" width="70%" height="700px" strength={0.16} tone="orange" />
@@ -365,23 +378,23 @@ export function RocketStyle() {
           <div data-reveal>
             <Image
               src="/rocketsourcers/page-segments.webp"
-              alt="Part of the page with three cards, a rocket that takes off and soft clouds"
+              alt={t("Part of the page with three cards, a rocket that takes off and soft clouds")}
               width={1400}
               height={906}
               sizes="(min-width: 1800px) 760px, (min-width: 1440px) 560px, (min-width: 1200px) 460px, 90vw"
               className={styles.styleImage}
             />
-            <ul aria-label="Colours" className={styles.colors}>
+            <ul aria-label={t("Colours")} className={styles.colors}>
               {COLORS.map(({ name, className }) => (
                 <li key={name} className={className}>
-                  {name}
+                  {t(name)}
                 </li>
               ))}
             </ul>
           </div>
           <div data-reveal>
-            <h2 className={`${styles.heading} ${styles.panelHeading}`}>Loud headlines, calm answers</h2>
-            <Lines items={CHOICES} />
+            <h2 className={`${styles.heading} ${styles.panelHeading}`}>{t("Loud headlines, calm answers")}</h2>
+            <Lines items={translated(lang, CHOICES)} />
           </div>
         </div>
       </CasePanel>
@@ -408,27 +421,28 @@ const FORMS = [
     title: "Live version",
     text: "Both ask for the same three things, and the text says what you get.",
   },
-];
+] as const;
 
-export function RocketForms() {
+export function RocketForms({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="20%" top="120px" width="80%" height="760px" strength={0.32} />
       <Halo left="-7%" top="60px" width="60%" height="600px" strength={0.14} tone="orange" />
-      <SectionHead title="Two forms that ask for less thinking">
-        I looked at every field and every line of text, and kept what helps someone decide.
+      <SectionHead title={t("Two forms that ask for less thinking")}>
+        {t("I looked at every field and every line of text, and kept what helps someone decide.")}
       </SectionHead>
       <div data-reveal-children className={styles.forms}>
         {FORMS.map(({ title, text, alt, ...image }) => (
           <figure key={title}>
             <Image
               {...image}
-              alt={alt}
+              alt={t(alt)}
               sizes="(min-width: 1800px) 772px, (min-width: 1440px) 574px, (min-width: 1200px) 478px, (min-width: 900px) 45vw, 92vw"
               className={styles.formsImage}
             />
             <figcaption>
-              <Item title={title} text={text} />
+              <Item title={t(title)} text={t(text)} />
             </figcaption>
           </figure>
         ))}
@@ -438,21 +452,19 @@ export function RocketForms() {
           <div className={styles.formErrorImage}>
             <Image
               src="/rocketsourcers/form-error.webp"
-              alt="Form with an incomplete email address. A red line below the field says: enter a valid email address."
+              alt={t("Form with an incomplete email address. A red line below the field says: enter a valid email address.")}
               width={789}
               height={716}
               sizes="(min-width: 1800px) 510px, (min-width: 1440px) 390px, (min-width: 900px) 320px, 84vw"
             />
           </div>
           <div>
-            <h3 className={styles.subheading}>Help at the field, not at the end</h3>
+            <h3 className={styles.subheading}>{t("Help at the field, not at the end")}</h3>
             <p className="body-text">
-              The form checks a field when you leave it and says what to do. While sending, the
-              button shows it is busy. After that, a message says what happens next.
+              {t("The form checks a field when you leave it and says what to do. While sending, the button shows it is busy. After that, a message says what happens next.")}
             </p>
             <p className="body-text">
-              The worksheet is sent by email only. That way a request is a real lead, and the
-              visitor always has the file at hand.
+              {t("The worksheet is sent by email only. That way a request is a real lead, and the visitor always has the file at hand.")}
             </p>
           </div>
         </Glass>
@@ -476,7 +488,7 @@ const SEO = [
     title: "Light on a phone",
     text: "Photos are sent in the size the screen needs.",
   },
-];
+] as const;
 
 const GEO = [
   {
@@ -491,7 +503,7 @@ const GEO = [
     title: "Who, what and for whom",
     text: "Organisation, service and page are described and linked to each other.",
   },
-];
+] as const;
 
 const SCHEMA = `"@type": "Question",
 "name": "Wat is talent sourcing?",
@@ -503,21 +515,21 @@ const SCHEMA = `"@type": "Question",
     bij jullie organisatie. …"
 }`;
 
-export function RocketSearch() {
+export function RocketSearch({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="10%" top="80px" width="90%" height="900px" strength={0.32} />
-      <SectionHead title="Found by people, understood by AI">
-        An ad stops when the budget stops. The page keeps working, in search results and in AI
-        answers.
+      <SectionHead title={t("Found by people, understood by AI")}>
+        {t("An ad stops when the budget stops. The page keeps working, in search results and in AI answers.")}
       </SectionHead>
       <div data-reveal-children className={styles.search}>
         <Glass className={styles.searchCard}>
           <div className={styles.searchTitle}>
             <Tile icon={`${ICONS}/search.svg`} />
-            <h3 className={styles.subheading}>SEO: found in search</h3>
+            <h3 className={styles.subheading}>{t("SEO: found in search")}</h3>
           </div>
-          <p className="body-text">People who search get a page about exactly their question.</p>
+          <p className="body-text">{t("People who search get a page about exactly their question.")}</p>
           <div lang="nl" className={styles.snippet}>
             <p>rocketsourcers.nl › sourcing-publieke-sector</p>
             <p>Sourcing voor de publieke sector | RocketSourcers</p>
@@ -526,20 +538,20 @@ export function RocketSearch() {
               talentpool van schaarse specialisten op met RocketSourcers.
             </p>
           </div>
-          <Lines items={SEO} />
+          <Lines items={translated(lang, SEO)} />
         </Glass>
         <Glass className={styles.searchCard}>
           <div className={styles.searchTitle}>
             <Tile icon={`${ICONS}/spark.svg`} />
-            <h3 className={styles.subheading}>GEO: clear to AI search</h3>
+            <h3 className={styles.subheading}>{t("GEO: clear to AI search")}</h3>
           </div>
           <p className="body-text">
-            Tools like ChatGPT and Google’s AI answers look for text they can quote.
+            {t("Tools like ChatGPT and Google’s AI answers look for text they can quote.")}
           </p>
           <pre className={styles.code}>
             <code>{SCHEMA}</code>
           </pre>
-          <Lines items={GEO} />
+          <Lines items={translated(lang, GEO)} />
         </Glass>
       </div>
     </>
@@ -555,25 +567,25 @@ const SLIDES = [
   "Case Ministry of the Interior: one hiring round, six weeks, three hires",
   "Case Public Prosecution Service: part of the recruitment team, with a quote",
   "Last page: see if it fits, with a button and a rocket taking off",
-];
+] as const;
 
-export function RocketSlides() {
+export function RocketSlides({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="5%" top="100px" width="90%" height="800px" strength={0.18} tone="orange" />
       <Halo left="30%" top="300px" width="80%" height="800px" strength={0.32} />
-      <SectionHead title="The page, told in six swipes">
-        The ad uses the same headlines, colours and people. Light and dark take turns, so every
-        swipe feels like a step.
+      <SectionHead title={t("The page, told in six swipes")}>
+        {t("The ad uses the same headlines, colours and people. Light and dark take turns, so every swipe feels like a step.")}
       </SectionHead>
       {/* Scrolls sideways below 900px, so it can be reached with the keyboard. */}
-      <div data-reveal role="group" aria-label="Six pages of the LinkedIn ad" tabIndex={0} className={`${styles.scroller} ${styles.scrollerS}`}>
+      <div data-reveal role="group" aria-label={t("Six pages of the LinkedIn ad")} tabIndex={0} className={`${styles.scroller} ${styles.scrollerS}`}>
         <ol className={styles.slides}>
           {SLIDES.map((alt, i) => (
             <li key={alt}>
               <Slide
                 name={`slide-${i + 1}`}
-                alt={alt}
+                alt={t(alt)}
                 sizes="(min-width: 1800px) 507px, (min-width: 1440px) 379px, (min-width: 1200px) 315px, 300px"
               />
             </li>
@@ -600,9 +612,10 @@ const CHANGES = [
     title: "A button where people look",
     text: "“The link is in the first comment” works for a post. An ad needs a button.",
   },
-];
+] as const;
 
-export function RocketChanges() {
+export function RocketChanges({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   const sizes = "(min-width: 1800px) 220px, (min-width: 900px) 165px, 45vw";
   return (
     <>
@@ -610,11 +623,10 @@ export function RocketChanges() {
       <CasePanel>
         <div data-reveal>
           <h2 className={`${styles.heading} ${styles.panelHeading}`}>
-            What changed before it became an ad
+            {t("What changed before it became an ad")}
           </h2>
           <p className={`body-text ${styles.changesIntro}`}>
-            The first version was made as a normal post. Feedback and the switch to an ad led to
-            three changes.
+            {t("The first version was made as a normal post. Feedback and the switch to an ad led to three changes.")}
           </p>
         </div>
         <ul data-reveal-children className={styles.changes}>
@@ -622,16 +634,16 @@ export function RocketChanges() {
             <li key={page}>
               <div className={styles.pair}>
                 <figure>
-                  <figcaption>First</figcaption>
-                  <Slide name={`first-${page}`} alt={`Page ${page} in the first version`} sizes={sizes} />
+                  <figcaption>{t("First")}</figcaption>
+                  <Slide name={`first-${page}`} alt={`${t("Page")} ${page} ${t("in the first version")}`} sizes={sizes} />
                 </figure>
                 <figure>
-                  <figcaption>Ad</figcaption>
-                  <Slide name={`slide-${page}`} alt={`Page ${page} in the ad`} sizes={sizes} />
+                  <figcaption>{t("Ad")}</figcaption>
+                  <Slide name={`slide-${page}`} alt={`${t("Page")} ${page} ${t("in the ad")}`} sizes={sizes} />
                 </figure>
               </div>
               <div className={styles.pairText}>
-                <Item title={title} text={text} />
+                <Item title={t(title)} text={t(text)} />
               </div>
             </li>
           ))}
@@ -651,7 +663,7 @@ const AUDIENCE = [
   { size: "23,000", text: "Only recruiters. Still every recruiter in the Netherlands." },
   { size: "2,600", text: "Recruiters and a government sector: both have to be true." },
   { size: "1,400", text: "Communication agencies taken out. The right people are left." },
-];
+] as const;
 
 const SETUP = [
   {
@@ -669,33 +681,33 @@ const SETUP = [
     title: "Only on LinkedIn",
     text: "No partner apps and no “similar” people. A small group needs precise reach.",
   },
-];
+] as const;
 
-export function RocketAudience() {
+export function RocketAudience({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="20%" top="60px" width="80%" height="760px" strength={0.32} />
-      <SectionHead title="From 3.7 million to 1,400 people">
-        I set the campaign up in LinkedIn Campaign Manager. Most of the work was making the audience
-        smaller.
+      <SectionHead title={t("From 3.7 million to 1,400 people")}>
+        {t("I set the campaign up in LinkedIn Campaign Manager. Most of the work was making the audience smaller.")}
       </SectionHead>
       <div className={styles.audience}>
         <CasePanel>
-          <h3 className={styles.subheading}>Estimated audience, step by step</h3>
+          <h3 className={styles.subheading}>{t("Estimated audience, step by step")}</h3>
           <ol data-reveal-children className={styles.audienceList}>
             {AUDIENCE.map(({ size, text }) => (
               <li key={size}>
-                <span className={styles.audienceSize}>{size}</span>
-                <span className={styles.itemText}>{text}</span>
+                <span className={styles.audienceSize}>{t(size)}</span>
+                <span className={styles.itemText}>{t(text)}</span>
               </li>
             ))}
           </ol>
         </CasePanel>
       </div>
       <ul data-reveal-children className={styles.setup}>
-        {SETUP.map((item) => (
-          <li key={item.title}>
-            <IconBox {...item} row />
+        {SETUP.map(({ icon, title, text }) => (
+          <li key={title}>
+            <IconBox icon={icon} title={t(title)} text={t(text)} row />
           </li>
         ))}
       </ul>
@@ -726,19 +738,20 @@ const MEASURES = [
     title: "First yes, then measure",
     text: "The LinkedIn tag loads only after a visitor accepts marketing cookies.",
   },
-];
+] as const;
 
-export function RocketMeasure() {
+export function RocketMeasure({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="20%" top="60px" width="70%" height="460px" strength={0.32} />
-      <SectionHead title="Measured, with permission">
-        The numbers show what to improve. They never show who filled in a form.
+      <SectionHead title={t("Measured, with permission")}>
+        {t("The numbers show what to improve. They never show who filled in a form.")}
       </SectionHead>
       <ul data-reveal-children className={styles.measures}>
-        {MEASURES.map((item) => (
-          <li key={item.title}>
-            <IconBox {...item} />
+        {MEASURES.map(({ icon, title, text }) => (
+          <li key={title}>
+            <IconBox icon={icon} title={t(title)} text={t(text)} />
           </li>
         ))}
       </ul>
@@ -761,9 +774,10 @@ const NEXT = [
     title: "Do AI tools mention the page?",
     text: "By asking them the questions from the page.",
   },
-];
+] as const;
 
-export function RocketStatus() {
+export function RocketStatus({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="-5%" top="0" width="60%" height="460px" strength={0.14} tone="orange" />
@@ -771,16 +785,15 @@ export function RocketStatus() {
       <CasePanel>
         <div className={styles.status}>
           <div data-reveal>
-            <h2 className={`${styles.heading} ${styles.panelHeading}`}>Where it stands</h2>
+            <h2 className={`${styles.heading} ${styles.panelHeading}`}>{t("Where it stands")}</h2>
             <p className="body-text">
-              The page and both forms are live. The ad was set up for a short test before Christmas,
-              with a restart planned in January, when recruiters are back at work.
+              {t("The page and both forms are live. The ad was set up for a short test before Christmas, with a restart planned in January, when recruiters are back at work.")}
             </p>
-            <p className="body-text">It is too early for results, so there are none here yet.</p>
+            <p className="body-text">{t("It is too early for results, so there are none here yet.")}</p>
           </div>
           <div data-reveal>
-            <h3 className={styles.itemTitle}>What I want to know next</h3>
-            <Lines items={NEXT} className={styles.next} />
+            <h3 className={styles.itemTitle}>{t("What I want to know next")}</h3>
+            <Lines items={translated(lang, NEXT)} className={styles.next} />
           </div>
         </div>
       </CasePanel>
@@ -790,21 +803,22 @@ export function RocketStatus() {
 
 /* ───────── Closing ───────── */
 
-export function RocketClosing() {
+export function RocketClosing({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="15%" top="-60px" width="70%" height="420px" strength={0.36} />
       <div data-reveal className={styles.closing}>
         <p className={styles.closingLine}>
-          One small audience. <br />
-          <span>One story, all the way.</span>
+          {t("One small audience.")} <br />
+          <span>{t("One story, all the way.")}</span>
         </p>
         <div className={styles.closingButtons}>
-          <Button type="primary" size="s" href="/latest-work">
-            View more work
+          <Button type="primary" size="s" href={pathTo("latest-work", lang)}>
+            {t("View more work")}
           </Button>
-          <Button type="secondary" size="s" href="/contact">
-            Contact me
+          <Button type="secondary" size="s" href={pathTo("contact", lang)}>
+            {t("Contact me")}
           </Button>
         </div>
       </div>

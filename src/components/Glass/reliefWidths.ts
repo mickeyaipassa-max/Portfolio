@@ -7,6 +7,8 @@ export const RELIEF_WIDTHS = {
   "name": { xs: 342, s: 536, m: 772, l: 1000, xl: 1200, xxl: 1600 },
   "hi": { xs: 342, s: 428, m: 626, l: 400, xl: 480, xxl: 564 },
   "i-love-to": { xs: 288, s: 451, m: 180, l: 190, xl: 250, xxl: 301 },
+  "ik-ben": { xs: 342, s: 428, m: 626, l: 400, xl: 480, xxl: 564 },
+  "ik-hou-van": { xs: 218, s: 342, m: 180, l: 190, xl: 250, xxl: 301 },
   "about": { xs: 342, s: 460, m: 410, l: 560, xl: 640, xxl: 820 },
   "expertises": { xs: 328, s: 517, m: 764, l: 833, xl: 997, xxl: 1332 },
   "contact": { xs: 266, s: 420, m: 619, l: 676, xl: 809, xxl: 1080 },

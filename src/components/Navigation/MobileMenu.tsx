@@ -1,16 +1,21 @@
 "use client";
 
 import { useEffect, useRef, type MouseEvent } from "react";
-import { usePathname } from "next/navigation";
 import { Glass, Icon } from "@/components/Glass/Glass";
+import { LanguageSwitch } from "@/components/LanguageSwitch/LanguageSwitch";
+import { pathTo, type Lang, type PageKey } from "@/lib/i18n";
+import { NAV_ITEMS } from "./navItems";
 import { NavLink } from "./NavLink";
 import styles from "./MobileMenu.module.css";
 
-export type MenuItem = { label: string; icon: string; href: string; isActive: boolean };
+const CLOSE: Record<Lang, string> = { en: "Close menu", nl: "Menu sluiten" };
+
+const HOME = { page: "home", icon: "/nav/home.svg", label: { en: "Home", nl: "Home" } } as const;
 
 type MobileMenuProps = {
   id: string;
-  items: MenuItem[];
+  lang: Lang;
+  page: PageKey;
   /** The menu button that was tapped, or null while the menu is closed. */
   opener: HTMLElement | null;
   onClose: () => void;
@@ -21,9 +26,8 @@ type MobileMenuProps = {
  * browser keeps the focus inside, makes the page behind it inert, closes it
  * with Escape or the back gesture, and hands the focus back to the button.
  */
-export function MobileMenu({ id, items, opener, onClose }: MobileMenuProps) {
+export function MobileMenu({ id, lang, page, opener, onClose }: MobileMenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const pathname = usePathname();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -56,11 +60,6 @@ export function MobileMenu({ id, items, opener, onClose }: MobileMenuProps) {
     if (event.target === event.currentTarget) close();
   };
 
-  const links: MenuItem[] = [
-    { label: "Home", icon: "/nav/home.svg", href: "/", isActive: pathname === "/" },
-    ...items,
-  ];
-
   return (
     <dialog
       ref={dialogRef}
@@ -75,27 +74,28 @@ export function MobileMenu({ id, items, opener, onClose }: MobileMenuProps) {
           <h2 id={`${id}-title`} className={styles.title}>
             Menu
           </h2>
-          <button type="button" aria-label="Close menu" onClick={close} className={styles.close}>
+          <button type="button" aria-label={CLOSE[lang]} onClick={close} className={styles.close}>
             <span aria-hidden="true" className={styles.cross} />
           </button>
         </div>
         <nav aria-labelledby={`${id}-title`} className={styles.nav}>
           <ul>
-            {links.map(({ label, icon, href, isActive }) => (
-              <li key={label}>
+            {[HOME, ...NAV_ITEMS].map((item) => (
+              <li key={item.page}>
                 <NavLink
-                  href={href}
-                  aria-current={isActive ? "page" : undefined}
+                  href={pathTo(item.page, lang)}
+                  aria-current={item.page === page ? "page" : undefined}
                   onClick={close}
                   className={styles.link}
                 >
-                  <Icon src={icon} size={24} className={styles.linkIcon} />
-                  <span>{label}</span>
+                  <Icon src={item.icon} size={24} className={styles.linkIcon} />
+                  <span>{item.label[lang]}</span>
                 </NavLink>
               </li>
             ))}
           </ul>
         </nav>
+        <LanguageSwitch lang={lang} page={page} size="full" className={styles.language} />
       </Glass>
     </dialog>
   );

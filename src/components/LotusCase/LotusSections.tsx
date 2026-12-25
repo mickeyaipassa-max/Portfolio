@@ -3,7 +3,11 @@ import { Button } from "@/components/Button/Button";
 import { CasePanel } from "@/components/CasePanel/CasePanel";
 import { Glass, Halo } from "@/components/Glass/Glass";
 import { Accent, Headline } from "@/components/Headline/Headline";
+import { pathTo, translator, type Lang } from "@/lib/i18n";
+import { NL } from "@/texts/nl/lotuscars";
 import styles from "./LotusSections.module.css";
+
+const texts = translator(NL);
 
 /* ───────── Shared ───────── */
 
@@ -13,17 +17,19 @@ const SCREENS = {
   hotel: "Phone with the hotel info screen",
   location: "Phone with the location screen in Lotus yellow, with the car at the bottom",
   count: "Phone with the countdown screen: See you in Monaco",
-};
+} as const;
 
 type Screen = keyof typeof SCREENS;
 
 /** One screen of the website in a phone. */
 function Phone({
+  lang,
   screen,
   sizes,
   eager = false,
   className,
 }: {
+  lang: Lang;
   screen: Screen;
   sizes: string;
   /** Above the fold: load right away. */
@@ -33,7 +39,7 @@ function Phone({
   return (
     <Image
       src={`/lotus/${screen}.webp`}
-      alt={SCREENS[screen]}
+      alt={texts(lang)(SCREENS[screen])}
       width={532}
       height={1080}
       sizes={sizes}
@@ -55,18 +61,18 @@ function Item({ title, text, className }: { title: string; text: string; classNa
 
 /* ───────── Hero ───────── */
 
-export function LotusHero() {
+export function LotusHero({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <header className={styles.hero}>
       <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
       <div className={styles.heroText}>
-        <p className={styles.heroEyebrow}>Digital campaign for</p>
+        <p className={styles.heroEyebrow}>{t("Digital campaign for")}</p>
         <Headline lines={["Lotus", <Accent key="cars">Cars</Accent>]} />
         <div className={styles.heroSubtitle}>
-          <p className={styles.heroLead}>See you in Monaco</p>
+          <p className={styles.heroLead}>{t("See you in Monaco")}</p>
           <p>
-            The event website for the European kick-off of the Lotus Limitless Tour, where guests
-            could see the new all-electric Eletre in person.
+            {t("The event website for the European kick-off of the Lotus Limitless Tour, where guests could see the new all-electric Eletre in person.")}
           </p>
         </div>
       </div>
@@ -74,7 +80,7 @@ export function LotusHero() {
         <Halo left="-12%" top="-2%" width="120%" height="100%" strength={0.26} tone="yellow" />
         <Image
           src="/product-cards/lotus-cars.webp"
-          alt="Side view of the grey Lotus Eletre"
+          alt={t("Side view of the grey Lotus Eletre")}
           width={800}
           height={760}
           sizes="(min-width: 1800px) 800px, (min-width: 1440px) 680px, (min-width: 1200px) 560px, (min-width: 900px) 430px, 85vw"
@@ -82,6 +88,7 @@ export function LotusHero() {
           preload
         />
         <Phone
+lang={lang}
           screen="rsvp"
           sizes="(min-width: 1800px) 292px, (min-width: 1440px) 236px, (min-width: 1200px) 196px, (min-width: 900px) 164px, 35vw"
           eager
@@ -99,17 +106,18 @@ const FACTS = [
   { label: "Client", value: "Lotus Cars" },
   { label: "Project", value: "Lotus Limitless Tour, Monaco" },
   { label: "Car", value: "Lotus Eletre" },
-];
+] as const;
 
-export function LotusFacts() {
+export function LotusFacts({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
-    <section aria-label="Facts" className={styles.facts}>
+    <section aria-label={t("Facts")} className={styles.facts}>
       <Glass reveal className={styles.factsCard}>
         <dl className={styles.factsList}>
           {FACTS.map(({ label, value }) => (
             <div key={label} className={styles.fact}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+              <dt>{t(label)}</dt>
+              <dd>{t(value)}</dd>
             </div>
           ))}
         </dl>
@@ -151,25 +159,25 @@ const PREVIEW = [
     title: "The details",
     text: "The address, travel times and parking, next to the car.",
   },
-];
+] as const;
 
-export function LotusPreview() {
+export function LotusPreview({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="25%" top="120px" width="80%" height="80%" strength={0.13} tone="yellow" />
       <Halo left="-10%" top="0" width="70%" height="85%" strength={0.3} />
       <div data-reveal className={styles.sectionHead}>
-        <h2 className={styles.heading}>First, a private preview</h2>
+        <h2 className={styles.heading}>{t("First, a private preview")}</h2>
         <p className="body-text">
-          Before the world saw the car, partners were invited to Vianen in the Netherlands, in March
-          2022. They got their own page.
+          {t("Before the world saw the car, partners were invited to Vianen in the Netherlands, in March 2022. They got their own page.")}
         </p>
       </div>
       <ul data-reveal-children className={styles.preview}>
         {PREVIEW.map(({ title, text, alt, ...image }) => (
           <li key={title}>
-            <Image {...image} alt={alt} className={styles.previewImage} />
-            <Item title={title} text={text} />
+            <Image {...image} alt={t(alt)} className={styles.previewImage} />
+            <Item title={t(title)} text={t(text)} />
           </li>
         ))}
       </ul>
@@ -179,7 +187,7 @@ export function LotusPreview() {
 
 /* ───────── Five screens ───────── */
 
-const PARTS: { screen: Screen; title: string; text: string }[] = [
+const PARTS: { screen: Screen; title: keyof typeof NL; text: keyof typeof NL }[] = [
   {
     screen: "rsvp",
     title: "Secure your spot",
@@ -207,25 +215,26 @@ const PARTS: { screen: Screen; title: string; text: string }[] = [
   },
 ];
 
-export function LotusScreens() {
+export function LotusScreens({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="5%" top="60px" width="90%" height="90%" strength={0.32} />
       <div data-reveal className={styles.sectionHead}>
-        <h2 className={styles.heading}>Then Monaco: everything on one website</h2>
+        <h2 className={styles.heading}>{t("Then Monaco: everything on one website")}</h2>
         <p className="body-text">
-          The site for the main event takes a guest from the invitation to the front door. Each part
-          answers one question, on one screen.
+          {t("The site for the main event takes a guest from the invitation to the front door. Each part answers one question, on one screen.")}
         </p>
       </div>
       <ul data-reveal-children className={styles.screens}>
         {PARTS.map(({ screen, title, text }) => (
           <li key={screen}>
             <Phone
+lang={lang}
               screen={screen}
               sizes="(min-width: 1800px) 282px, (min-width: 1440px) 211px, (min-width: 1200px) 178px, (min-width: 900px) 220px, (min-width: 600px) 214px, 40vw"
             />
-            <Item title={title} text={text} className={styles.screenText} />
+            <Item title={t(title)} text={t(text)} className={styles.screenText} />
           </li>
         ))}
       </ul>
@@ -260,23 +269,24 @@ const TABLETS = [
     title: "Pick a time",
     text: "Guests choose the date and confirm in one window.",
   },
-];
+] as const;
 
-export function LotusDevices() {
+export function LotusDevices({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="10%" top="140px" width="80%" height="40%" strength={0.16} tone="yellow" />
       <Halo left="10%" top="35%" width="90%" height="65%" strength={0.34} />
       <div data-reveal className={styles.sectionHead}>
-        <h2 className={styles.heading}>The same site on every screen</h2>
+        <h2 className={styles.heading}>{t("The same site on every screen")}</h2>
         <p className="body-text">
-          From a large desktop screen to a tablet: the parts stay the same, only the layout changes.
+          {t("From a large desktop screen to a tablet: the parts stay the same, only the layout changes.")}
         </p>
       </div>
       <div data-reveal className={styles.devices}>
         <Image
           src="/lotus/devices.webp"
-          alt="A desktop screen with the title Eletre, a laptop with the yellow location page and a laptop with the countdown"
+          alt={t("A desktop screen with the title Eletre, a laptop with the yellow location page and a laptop with the countdown")}
           width={2400}
           height={1125}
           sizes="(min-width: 1800px) 1400px, (min-width: 1440px) 1160px, (min-width: 1200px) 980px, 100vw"
@@ -287,11 +297,11 @@ export function LotusDevices() {
           <li key={title}>
             <Image
               {...image}
-              alt={alt}
+              alt={t(alt)}
               sizes="(min-width: 1800px) 496px, (min-width: 1440px) 371px, (min-width: 1200px) 311px, (min-width: 900px) 242px, (min-width: 600px) 50vw, 90vw"
               className={styles.tablet}
             />
-            <Item title={title} text={text} className={styles.tabletText} />
+            <Item title={t(title)} text={t(text)} className={styles.tabletText} />
           </li>
         ))}
       </ul>
@@ -318,15 +328,16 @@ const CHOICES = [
     title: "The car breaks the frame",
     text: "Photos run to the edge of the screen, so the car feels bigger than the phone.",
   },
-];
+] as const;
 
 const COLORS = [
   { name: "Lotus yellow", className: styles.yellow },
   { name: "Black", className: styles.black },
   { name: "White", className: styles.white },
-];
+] as const;
 
-export function LotusStyle() {
+export function LotusStyle({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="-5%" top="40px" width="70%" height="800px" strength={0.13} tone="yellow" />
@@ -334,28 +345,28 @@ export function LotusStyle() {
       <CasePanel>
         <div className={styles.style}>
           <h2 data-reveal className={`${styles.heading} ${styles.styleTitle}`}>
-            Yellow, black and a lot of space
+            {t("Yellow, black and a lot of space")}
           </h2>
           <div data-reveal className={styles.detail}>
             <Image
               src="/lotus/location.webp"
-              alt="Detail of the location screen: arrow, thin title and yellow background"
+              alt={t("Detail of the location screen: arrow, thin title and yellow background")}
               width={532}
               height={1080}
               sizes="(min-width: 600px) 764px, 100vw"
             />
           </div>
-          <ul data-reveal aria-label="Colours" className={styles.colors}>
+          <ul data-reveal aria-label={t("Colours")} className={styles.colors}>
             {COLORS.map(({ name, className }) => (
               <li key={name} className={className}>
-                {name}
+                {t(name)}
               </li>
             ))}
           </ul>
           <ul data-reveal-children className={styles.choices}>
             {CHOICES.map(({ title, text }) => (
               <li key={title}>
-                <Item title={title} text={text} />
+                <Item title={t(title)} text={t(text)} />
               </li>
             ))}
           </ul>
@@ -380,31 +391,32 @@ const MOBILE = [
     title: "Short text",
     text: "A title, a few lines and the details a guest needs.",
   },
-];
+] as const;
 
-export function LotusMobile() {
+export function LotusMobile({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   const sizes = "(min-width: 1800px) 300px, (min-width: 1440px) 250px, 216px";
   return (
     <div className={styles.mobile}>
       <div className={styles.mobileText}>
         <div data-reveal>
-          <h2 className={styles.heading}>Made for the phone in your hand</h2>
+          <h2 className={styles.heading}>{t("Made for the phone in your hand")}</h2>
           <p className={`body-text ${styles.mobileIntro}`}>
-            An invitation is opened on the go, and so is the route on the day itself.
+            {t("An invitation is opened on the go, and so is the route on the day itself.")}
           </p>
         </div>
         <ul data-reveal-children className={styles.mobileList}>
           {MOBILE.map(({ title, text }) => (
             <li key={title}>
-              <Item title={title} text={text} />
+              <Item title={t(title)} text={t(text)} />
             </li>
           ))}
         </ul>
       </div>
       <div data-reveal className={styles.duo}>
         <Halo left="-16%" top="-2%" width="134%" height="102%" strength={0.2} tone="yellow" />
-        <Phone screen="hotel" sizes={sizes} className={styles.duoBack} />
-        <Phone screen="count" sizes={sizes} className={styles.duoFront} />
+        <Phone lang={lang} screen="hotel" sizes={sizes} className={styles.duoBack} />
+        <Phone lang={lang} screen="count" sizes={sizes} className={styles.duoFront} />
       </div>
     </div>
   );
@@ -412,7 +424,8 @@ export function LotusMobile() {
 
 /* ───────── Recommendation ───────── */
 
-export function LotusRecommendation() {
+export function LotusRecommendation({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="-4%" top="20px" width="50%" height="420px" strength={0.16} tone="yellow" />
@@ -421,26 +434,23 @@ export function LotusRecommendation() {
         <figure data-reveal className={styles.recommendation}>
           <blockquote>
             <p className={styles.quoteLead}>
-              “Mickey is fantastic to work with. He combines a strong knowledge of UX with great
-              design skills and zero ego.
+              {t("“Mickey is fantastic to work with. He combines a strong knowledge of UX with great design skills and zero ego.")}
             </p>
             <p className={styles.quoteRest}>
-              He can easily tell clients what the best options are, but also listen and collaborate
-              very well on other’s ideas. As part of my team, he worked on designing and launching
-              complex brand websites, eCom sites and IOT interface designs.”
+              {t("He can easily tell clients what the best options are, but also listen and collaborate very well on other’s ideas. As part of my team, he worked on designing and launching complex brand websites, eCom sites and IOT interface designs.”")}
             </p>
           </blockquote>
           <Image
             src="/lotus/fanny-favre.webp"
-            alt="Portrait of Fanny Favre"
+            alt={t("Portrait of Fanny Favre")}
             width={480}
             height={480}
             sizes="(min-width: 1800px) 260px, (min-width: 1440px) 220px, (min-width: 1200px) 184px, 150px"
             className={styles.portrait}
           />
           <figcaption>
-            <span className={styles.itemTitle}>Fanny Favre</span>
-            <span className={styles.itemText}>Event Manager, Lotus Cars Europe</span>
+            <span className={styles.itemTitle}>{t("Fanny Favre")}</span>
+            <span className={styles.itemText}>{t("Event Manager, Lotus Cars Europe")}</span>
           </figcaption>
         </figure>
       </CasePanel>
@@ -450,21 +460,22 @@ export function LotusRecommendation() {
 
 /* ───────── Closing ───────── */
 
-export function LotusClosing() {
+export function LotusClosing({ lang }: { lang: Lang }) {
+  const t = texts(lang);
   return (
     <>
       <Halo left="15%" top="-60px" width="70%" height="420px" strength={0.36} />
       <div data-reveal className={styles.closing}>
         <p className={styles.closingLine}>
-          One event in Monaco. <br />
-          <span>One clear way in.</span>
+          {t("One event in Monaco.")} <br />
+          <span>{t("One clear way in.")}</span>
         </p>
         <div className={styles.closingButtons}>
-          <Button type="primary" size="s" href="/latest-work">
-            View more work
+          <Button type="primary" size="s" href={pathTo("latest-work", lang)}>
+            {t("View more work")}
           </Button>
-          <Button type="secondary" size="s" href="/contact">
-            Contact me
+          <Button type="secondary" size="s" href={pathTo("contact", lang)}>
+            {t("Contact me")}
           </Button>
         </div>
       </div>

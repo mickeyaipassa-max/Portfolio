@@ -3,11 +3,21 @@ import Image from "next/image";
 import { Halo } from "@/components/Glass/Glass";
 import { SeatedPhoto, SeatedPortrait } from "@/components/SeatedPortrait/SeatedPortrait";
 import { Tag } from "@/components/Tag/Tag";
+import type { Lang } from "@/lib/i18n";
 import { OrbitMotion } from "./OrbitMotion";
 import { ORBIT_ITEMS, type OrbitItem } from "./orbitItems";
 import styles from "./Hero.module.css";
 
-const SKILLS = ["Ux & Ui design", "Product design", "AI-Driven"];
+const TEXT: Record<Lang, { tagline: string; skills: string[] }> = {
+  en: {
+    tagline: "“I design digital products from complex journeys to validated experiences.”",
+    skills: ["Ux & Ui design", "Product design", "AI-Driven"],
+  },
+  nl: {
+    tagline: "“Ik ontwerp digitale producten, van complexe klantreis tot ervaring die zich bewijst.”",
+    skills: ["UX- & UI-design", "Product design", "AI-gedreven"],
+  },
+};
 
 function OrbitCard({ item }: { item: OrbitItem }) {
   const { src, width, height, cutOut, wide, narrow } = item;
@@ -58,17 +68,15 @@ function OrbitCard({ item }: { item: OrbitItem }) {
   );
 }
 
-export function Hero() {
+export function Hero({ lang }: { lang: Lang }) {
   return (
     <header className={styles.hero}>
       {/* The first name in the wall is an image; this one is for screen readers and search engines. */}
       <h1 className="sr-only">Mickey Aipassa</h1>
       <div className={`grid-container ${styles.intro}`}>
-        <p className={styles.tagline}>
-          &ldquo;I design digital products from complex journeys to validated experiences.&rdquo;
-        </p>
+        <p className={styles.tagline}>{TEXT[lang].tagline}</p>
         <ul className={styles.skills}>
-          {SKILLS.map((skill) => (
+          {TEXT[lang].skills.map((skill) => (
             <li key={skill}>
               <Tag type="secondary" size="m">
                 {skill}
@@ -91,11 +99,11 @@ export function Hero() {
           className={styles.name}
         />
         <div aria-hidden="true" className={styles.glow} />
-        <SeatedPortrait photo={false} className={styles.shadows} />
+        <SeatedPortrait lang={lang} photo={false} className={styles.shadows} />
         <div className={styles.space}>
           <div className={styles.ring}>
             <div className={styles.person}>
-              <SeatedPhoto src="/hero/seated-soft.webp" />
+              <SeatedPhoto lang={lang} src="/hero/seated-soft.webp" />
             </div>
             {ORBIT_ITEMS.map((item) => (
               <OrbitCard key={item.src} item={item} />

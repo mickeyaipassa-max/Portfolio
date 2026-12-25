@@ -1,4 +1,5 @@
-import { PERSON, PERSON_ID, SITE_NAME, SITE_URL, shareImage } from "@/lib/seo";
+import { LANGS, pathTo, type Lang } from "@/lib/i18n";
+import { PERSON, PERSON_ID, SITE_NAME, SITE_URL, absoluteUrl, shareImage, type PageInfo } from "@/lib/seo";
 
 /** Tells search engines and AI in a fixed format what is on the page (schema.org). */
 function JsonLd({ data }: { data: object }) {
@@ -23,7 +24,7 @@ export function SiteJsonLd() {
             "@id": `${SITE_URL}/#website`,
             url: SITE_URL,
             name: SITE_NAME,
-            inLanguage: "en",
+            inLanguage: LANGS,
             publisher: { "@id": PERSON_ID },
           },
           PERSON,
@@ -34,21 +35,16 @@ export function SiteJsonLd() {
 }
 
 /** About: a page about one person. */
-export function ProfileJsonLd() {
-  return <JsonLd data={{ "@type": "ProfilePage", url: `${SITE_URL}/about`, mainEntity: PERSON }} />;
+export function ProfileJsonLd({ lang }: { lang: Lang }) {
+  const url = absoluteUrl(pathTo("about", lang));
+  return <JsonLd data={{ "@type": "ProfilePage", url, inLanguage: lang, mainEntity: PERSON }} />;
 }
 
+const LATEST_WORK: Record<Lang, string> = { en: "Latest work", nl: "Recent werk" };
+
 /** A case: a piece of work by Mickey, and its place in the site. */
-export function CaseJsonLd({
-  title,
-  description,
-  path,
-}: {
-  title: string;
-  description: string;
-  path: string;
-}) {
-  const url = `${SITE_URL}${path}`;
+export function CaseJsonLd({ page, lang, title, description }: PageInfo) {
+  const url = absoluteUrl(pathTo(page, lang));
   return (
     <JsonLd
       data={{
@@ -59,15 +55,15 @@ export function CaseJsonLd({
             url,
             name: title,
             description,
-            image: `${SITE_URL}${shareImage(path)}`,
-            inLanguage: "en",
+            image: `${SITE_URL}${shareImage(page, lang)}`,
+            inLanguage: lang,
             creator: { "@type": "Person", "@id": PERSON_ID, name: SITE_NAME, url: SITE_URL },
           },
           {
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-              { "@type": "ListItem", position: 2, name: "Latest work", item: `${SITE_URL}/latest-work` },
+              { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl(pathTo("home", lang)) },
+              { "@type": "ListItem", position: 2, name: LATEST_WORK[lang], item: absoluteUrl(pathTo("latest-work", lang)) },
               { "@type": "ListItem", position: 3, name: title, item: url },
             ],
           },

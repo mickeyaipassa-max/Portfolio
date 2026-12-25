@@ -4,23 +4,26 @@ import { Footer } from "@/components/Footer/Footer";
 import { Eyebrow, Glass, Halo, Tile } from "@/components/Glass/Glass";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
+import type { Lang, PageKey } from "@/lib/i18n";
 import styles from "./CaseKit.module.css";
+
+const TEXT: Record<Lang, { facts: string; idea: string; questions: string }> = {
+  en: { facts: "Facts", idea: "The idea", questions: "What we want to learn" },
+  nl: { facts: "Feiten", idea: "Het idee", questions: "Wat we willen leren" },
+};
 
 /* The parts that the cases Contextual Help and Acting for Others share. */
 
-const NAV_HREFS = {
-  "latest-work": "/latest-work",
-  "about-me": "/about",
-  expertises: "/expertises",
-  contact: "/contact",
-};
-
 /** The page around a case: navigation, hero, facts, sections and footer. */
 export function CasePage({
+  lang,
+  page,
   hero,
   facts,
   children,
 }: {
+  lang: Lang;
+  page: PageKey;
   hero: ReactNode;
   facts: ReactNode;
   children: ReactNode;
@@ -28,11 +31,11 @@ export function CasePage({
   return (
     <div className={styles.page}>
       <ScrollReveal>
-        <Navigation hrefs={NAV_HREFS} />
+        <Navigation lang={lang} page={page} />
         <div className={`grid-container ${styles.hero}`}>{hero}</div>
         <div className={`grid-container ${styles.factsRow}`}>{facts}</div>
         {children}
-        <Footer hrefs={NAV_HREFS} />
+        <Footer lang={lang} page={page} />
       </ScrollReveal>
     </div>
   );
@@ -69,9 +72,9 @@ export function CaseIntro({
 
 export type CaseFact = { label: string; value: ReactNode };
 
-export function CaseFactCards({ facts }: { facts: CaseFact[] }) {
+export function CaseFactCards({ lang, facts }: { lang: Lang; facts: CaseFact[] }) {
   return (
-    <ul aria-label="Facts" data-reveal-children className={styles.facts}>
+    <ul aria-label={TEXT[lang].facts} data-reveal-children className={styles.facts}>
       {facts.map(({ label, value }) => (
         <Glass as="li" key={label} radius={18} className={styles.fact}>
           <p className={styles.factLabel}>{label}</p>
@@ -83,11 +86,11 @@ export function CaseFactCards({ facts }: { facts: CaseFact[] }) {
 }
 
 /** The thought behind the design, in one line. */
-export function CaseIdea({ children }: { children: ReactNode }) {
+export function CaseIdea({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <div data-reveal className={styles.idea}>
       <Halo left="10%" top="-80px" width="80%" height="340px" strength={0.36} />
-      <Eyebrow>The idea</Eyebrow>
+      <Eyebrow>{TEXT[lang].idea}</Eyebrow>
       <p className={styles.ideaText}>{children}</p>
     </div>
   );
@@ -210,16 +213,18 @@ export function CasePhones({
 
 /** The open questions at the end of a case. */
 export function CaseQuestions({
+  lang,
   as: Heading = "h2",
   questions,
 }: {
+  lang: Lang;
   as?: "h2" | "h3";
   questions: string[];
 }) {
   return (
     <div data-reveal className={styles.questions}>
       <Heading className={Heading === "h2" ? styles.heading : styles.cardTitle}>
-        What we want to learn
+        {TEXT[lang].questions}
       </Heading>
       <ol>
         {questions.map((question) => (

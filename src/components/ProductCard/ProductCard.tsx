@@ -3,9 +3,11 @@ import type { ReactNode } from "react";
 import { Glass } from "@/components/Glass/Glass";
 import { IconButton } from "@/components/IconButton/IconButton";
 import { Tag } from "@/components/Tag/Tag";
+import type { Lang } from "@/lib/i18n";
 import styles from "./ProductCard.module.css";
 
 type ProductCardProps = {
+  lang: Lang;
   client: string;
   title: string;
   discipline: string;
@@ -34,6 +36,7 @@ type ProductCardProps = {
 };
 
 export function ProductCard({
+  lang,
   client,
   title,
   discipline,
@@ -90,7 +93,7 @@ export function ProductCard({
           {discipline}
         </Tag>
         <div className={styles.action}>
-          <IconButton size="l" href={href} ariaLabel={`View project: ${title}`} stretch />
+          <IconButton size="l" href={href} ariaLabel={`${lang === "nl" ? "Bekijk project" : "View project"}: ${title}`} stretch />
         </div>
       </div>
     </Glass>

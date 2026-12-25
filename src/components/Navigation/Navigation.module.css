@@ -5,10 +5,11 @@
   padding-top: var(--nav-top);
 }
 
+/* The logo on the left, everything else together on the right. */
 .row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--nav-gap, 36px);
 }
 
 .item {
@@ -43,6 +44,7 @@
   position: relative;
   display: block;
   flex: none;
+  margin-right: auto;
   width: var(--nav-logo-size);
   height: var(--nav-logo-size);
 }
@@ -93,6 +95,11 @@
   background: var(--color-accent);
 }
 
+/* On small screens the switch is in the menu. */
+.language {
+  display: none;
+}
+
 .sticky {
   --nav-logo-size: 48px;
   position: fixed;
@@ -127,18 +134,36 @@
     display: none;
   }
 
+  .language {
+    display: flex;
+  }
+
   .sticky {
     --nav-logo-size: 60px;
   }
 }
 
+@media (min-width: 1200px) {
+  .row {
+    --nav-gap: 56px;
+  }
+}
+
 @media (min-width: 1440px) {
+  .row {
+    --nav-gap: 72px;
+  }
+
   .sticky {
     --nav-logo-size: 72px;
   }
 }
 
 @media (min-width: 1800px) {
+  .row {
+    --nav-gap: 88px;
+  }
+
   .sticky {
     --nav-logo-size: 88px;
   }
