@@ -23,9 +23,11 @@ function OrbitCard({ item }: { item: OrbitItem }) {
     "--wide-angle": `${wide.angle}deg`,
   } as CSSProperties;
 
-  // Only what every screen shows is loaded right away; the rest is lazy, so
-  // phones never download it.
-  const loading = narrow ? "eager" : "lazy";
+  // Only what every screen shows is loaded right away, after the photo of
+  // Mickey; the rest is lazy, so phones never download it.
+  const load = narrow
+    ? ({ loading: "eager", fetchPriority: "low" } as const)
+    : ({ loading: "lazy" } as const);
 
   return (
     <div
@@ -36,7 +38,7 @@ function OrbitCard({ item }: { item: OrbitItem }) {
       <span className={styles.glass}>
         {!cutOut && (
           <span className={styles.screen}>
-            <Image src={src} alt="" fill sizes="(min-width: 600px) 340px, 200px" loading={loading} />
+            <Image src={src} alt="" fill sizes="(min-width: 600px) 340px, 200px" {...load} />
           </span>
         )}
       </span>
@@ -47,7 +49,7 @@ function OrbitCard({ item }: { item: OrbitItem }) {
           width={cutOut.naturalWidth}
           height={cutOut.naturalHeight}
           sizes="(min-width: 600px) 340px, 200px"
-          loading={loading}
+          {...load}
           className={styles.cutOut}
           style={{ "--image-w": cutOut.width, "--image-y": cutOut.offset } as CSSProperties}
         />

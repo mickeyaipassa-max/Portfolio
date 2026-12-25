@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CaseJsonLd } from "@/components/JsonLd/JsonLd";
 import { JetBrains_Mono } from "next/font/google";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { Footer } from "@/components/Footer/Footer";
@@ -24,16 +25,19 @@ import styles from "./rocketsourcers.module.css";
 
 const mono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
+  preload: false,
   subsets: ["latin"],
   weight: ["400", "700"],
 });
 
-export const metadata: Metadata = pageMetadata({
+const PAGE = {
   title: "Public sector campaign — RocketSourcers",
   description:
     "A full campaign for RocketSourcers: a landing page with two forms, SEO and GEO, and a LinkedIn ad for recruiters in the Dutch public sector.",
   path: "/rocketsourcers",
-});
+};
+
+export const metadata: Metadata = pageMetadata(PAGE);
 
 const NAV_HREFS = {
   "latest-work": "/latest-work",
@@ -45,6 +49,7 @@ const NAV_HREFS = {
 export default function RocketSourcers() {
   return (
     <ScrollReveal className={`${styles.page} ${mono.variable}`}>
+      <CaseJsonLd {...PAGE} />
       <Navigation hrefs={NAV_HREFS} />
 
       <div className={`grid-container ${styles.hero}`}>

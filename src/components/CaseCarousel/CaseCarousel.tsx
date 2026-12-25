@@ -203,7 +203,7 @@ export function CaseCarousel() {
                 <p className="body-text">{step.goal}</p>
                 <Image
                   src={`/case-asr/step-${i + 1}.webp`}
-                  alt={`Bestaand scherm van stap ${i + 1}: ${step.title}`}
+                  alt={`Existing screen of step ${i + 1}: ${step.title}`}
                   width={924}
                   height={724}
                   sizes="(min-width: 1800px) 400px, 380px"

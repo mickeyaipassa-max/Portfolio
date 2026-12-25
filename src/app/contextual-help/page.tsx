@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CaseJsonLd } from "@/components/JsonLd/JsonLd";
 import { CasePage, CaseSection } from "@/components/CaseKit/CaseKit";
 import {
   HelpAnatomy,
@@ -13,12 +14,14 @@ import {
 } from "@/components/ContextualHelp/HelpSections";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
+const PAGE = {
   title: "AI chat as contextual help — a.s.r. Nederland",
   description:
     "How an AI chat offers more information in the car insurance funnel of a.s.r. Nederland, right next to the question, without filling the funnel with content.",
   path: "/contextual-help",
-});
+};
+
+export const metadata: Metadata = pageMetadata(PAGE);
 
 export default function ContextualHelp() {
   return (
@@ -44,6 +47,7 @@ export default function ContextualHelp() {
       <CaseSection>
         <HelpNext />
       </CaseSection>
+      <CaseJsonLd {...PAGE} />
     </CasePage>
   );
 }

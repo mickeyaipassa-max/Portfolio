@@ -18,10 +18,10 @@ export function HeroAboutMe() {
             through collaboration, experimentation and a healthy dose of curiosity.
           </p>
           <div className={styles.buttons}>
-            <Button type="primary" size="l" href="#">
+            <Button type="primary" size="l" href="/latest-work">
               View my latest work
             </Button>
-            <Button type="secondary" size="l" href="#">
+            <Button type="secondary" size="l" href="/contact">
               Contact me
             </Button>
           </div>

@@ -44,7 +44,7 @@ export function MyStory() {
               shifted crop that object-fit can't express */}
           <img
             src="/my-story/photo.webp"
-            alt="Portret van Mickey Aipassa"
+            alt="Portrait of Mickey Aipassa"
             className={styles.photoImg}
             loading="lazy"
           />

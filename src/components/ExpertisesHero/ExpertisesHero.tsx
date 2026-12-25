@@ -35,10 +35,6 @@ const TITLE = "From complex challenges to meaningful digital experiences.";
 const BODY =
   "I combine product thinking, UX design, and experimentation to turn complex challenges into intuitive digital experiences that deliver value for users and businesses.";
 
-// The CV file doesn't exist yet.
-const WORK_HREF = "/#contact";
-const CV_HREF = "#";
-
 export function ExpertisesHero() {
   return (
     <div className={`grid-container ${styles.hero}`}>
@@ -60,7 +56,7 @@ export function ExpertisesHero() {
         <div className={styles.portrait}>
           <Image
             src="/expertises/portrait-cutout.webp"
-            alt="Portret van Mickey Aipassa"
+            alt="Portrait of Mickey Aipassa"
             width={1452}
             height={2580}
             sizes="(min-width: 1800px) 840px, (min-width: 1440px) 630px, (min-width: 900px) 556px, (min-width: 600px) 409px, 307px"
@@ -88,11 +84,8 @@ export function ExpertisesHero() {
               <h2 className={styles.title}>{TITLE}</h2>
               <p className="body-text">{BODY}</p>
               <div className={styles.buttons}>
-                <Button type="primary" size="s" href={WORK_HREF}>
+                <Button type="primary" size="s" href="/contact">
                   Let&rsquo;s work together
-                </Button>
-                <Button type="secondary" size="s" href={CV_HREF}>
-                  Download CV
                 </Button>
               </div>
             </Glass>

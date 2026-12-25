@@ -21,8 +21,6 @@ type Expertise = {
   };
 };
 
-// Only the a.s.r. case has a page of
-// its own; the other "View case study" links have no destination yet.
 const EXPERTISES: Expertise[] = [
   {
     number: "01",
@@ -34,7 +32,7 @@ const EXPERTISES: Expertise[] = [
     work: {
       title: "RocketSourcers — Platform strategy",
       text: "Defined the product direction based on user research and business goals, resulting in a focused roadmap.",
-      href: "#",
+      href: "/rocketsourcers",
       items: [
         ["user", "User interviews"],
         ["target", "Opportunity mapping"],
@@ -69,7 +67,7 @@ const EXPERTISES: Expertise[] = [
     work: {
       title: "Lotus Cars — Global website",
       text: "Designed a high-end, content-driven website with a focus on brand experience, performance and a flexible design system.",
-      href: "#",
+      href: "/lotuscars",
       items: [
         ["grid", "Design system"],
         ["monitor", "High-fidelity UI"],
@@ -87,7 +85,7 @@ const EXPERTISES: Expertise[] = [
     work: {
       title: "Exploring AI — Prototyping new possibilities",
       text: "Experimented with AI-driven concepts to explore new user experiences and validate value early in the product process.",
-      href: "#",
+      href: "/ai-workflow",
       items: [
         ["bulb", "Concept development"],
         ["flask", "AI prototyping"],

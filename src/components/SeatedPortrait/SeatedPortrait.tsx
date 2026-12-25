@@ -46,12 +46,13 @@ export function SeatedPhoto({ src = "/glass/seated.webp" }: { src?: string }) {
   return (
     <Image
       src={src}
-      alt="Portret van Mickey Aipassa"
+      alt="Portrait of Mickey Aipassa"
       width={366}
       height={480}
       sizes="(min-width: 1800px) 580px, (min-width: 900px) 490px, 380px"
       className={styles.photo}
-      preload
+      loading="eager"
+      fetchPriority="high"
     />
   );
 }

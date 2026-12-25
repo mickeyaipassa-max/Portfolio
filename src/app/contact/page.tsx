@@ -6,7 +6,7 @@ import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact — Mickey Aipassa",
+  title: "Contact Mickey Aipassa — Product Designer",
   description:
     "Open to new opportunities, from full-time roles to freelance projects. Get in touch with Mickey Aipassa by email, phone or message.",
   path: "/contact",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProfileJsonLd } from "@/components/JsonLd/JsonLd";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { HeroAboutMe } from "@/components/HeroAboutMe/HeroAboutMe";
 import { MyStory } from "@/components/MyStory/MyStory";
@@ -15,7 +16,7 @@ import { pageMetadata } from "@/lib/seo";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About me — Mickey Aipassa",
+  title: "About Mickey Aipassa — Product Designer",
   description:
     "From branding to digital product design: how Mickey Aipassa brings business, human behaviour and design together to create meaningful value.",
   path: "/about",
@@ -81,6 +82,7 @@ const HREFS = {
 export default function AboutMe() {
   return (
     <ScrollReveal className={styles.page}>
+      <ProfileJsonLd />
       <Navigation hrefs={HREFS} activeItem="about-me" />
 
       <div className={`grid-container ${styles.hero}`}>

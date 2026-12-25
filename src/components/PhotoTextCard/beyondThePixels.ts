@@ -4,11 +4,11 @@ import type { PhotoTextCardProps } from "./PhotoTextCard";
 export const BEYOND_THE_PIXELS: PhotoTextCardProps = {
   backPhoto: {
     src: "/photo-text-card/museum.webp",
-    alt: "Mickey bij een muurschildering in een museum",
+    alt: "Mickey in front of a mural in a museum",
   },
   frontPhoto: {
     src: "/photo-text-card/motorcycle.webp",
-    alt: "Mickey op een motorfiets op het circuit",
+    alt: "Mickey on a motorcycle on the race track",
     crop: { width: "149.75%", height: "100%", left: "-18.13%", top: "0" },
   },
   heading: "Beyond the pixels",

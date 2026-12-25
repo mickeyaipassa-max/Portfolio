@@ -6,9 +6,9 @@ import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Latest work — Mickey Aipassa",
+  title: "UX and product design cases — Mickey Aipassa",
   description:
-    "Selected work by Mickey Aipassa: a generic purchase flow for a.s.r. Nederland, a public sector campaign for RocketSourcers and a digital campaign for Lotus Cars.",
+    "Six design cases by Mickey Aipassa: a purchase flow, AI chat, sign-up form and AI workflow for a.s.r. Nederland, and campaigns for RocketSourcers and Lotus Cars.",
   path: "/latest-work",
 });
 

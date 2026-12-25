@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CaseJsonLd } from "@/components/JsonLd/JsonLd";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { Footer } from "@/components/Footer/Footer";
 import { CaseHero } from "@/components/CaseHero/CaseHero";
@@ -15,12 +16,14 @@ import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { pageMetadata } from "@/lib/seo";
 import styles from "./caseasr.module.css";
 
-export const metadata: Metadata = pageMetadata({
+const PAGE = {
   title: "Insurance Purchase Flow — a.s.r. Nederland",
   description:
     "How I redesigned a.s.r. Nederland's application flow into a scalable, reusable insurance purchase flow, lifting funnel conversion from 6.4% to 9.7% and sales by 50%.",
   path: "/caseasr",
-});
+};
+
+export const metadata: Metadata = pageMetadata(PAGE);
 
 const NAV_HREFS = {
   "latest-work": "/latest-work",
@@ -32,6 +35,7 @@ const NAV_HREFS = {
 export default function CaseAsr() {
   return (
     <div className={styles.page}>
+      <CaseJsonLd {...PAGE} />
       <ScrollReveal>
         <Navigation hrefs={NAV_HREFS} />
 
@@ -51,12 +55,12 @@ export default function CaseAsr() {
           <PhotoTextCard
             backPhoto={{
               src: "/case-asr/journey-back.webp",
-              alt: "Een scherm uit de bestaande aanvraagflow",
+              alt: "A screen from the existing application flow",
               crop: { width: "100%", height: "239.36%", left: "0", top: "-0.05%" },
             }}
             frontPhoto={{
               src: "/case-asr/journey-front.webp",
-              alt: "Een tweede scherm uit de bestaande aanvraagflow",
+              alt: "A second screen from the existing application flow",
               crop: { width: "100%", height: "195.42%", left: "0", top: "0.05%" },
             }}
             heading="Understanding the"

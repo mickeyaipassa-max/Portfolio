@@ -8,7 +8,7 @@ import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Expertises — Mickey Aipassa",
+  title: "UX, UI and AI design expertise — Mickey Aipassa",
   description:
     "Product strategy, UX and UI design, design systems and AI-driven prototyping: how Mickey Aipassa turns complex challenges into intuitive digital experiences.",
   path: "/expertises",

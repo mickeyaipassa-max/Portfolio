@@ -16,7 +16,7 @@ export function AboutIntro() {
         <div className={styles.photo}>
           <Image
             src="/glass/portrait.webp"
-            alt="Portret van Mickey Aipassa"
+            alt="Portrait of Mickey Aipassa"
             fill
             sizes="170px"
             className={styles.photoImage}
@@ -27,10 +27,10 @@ export function AboutIntro() {
         <p className={styles.lede}>{LEDE}</p>
         <p className={styles.body}>{BODY}</p>
         <div className={styles.buttons}>
-          <Button type="primary" size="m" href="#">
+          <Button type="primary" size="m" href="/latest-work">
             View my latest work
           </Button>
-          <Button type="secondary" size="m" href="#">
+          <Button type="secondary" size="m" href="/contact">
             Contact me
           </Button>
         </div>

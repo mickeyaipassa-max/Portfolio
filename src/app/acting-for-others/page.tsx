@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CaseJsonLd } from "@/components/JsonLd/JsonLd";
 import {
   ActingAudience,
   ActingCertainty,
@@ -14,12 +15,14 @@ import {
 import { CasePage, CaseSection } from "@/components/CaseKit/CaseKit";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
+const PAGE = {
   title: "Sign-up flow for administrators — a.s.r. Nederland",
   description:
     "A form in four steps with which administrators let a.s.r. Nederland know that they look after the finances of a customer who can’t do that alone.",
   path: "/acting-for-others",
-});
+};
+
+export const metadata: Metadata = pageMetadata(PAGE);
 
 export default function ActingForOthers() {
   return (
@@ -48,6 +51,7 @@ export default function ActingForOthers() {
       <CaseSection>
         <ActingLearn />
       </CaseSection>
+      <CaseJsonLd {...PAGE} />
     </CasePage>
   );
 }

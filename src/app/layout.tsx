@@ -9,13 +9,21 @@ const inter = Inter({
   variable: "--font-family-base",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "900"],
-  style: ["normal", "italic"],
+});
+
+// Only a few short lines are italic, all below the fold: not worth waiting for.
+const interItalic = Inter({
+  variable: "--font-family-italic",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: "italic",
+  preload: false,
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Mickey Aipassa",
-  description: "Portfolio of Mickey Aipassa",
+  title: "Mickey Aipassa — Product Designer",
+  description: "Portfolio of product designer Mickey Aipassa",
 };
 
 export const viewport: Viewport = {
@@ -25,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${interItalic.variable}`}>
       <body>
         <div className="site">{children}</div>
       </body>

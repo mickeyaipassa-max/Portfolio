@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { Hero } from "@/components/Hero/Hero";
 import { IHeartTo } from "@/components/IHeartTo/IHeartTo";
@@ -10,8 +11,17 @@ import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { ProductCardGroup } from "@/components/ProductCardGroup/ProductCardGroup";
 import { HOME_PROJECTS } from "@/components/ProductCardGroup/projects";
+import { SiteJsonLd } from "@/components/JsonLd/JsonLd";
 import { LogoCarousel } from "@/components/LogoCarousel/LogoCarousel";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Mickey Aipassa — Product Designer for UX, UI and AI",
+  description:
+    "Portfolio of product designer Mickey Aipassa: UX, UI and AI-powered design for a.s.r. Nederland, Lotus Cars and RocketSourcers, from journey to validated result.",
+  path: "/",
+});
 
 const HOW_I_WORK: [Service, Service, Service, Service] = [
   {
@@ -50,6 +60,7 @@ const HREFS = {
 export default function Home() {
   return (
     <ScrollReveal className={styles.page}>
+      <SiteJsonLd />
       <Navigation hrefs={HREFS} />
       <Hero />
 

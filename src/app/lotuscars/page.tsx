@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CaseJsonLd } from "@/components/JsonLd/JsonLd";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { Footer } from "@/components/Footer/Footer";
 import {
@@ -16,12 +17,14 @@ import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { pageMetadata } from "@/lib/seo";
 import styles from "./lotuscars.module.css";
 
-export const metadata: Metadata = pageMetadata({
+const PAGE = {
   title: "Digital campaign — Lotus Cars",
   description:
     "The event website for the European kick-off of the Lotus Limitless Tour in Monaco: from the invitation and RSVP to the hotel, the route and the countdown.",
   path: "/lotuscars",
-});
+};
+
+export const metadata: Metadata = pageMetadata(PAGE);
 
 const NAV_HREFS = {
   "latest-work": "/latest-work",
@@ -33,6 +36,7 @@ const NAV_HREFS = {
 export default function LotusCars() {
   return (
     <ScrollReveal className={styles.page}>
+      <CaseJsonLd {...PAGE} />
       <Navigation hrefs={NAV_HREFS} />
 
       <div className={`grid-container ${styles.hero}`}>

@@ -29,7 +29,7 @@ export function CaseHero() {
       <div className={styles.media}>
         <Image
           src="/case-asr/hero-main.webp"
-          alt="Het herontworpen aanvraagproces voor een verzekering"
+          alt="The redesigned application process for an insurance"
           width={924}
           height={724}
           sizes="(min-width: 1800px) 600px, (min-width: 1440px) 460px, 400px"
@@ -38,7 +38,7 @@ export function CaseHero() {
         />
         <Image
           src="/case-asr/hero-secondary.webp"
-          alt="Detail van het herontworpen aanvraagproces"
+          alt="Detail of the redesigned application process"
           width={924}
           height={724}
           sizes="(min-width: 1800px) 320px, 240px"
