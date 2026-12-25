@@ -78,13 +78,14 @@ export function Hero() {
       <OrbitMotion>
         <Halo left="8%" top="-30%" width="84%" height="125%" strength={0.42} />
         <div aria-hidden="true" className={styles.vignette} />
+        <div aria-hidden="true" className={styles.room} />
         <div aria-hidden="true" className={styles.glow} />
         <canvas aria-hidden="true" data-smoke="main" className={styles.smoke} />
         <SeatedPortrait photo={false} className={styles.shadows} />
         <div className={styles.space}>
           <div className={styles.ring}>
             <div className={styles.person}>
-              <SeatedPhoto src="/hero/seated-smoke.webp" />
+              <SeatedPhoto src="/hero/seated-soft.webp" />
             </div>
             <canvas aria-hidden="true" data-smoke="veil" className={styles.veil} />
             {ORBIT_ITEMS.map((item) => (

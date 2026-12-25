@@ -6,9 +6,9 @@ import styles from "./SeatedPortrait.module.css";
  * Drawn on a 366 × 480 box. The parent positions it through CSS variables:
  *   --unit       length of one design pixel (sets the size)
  *   --wall-from, --wall-to   fade-in of the wall shadow, in design pixels
- *   --floor-fade   optional: fade-in of the floor shadow, in design pixels
  * With `photo={false}` only the shadow on the floor is drawn, for a scene that
- * places SeatedPhoto itself and has no wall.
+ * places SeatedPhoto itself. There the light comes from behind, so the shadow
+ * falls towards the viewer.
  */
 export function SeatedPortrait({ className, photo = true }: { className?: string; photo?: boolean }) {
   const shadow = (name: string) => (
@@ -25,9 +25,13 @@ export function SeatedPortrait({ className, photo = true }: { className?: string
           </div>
         </>
       )}
-      <div aria-hidden="true" className={styles.floor}>
-        {shadow(styles.floorShadow)}
-      </div>
+      {photo ? (
+        <div aria-hidden="true" className={styles.floor}>
+          {shadow(styles.floorShadow)}
+        </div>
+      ) : (
+        <div aria-hidden="true" className={styles.frontShadow} />
+      )}
       <i aria-hidden="true" className={`${styles.contact} ${styles.contact1}`} />
       <i aria-hidden="true" className={`${styles.contact} ${styles.contact2}`} />
       <i aria-hidden="true" className={`${styles.contact} ${styles.contact3}`} />

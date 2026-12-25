@@ -30,7 +30,8 @@ vec3 E(vec2 q){return texture(shape,vec2((q.x+720.)/1440.,(q.y+162.)/862.)).rgb;
 float sat(float x){return clamp(x,0.,1.);}
 void main(){
  float d=0.,l=0.;vec2 light=vec2(18.,190.);
- // Four layers rise behind him, the fifth lies on the floor.
+ // Four layers rise behind him, against the wall: they stop at the horizon,
+ // y 356. The fifth lies on the floor.
  for(int s=0;s<5;s++){
   bool ground=s==4;float z=float(s);vec2 stretch=ground?vec2(.40,1.2):vec2(.92+.1*z);
   vec2 q=p/150.*stretch+z*vec2(17.3,9.1),q0=q;
@@ -40,10 +41,10 @@ void main(){
   float r=cloud(m,6),far=cloud(m+normalize(light-p)*.16,4);
   float v;
   if(ground){vec2 k=(e-vec2(0.,478.))/vec2(520.,100.);v=max(0.,1.-dot(k,k))*.95;}
-  else{vec3 w=E(e+vec2(0.,26.));v=w.r*.10+w.g*.42+w.b*1.12;}
+  else{vec3 w=E(e+vec2(0.,26.));v=(w.r*.10+w.g*.42+w.b*1.12)*smoothstep(392.,318.,p.y+10.*r);}
   float x=smoothstep(.34,1.16,v+r*(ground?1.2:1.9))*smoothstep(.03,.24,v);
   float lit=sat(.50+(r-far)*2.5+r*.5);
-  float weight=ground?.50:.42;d+=x*weight;l+=x*lit*weight;
+  float weight=ground?.30:.42;d+=x*weight;l+=x*lit*weight;
  }
  l/=max(d,.001);
  float top=smoothstep(-96.,46.,p.y+22.*sin(p.x*.013+t*.2)),edge=smoothstep(612.,528.,p.y)*smoothstep(X,X-150.,abs(p.x));

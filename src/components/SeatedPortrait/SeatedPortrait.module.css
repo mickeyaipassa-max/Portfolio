@@ -83,8 +83,8 @@
   width: calc(800 * var(--unit));
   height: calc(200 * var(--unit));
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--floor-fade, 9) * var(--unit)));
-  mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--floor-fade, 9) * var(--unit)));
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 calc(9 * var(--unit)));
+  mask-image: linear-gradient(180deg, transparent 0, #000 calc(9 * var(--unit)));
 }
 
 .floorShadow {
@@ -94,6 +94,26 @@
   filter: brightness(0) blur(calc(7 * var(--unit)));
   transform: translate(calc(26 * var(--unit)), calc(4 * var(--unit))) skewX(-58deg) scale(-1, 0.3);
   transform-origin: 50% 88%;
+}
+
+/* Light from behind: from the shoes and chair legs the shadow comes forward,
+   gets wider and fades. */
+.frontShadow {
+  position: absolute;
+  left: calc(-140 * var(--unit));
+  top: calc(310 * var(--unit));
+  width: calc(660 * var(--unit));
+  height: calc(250 * var(--unit));
+  opacity: 0.82;
+  filter: blur(calc(9 * var(--unit)));
+}
+
+.frontShadow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#05040a 30%, rgba(5, 4, 10, 0.6) 62%, rgba(5, 4, 10, 0) 96%);
+  clip-path: polygon(29% 31%, 43% 29%, 42% 50%, 51% 24%, 68% 9%, 72% 10%, 90% 100%, 8% 100%);
 }
 
 /* Where the shoes and chair legs touch the floor. */
