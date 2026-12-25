@@ -1,8 +1,8 @@
 /*
  * The quote on top, and below it Mickey with the work circling around him in
- * real 3D: cards pass behind him, through the smoke, and in front of him, in
- * full colour. He sits in a room: a lit wall, a dark floor and the horizon in
- * between. Everything in the scene is placed in one unit: --u is one design
+ * real 3D: cards pass behind him, in the light on the wall, and in front of him,
+ * in full colour. He sits in a room: a lit wall with his name pressed into it, a
+ * dark floor and the horizon in between. Everything in the scene is placed in one unit: --u is one design
  * pixel of the board. The numbers without a unit below are design pixels,
  * multiplied by --u where used.
  */
@@ -71,12 +71,14 @@
   --low-time: 34s;
 
   --unit: calc(var(--portrait) * var(--u));
-  /* One design pixel of the smoke, which is drawn around the desktop photo. */
+  /* One design pixel of the room, which is drawn around the desktop photo. */
   --k: calc(var(--portrait) / 1.18 * var(--u));
-  --smoke-w: min(1440 * var(--k), 100cqw);
-  /* Where the wall meets the floor: just behind the back legs of the chair. The
-     smoke in smoke.ts stops rising at the same height. */
+  /* Where the wall meets the floor: just behind the back legs of the chair. */
   --horizon: calc(356 * var(--k));
+  /* The name in the wall: its width, and how far the first name is
+     lifted: here to just under the skills, so it stays readable around Mickey. */
+  --name-w: calc(358 * var(--u));
+  --lift-first: calc(101 * var(--u) + 26px);
   position: relative;
   isolation: isolate;
   height: calc(410 * var(--u));
@@ -166,6 +168,25 @@
   mask-image: var(--edge);
 }
 
+/* The last name stands on the horizon, the first name above it. One unit of the
+   drawing is --letter. */
+.name {
+  --letter: calc(var(--name-w) / 358.26);
+  position: absolute;
+  left: calc(50% - var(--name-w) / 2);
+  width: var(--name-w);
+  height: auto;
+  pointer-events: none;
+}
+
+.firstName {
+  top: calc(var(--horizon) - 139.7 * var(--letter) - var(--lift-first));
+}
+
+.lastName {
+  top: calc(var(--horizon) - 28.3 * var(--letter));
+}
+
 .glow {
   position: absolute;
   left: calc(50% - 450 * var(--k));
@@ -182,36 +203,6 @@
   -webkit-mask-image: linear-gradient(#000 60%, transparent 71%);
   mask-image: linear-gradient(#000 60%, transparent 71%);
   pointer-events: none;
-}
-
-.smoke,
-.veil {
-  position: absolute;
-  width: var(--smoke-w);
-  height: calc(862 * var(--k));
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 1.2s ease-in-out;
-}
-
-.smoke {
-  left: calc(50% - var(--smoke-w) / 2);
-  top: calc(-162 * var(--k));
-}
-
-.smoke[data-ready] {
-  opacity: 1;
-}
-
-/* The same smoke right behind Mickey: work that passes behind him is in it. */
-.veil {
-  left: calc(var(--smoke-w) / -2);
-  top: calc(-1 * var(--middle-y) * var(--u) - 162 * var(--k));
-  transform: translateZ(-1px);
-}
-
-.veil[data-ready] {
-  opacity: 0.62;
 }
 
 .space {
@@ -243,9 +234,9 @@
   --angle: calc(var(--orbit-angle) + var(--narrow-angle));
   /* 1 in front of Mickey, -1 behind him. */
   --near: cos(var(--angle));
-  /* 1 deep in the smoke behind Mickey, 0 everywhere else. */
-  --in-smoke: clamp(0, (-1 * var(--near) - 0.66) / 0.26, 1);
-  --light: calc(1 - var(--in-smoke) * 0.34);
+  /* 1 right behind Mickey, 0 everywhere else. */
+  --behind: clamp(0, (-1 * var(--near) - 0.66) / 0.26, 1);
+  --light: calc(1 - var(--behind) * 0.34);
   --card-w: calc(var(--w) * var(--card-scale) * var(--u));
   --card-h: calc(var(--h) * var(--card-scale) * var(--u));
   position: absolute;
@@ -300,10 +291,10 @@
     inset 0 0 22px rgba(170, 160, 255, 0.22),
     0 0 26px rgba(124, 98, 255, 0.26),
     0 22px 34px -14px rgba(0, 0, 0, 0.6);
-  filter: brightness(var(--light)) saturate(calc(1 + var(--in-smoke) * 0.1));
+  filter: brightness(var(--light)) saturate(calc(1 + var(--behind) * 0.1));
 }
 
-/* The colour of the smoke over a card behind Mickey. */
+/* The colour of the light over a card behind Mickey. */
 .glass::before {
   content: "";
   position: absolute;
@@ -311,7 +302,7 @@
   z-index: 1;
   background: linear-gradient(180deg, rgba(146, 112, 255, 0.4), rgba(84, 50, 205, 0.46));
   border-radius: inherit;
-  opacity: var(--in-smoke);
+  opacity: var(--behind);
 }
 
 .glass::after {
@@ -356,7 +347,7 @@
   width: var(--image);
   max-width: none;
   height: auto;
-  filter: brightness(var(--light)) saturate(calc(1 - var(--in-smoke) * 0.2))
+  filter: brightness(var(--light)) saturate(calc(1 - var(--behind) * 0.2))
     drop-shadow(0 14px 14px rgba(0, 0, 0, 0.45));
   transform: var(--lift);
 }
@@ -440,6 +431,8 @@
     --high-time: 30s;
     --middle-time: 34s;
     --low-time: 38s;
+    --name-w: calc(1172 * var(--u));
+    --lift-first: 0px;
     height: calc(640 * var(--u));
     margin-top: 44px;
   }
