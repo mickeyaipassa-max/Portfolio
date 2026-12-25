@@ -54,7 +54,7 @@ export const ORBIT_ITEMS: OrbitItem[] = [
   },
   {
     label: "a.s.r.: AI chat that helps you choose your car insurance",
-    href: "/caseasr",
+    href: "/contextual-help",
     src: "/hero/ai-chat.webp",
     width: 186,
     height: 214,
@@ -72,7 +72,7 @@ export const ORBIT_ITEMS: OrbitItem[] = [
   },
   {
     label: "a.s.r.: sign-up flow for administrators",
-    href: "/caseasr",
+    href: "/acting-for-others",
     src: "/hero/sign-up-flow.webp",
     width: 132,
     height: 248,

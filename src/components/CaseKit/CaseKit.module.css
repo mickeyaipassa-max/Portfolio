@@ -1,0 +1,633 @@
+/* ───────── Page ───────── */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+.hero {
+  margin-top: 34px;
+}
+
+.factsRow {
+  margin-top: 44px;
+}
+
+.heading {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--h2-size);
+  line-height: var(--h2-line);
+  letter-spacing: -0.8px;
+}
+
+.paragraph {
+  margin-top: 16px;
+}
+
+/* ───────── Hero ───────── */
+
+.intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px;
+  align-items: center;
+}
+
+.introEyebrow {
+  margin-bottom: 12px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.introLine {
+  margin-top: 26px;
+  font-size: var(--body-size);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* ───────── Facts ───────── */
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding-right: var(--stack);
+  list-style: none;
+}
+
+.fact {
+  padding: 18px 20px 22px;
+  text-align: center;
+}
+
+.factLabel {
+  font-weight: var(--font-weight-semibold);
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.factValue {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* ───────── The idea ───────── */
+
+.idea {
+  position: relative;
+  isolation: isolate;
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ideaText {
+  margin-top: 14px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 27px;
+  line-height: 1.28;
+  letter-spacing: -0.8px;
+}
+
+.ideaText b {
+  font-weight: inherit;
+  color: var(--color-accent);
+}
+
+/* ───────── Notes ───────── */
+
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 34px;
+  list-style: none;
+}
+
+.notesColumn {
+  margin-top: 28px;
+}
+
+.note {
+  display: flex;
+  gap: 18px;
+}
+
+.noteTile {
+  --tile-size: 44px;
+}
+
+.noteTile > span {
+  border-radius: 14px;
+}
+
+.noteTitle {
+  font-weight: var(--font-weight-semibold);
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.noteText {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* ───────── Cards with an image ───────── */
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  list-style: none;
+}
+
+.imageCard {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.chip {
+  align-self: flex-start;
+  padding: 3px 12px;
+  margin-bottom: 12px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 13px;
+  line-height: 22px;
+  color: var(--color-accent);
+  background: rgba(124, 98, 255, 0.16);
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px rgba(180, 165, 255, 0.4);
+}
+
+.cardTitle {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--card-title-size);
+  line-height: 29px;
+}
+
+.cardText {
+  margin-block: 6px 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* Cards next to each other: the images end on the same line. */
+.cardImage {
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+  border-radius: 14px;
+}
+
+.caption {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  margin-top: 20px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.captionNumber {
+  font-weight: var(--font-weight-bold);
+  font-size: 24px;
+  letter-spacing: -0.5px;
+  color: var(--color-number);
+}
+
+/* ───────── Phones ───────── */
+
+.phone {
+  padding: 5px;
+  background: linear-gradient(135deg, #51545f, #17181d 40%, #3b3d48);
+  border-radius: 25px;
+  box-shadow:
+    0 0 0 1px rgba(200, 195, 255, 0.35),
+    0 0 50px rgba(112, 88, 255, 0.32),
+    0 40px 60px -20px rgba(0, 0, 0, 0.85);
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.mobile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.phones {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.phones .phone {
+  flex: 0 1 164px;
+}
+
+.phones .phone + .phone {
+  margin-top: 30px;
+}
+
+/* ───────── Questions ───────── */
+
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.questions ol {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  counter-reset: question;
+}
+
+.questions li {
+  display: flex;
+  gap: 16px;
+  font-size: var(--body-size);
+  line-height: 26px;
+  color: var(--color-text-secondary);
+  counter-increment: question;
+}
+
+.questions li::before {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+  content: counter(question);
+}
+
+/* ───────── Wider viewports ───────── */
+
+@media (min-width: 600px) {
+  .introEyebrow {
+    font-size: 26px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ideaText {
+    max-width: 520px;
+    margin-inline: auto;
+    font-size: 30px;
+  }
+
+  .imageCard {
+    padding: 22px;
+  }
+
+  .phone {
+    padding: 7px;
+    border-radius: 36px;
+  }
+
+  .phone img {
+    border-radius: 29px;
+  }
+
+  .phones {
+    gap: 32px;
+  }
+
+  .phones .phone {
+    flex-basis: 236px;
+  }
+
+  .phones .phone + .phone {
+    margin-top: 44px;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    margin-top: 56px;
+  }
+
+  .factsRow {
+    margin-top: 56px;
+  }
+
+  .intro {
+    grid-template-columns: 318px minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .introEyebrow {
+    margin-bottom: 14px;
+    font-size: 21px;
+  }
+
+  .facts {
+    gap: var(--card-gap);
+  }
+
+  .fact {
+    padding: 20px 20px 24px;
+    text-align: left;
+  }
+
+  .ideaText {
+    max-width: 680px;
+    font-size: 32px;
+  }
+
+  .notes:not(.notesColumn) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 40px;
+  }
+
+  .notes:not(.notesColumn) .note {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+  }
+
+  .mobile {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 40px;
+  }
+
+  .phones {
+    gap: 24px;
+  }
+
+  .phones .phone {
+    flex-basis: 178px;
+  }
+
+  .phone {
+    padding: 6px;
+    border-radius: 28px;
+  }
+
+  .phone img {
+    border-radius: 22px;
+  }
+
+  .questions {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .factsRow {
+    margin-top: 64px;
+  }
+
+  .intro {
+    grid-template-columns: 384px minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .introEyebrow {
+    font-size: 26px;
+  }
+
+  .introLine {
+    font-size: calc(var(--body-size) + 1px);
+  }
+
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .fact {
+    padding-inline: 18px;
+  }
+
+  .ideaText {
+    max-width: 820px;
+    font-size: 38px;
+  }
+
+  .notes:not(.notesColumn) {
+    gap: 32px;
+  }
+
+  .notes:not(.notesColumn) .note {
+    flex-direction: row;
+  }
+
+  .cardText {
+    font-size: 16px;
+  }
+
+  .pair {
+    gap: 32px;
+  }
+
+  .mobile {
+    grid-template-columns: minmax(0, 1fr) 520px;
+    gap: 50px;
+  }
+
+  .phones {
+    gap: 36px;
+  }
+
+  .phones .phone {
+    flex-basis: 236px;
+  }
+
+  .phone {
+    padding: 7px;
+    border-radius: 36px;
+  }
+
+  .phone img {
+    border-radius: 29px;
+  }
+
+  .questions {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 48px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero {
+    margin-top: 64px;
+  }
+
+  .factsRow {
+    margin-top: 72px;
+  }
+
+  .intro {
+    grid-template-columns: 450px minmax(0, 1fr);
+    gap: 54px;
+  }
+
+  .introEyebrow {
+    font-size: 30px;
+  }
+
+  .facts {
+    gap: 30px;
+  }
+
+  .fact {
+    padding-inline: 20px;
+  }
+
+  .ideaText {
+    max-width: 900px;
+    font-size: 42px;
+  }
+
+  .notes:not(.notesColumn) {
+    gap: 40px;
+    margin-top: 46px;
+  }
+
+  .imageCard {
+    padding: 26px;
+  }
+
+  .caption {
+    font-size: 17px;
+  }
+
+  .pair {
+    gap: 36px;
+  }
+
+  .mobile {
+    grid-template-columns: minmax(0, 1fr) 640px;
+    gap: 60px;
+  }
+
+  .phones {
+    gap: 44px;
+  }
+
+  .phones .phone {
+    flex-basis: 286px;
+  }
+
+  .phones .phone + .phone {
+    margin-top: 56px;
+  }
+
+  .phone {
+    padding: 8px;
+    border-radius: 42px;
+  }
+
+  .phone img {
+    border-radius: 34px;
+  }
+
+  .questions {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 56px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .hero {
+    margin-top: 76px;
+  }
+
+  .factsRow {
+    margin-top: 88px;
+  }
+
+  .intro {
+    grid-template-columns: 600px minmax(0, 1fr);
+    gap: 80px;
+  }
+
+  .introEyebrow {
+    margin-bottom: 18px;
+    font-size: 38px;
+  }
+
+  .introLine {
+    margin-top: 34px;
+    font-size: 21px;
+  }
+
+  .fact {
+    padding: 24px 24px 28px;
+  }
+
+  .factLabel {
+    font-size: 19px;
+  }
+
+  .factValue {
+    font-size: 17px;
+  }
+
+  .idea {
+    max-width: 1100px;
+  }
+
+  .ideaText {
+    max-width: 1100px;
+    font-size: 50px;
+    line-height: 1.24;
+  }
+
+  .noteTitle {
+    font-size: 20px;
+  }
+
+  .noteText {
+    font-size: 17px;
+  }
+
+  .imageCard {
+    padding: 34px;
+  }
+
+  .cardText {
+    font-size: 18px;
+  }
+
+  .pair {
+    gap: 48px;
+  }
+
+  .mobile {
+    grid-template-columns: minmax(0, 1fr) 780px;
+    gap: 100px;
+  }
+
+  .phones .phone {
+    flex-basis: 350px;
+  }
+
+  .questions {
+    grid-template-columns: 380px minmax(0, 1fr);
+  }
+}

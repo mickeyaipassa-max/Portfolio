@@ -1,0 +1,402 @@
+/* ───────── Hero ───────── */
+
+.heroMedia {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 460px;
+  margin: 4px auto 2px;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 34px 34px rgba(4, 5, 10, 0.5));
+  animation: float 7s ease-in-out infinite;
+}
+
+.pause {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+:global([data-motion="pause"]) .heroImage {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global([data-motion="auto"]) .heroImage {
+    animation: none;
+  }
+}
+
+/* ───────── Cards ───────── */
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  padding-right: var(--stack);
+  list-style: none;
+}
+
+.card {
+  padding: 20px;
+}
+
+.quiet > :not([aria-hidden]),
+.quiet > .sketch {
+  opacity: 0.8;
+}
+
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  background: rgba(10, 11, 16, 0.35);
+  border-radius: 14px;
+}
+
+.cardTile {
+  --tile-size: 44px;
+  margin-bottom: 20px;
+}
+
+.cardTile > span {
+  border-radius: 14px;
+}
+
+.cardTitle {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--card-title-size);
+  line-height: 29px;
+}
+
+.cardText {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.suggestion {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 14px;
+  margin-top: 18px;
+  font-weight: var(--font-weight-medium);
+  font-size: 14px;
+  line-height: 20px;
+  color: #16181c;
+  background: #ecf3e4;
+  border-radius: 99px;
+}
+
+.suggestion > :last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.learn {
+  padding-top: 32px;
+  margin-top: 38px;
+  border-top: 1px solid rgba(180, 170, 255, 0.22);
+}
+
+.plates {
+  padding-right: var(--stack);
+}
+
+/* ───────── In the page ───────── */
+
+.funnel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1.5px rgba(180, 170, 255, 0.55),
+    0 0 60px rgba(112, 88, 255, 0.4),
+    0 40px 70px -24px rgba(0, 0, 0, 0.85);
+}
+
+.funnel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Positions on the picture of the page. */
+.funnelMark {
+  position: absolute;
+  top: 54.25%;
+  left: 30.1%;
+  width: 20.2%;
+  height: 4.7%;
+  border-radius: 99px;
+  box-shadow:
+    0 0 0 2px #7a5cff,
+    0 0 18px 4px rgba(124, 92, 255, 0.6);
+}
+
+.funnel .funnelChat {
+  position: absolute;
+  top: 13.9%;
+  left: 54.75%;
+  width: 39.85%;
+  border-radius: 4px;
+  box-shadow: 0 14px 40px rgba(20, 16, 50, 0.4);
+}
+
+/* ───────── The chat itself ───────── */
+
+.anatomy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px;
+  align-items: center;
+}
+
+.chat {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.chat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1.5px rgba(190, 176, 255, 0.85),
+    0 0 46px rgba(124, 98, 255, 0.5),
+    0 40px 70px -16px rgba(0, 0, 0, 0.85);
+}
+
+.marker {
+  --marker: 28px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--marker);
+  height: var(--marker);
+  font-weight: var(--font-weight-bold);
+  font-size: 13px;
+  color: #fff;
+  background: var(--glass-fill-primary);
+  border-radius: 99px;
+  box-shadow:
+    0 0 0 2px #e4dcff,
+    0 0 20px rgba(112, 92, 255, 0.8);
+}
+
+.chat .marker {
+  position: absolute;
+  left: -14px;
+}
+
+.chat .marker1 {
+  top: 5%;
+}
+
+.chat .marker2 {
+  top: 18.5%;
+}
+
+.chat .marker3 {
+  top: 36%;
+  right: -14px;
+  left: auto;
+}
+
+.chat .marker4 {
+  top: 89%;
+}
+
+.heading {
+  margin-top: 24px;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--h2-size);
+  line-height: var(--h2-line);
+  letter-spacing: -0.8px;
+}
+
+.parts {
+  display: grid;
+  gap: 22px;
+  margin-top: 26px;
+  list-style: none;
+}
+
+.parts li {
+  display: flex;
+  gap: 18px;
+}
+
+.parts .cardText {
+  margin-top: 4px;
+}
+
+/* ───────── Wider viewports ───────── */
+
+@media (min-width: 600px) {
+  .funnelMark {
+    box-shadow:
+      0 0 0 2.5px #7a5cff,
+      0 0 18px 4px rgba(124, 92, 255, 0.6);
+  }
+}
+
+@media (min-width: 900px) {
+  .heroMedia {
+    max-width: none;
+    margin: -10px 0 0;
+  }
+
+  .secondLine {
+    display: block;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .funnel .funnelChat {
+    border-radius: 6px;
+  }
+
+  .anatomy {
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .marker {
+    --marker: 32px;
+    font-size: 15px;
+  }
+
+  .chat .marker {
+    left: -16px;
+  }
+
+  .chat .marker3 {
+    right: -16px;
+    left: auto;
+  }
+}
+
+@media (min-width: 1200px) {
+  .heroMedia {
+    max-width: 540px;
+    margin: -16px 0 0 auto;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .cards {
+    gap: 30px;
+  }
+
+  .cardText {
+    font-size: 16px;
+  }
+
+  .funnel {
+    border-radius: 18px;
+  }
+
+  .anatomy {
+    grid-template-columns: 370px minmax(0, 1fr);
+    gap: 64px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .heroMedia {
+    width: 616px;
+    max-width: none;
+    margin: -22px -8px 0 auto;
+  }
+
+  .card {
+    padding: 28px;
+  }
+
+  .cards {
+    gap: 34px;
+  }
+
+  .funnel {
+    border-radius: 20px;
+  }
+
+  .funnel .funnelChat {
+    border-radius: 8px;
+  }
+
+  .learn {
+    padding-top: 44px;
+    margin-top: 56px;
+  }
+
+  .anatomy {
+    grid-template-columns: 430px minmax(0, 1fr);
+    gap: 76px;
+  }
+
+  .marker {
+    --marker: 34px;
+  }
+
+  .parts {
+    gap: 26px;
+    margin-top: 32px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .heroMedia {
+    width: 780px;
+  }
+
+  .card {
+    padding: 36px;
+  }
+
+  .cards {
+    gap: 48px;
+  }
+
+  .cardText {
+    font-size: 18px;
+  }
+
+  .suggestion {
+    font-size: 16px;
+  }
+
+  .anatomy {
+    grid-template-columns: 560px minmax(0, 1fr);
+    gap: 110px;
+  }
+
+  .parts {
+    gap: 34px;
+  }
+}

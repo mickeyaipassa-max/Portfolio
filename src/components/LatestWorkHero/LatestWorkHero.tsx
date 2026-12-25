@@ -4,7 +4,12 @@ import { Halo } from "@/components/Glass/Glass";
 import { Accent, Headline } from "@/components/Headline/Headline";
 import { ProductCard } from "@/components/ProductCard/ProductCard";
 import { ProductCardGroup } from "@/components/ProductCardGroup/ProductCardGroup";
-import { AI_PROJECT, PROJECTS } from "@/components/ProductCardGroup/projects";
+import {
+  ADMINISTRATOR_PROJECT,
+  AI_PROJECT,
+  HELP_PROJECT,
+  PROJECTS,
+} from "@/components/ProductCardGroup/projects";
 import styles from "./LatestWorkHero.module.css";
 
 export function LatestWorkHero() {
@@ -41,6 +46,27 @@ export function LatestWorkHero() {
               />
             }
           />
+        </div>
+        <div data-reveal-children className={styles.pair}>
+          {[HELP_PROJECT, ADMINISTRATOR_PROJECT].map((project) => (
+            <ProductCard
+              key={project.href}
+              {...project}
+              fill
+              headingLevel="h2"
+              media={
+                <div className={styles.pairMedia}>
+                  <Image
+                    src={project.mediaSrc}
+                    alt={project.mediaAlt}
+                    fill
+                    sizes="(min-width: 1800px) 740px, (min-width: 1440px) 540px, (min-width: 1200px) 450px, (min-width: 900px) 350px, 90vw"
+                    className={project === HELP_PROJECT ? styles.cutOut : styles.screen}
+                  />
+                </div>
+              }
+            />
+          ))}
         </div>
       </div>
     </div>

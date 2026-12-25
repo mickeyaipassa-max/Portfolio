@@ -56,6 +56,23 @@ export function MotionButton() {
   );
 }
 
+/** The same switch as a small round button, for next to an image. */
+export function MotionIconButton({ className }: { className?: string }) {
+  const { playing, toggle } = useContext(MotionContext);
+  return (
+    <button
+      type="button"
+      className={`${styles.iconButton}${className ? ` ${className}` : ""}`}
+      aria-label={playing ? "Pause animation" : "Play animation"}
+      onClick={toggle}
+    >
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+        <path d={playing ? "M3 2h3.5v12H3zM9.5 2H13v12H9.5z" : "M4 2l10 6-10 6z"} />
+      </svg>
+    </button>
+  );
+}
+
 function Video({
   name,
   width,

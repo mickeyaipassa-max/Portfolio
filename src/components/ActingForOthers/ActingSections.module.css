@@ -1,0 +1,418 @@
+/* ───────── Hero ───────── */
+
+.heroMedia {
+  position: relative;
+  isolation: isolate;
+  /* Room for the pause button below the screens. */
+  margin-bottom: 30px;
+}
+
+.screens {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1080 / 640;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1.5px rgba(180, 170, 255, 0.55),
+    0 0 60px rgba(112, 88, 255, 0.4),
+    0 40px 70px -24px rgba(0, 0, 0, 0.85);
+}
+
+.screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Written out: the build turns a shorthand without a name into "none". */
+  animation-duration: 14s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.screens img + img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* Every next screen fades in over the ones before it. */
+.screens img:nth-child(2) {
+  animation-name: second;
+}
+
+.screens img:nth-child(3) {
+  animation-name: third;
+}
+
+.screens img:nth-child(4) {
+  animation-name: fourth;
+}
+
+.screens img:nth-child(5) {
+  animation-name: fifth;
+}
+
+@keyframes second {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  20%,
+  95% {
+    opacity: 1;
+  }
+}
+
+@keyframes third {
+  0%,
+  34% {
+    opacity: 0;
+  }
+  38%,
+  95% {
+    opacity: 1;
+  }
+}
+
+@keyframes fourth {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  56%,
+  95% {
+    opacity: 1;
+  }
+}
+
+@keyframes fifth {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  74%,
+  95% {
+    opacity: 1;
+  }
+}
+
+/* Paused: it stays on the screen it was showing. */
+:global([data-motion="pause"]) .screens img {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global([data-motion="auto"]) .screens img {
+    animation: none;
+  }
+}
+
+.heroPhone {
+  display: none;
+}
+
+.pause {
+  position: absolute;
+  bottom: -56px;
+  left: 0;
+}
+
+/* ───────── Shared ───────── */
+
+.plates {
+  padding-right: var(--stack);
+}
+
+.deepPlates {
+  padding-right: calc(2 * var(--stack));
+}
+
+.sheet {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1.5px rgba(180, 170, 255, 0.55),
+    0 0 40px rgba(112, 88, 255, 0.3),
+    0 30px 50px -20px rgba(0, 0, 0, 0.8);
+}
+
+.heading {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--h2-size);
+  line-height: var(--h2-line);
+  letter-spacing: -0.8px;
+}
+
+/* ───────── Four steps ───────── */
+
+/* On small screens the steps scroll sideways, up to the edge of the panel. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 248px);
+  gap: 20px;
+  padding: 4px 24px 24px 16px;
+  margin-inline: -16px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 20px;
+}
+
+.stepNumber {
+  font-weight: var(--font-weight-bold);
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: -0.5px;
+  color: var(--color-number);
+}
+
+.stepTitle {
+  margin-top: 6px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.stepText {
+  margin-block: 2px 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.stepScreen {
+  height: 310px;
+  margin: auto -4px 0;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.stepScreen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ───────── Before and after sending ───────── */
+
+.certainty {
+  align-items: start;
+}
+
+/* ───────── More than a form ───────── */
+
+.more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.more p {
+  margin-top: 16px;
+}
+
+/* The explanation lies over the lower right corner of the page. */
+.stack {
+  position: relative;
+  padding-bottom: 96px;
+}
+
+.stack .onTop {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 72%;
+}
+
+.learn {
+  padding: 28px 18px 34px;
+}
+
+/* ───────── Wider viewports ───────── */
+
+@media (min-width: 600px) {
+  .screens {
+    border-radius: 18px;
+  }
+
+  .steps {
+    padding-left: 24px;
+    margin-inline: -24px;
+  }
+
+  .stack {
+    padding-bottom: 140px;
+  }
+
+  .learn {
+    padding: 34px 28px 40px;
+  }
+}
+
+@media (min-width: 900px) {
+  .heroPhone {
+    position: absolute;
+    right: -16px;
+    bottom: -40px;
+    display: block;
+    width: 104px;
+    padding: 4px;
+    border-radius: 19px;
+  }
+
+  .heroPhone img {
+    border-radius: 15px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    padding: 0 var(--stack) 0 0;
+    margin-inline: 0;
+    overflow: visible;
+  }
+
+  .stack {
+    padding-bottom: 100px;
+  }
+
+  .more {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .learn {
+    padding: 40px 36px 46px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .heroPhone {
+    right: -22px;
+    bottom: -46px;
+    width: 130px;
+    padding: 5px;
+    border-radius: 23px;
+  }
+
+  .heroPhone img {
+    border-radius: 18px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .step {
+    padding: 16px 16px 18px;
+  }
+
+  .stepScreen {
+    height: 280px;
+  }
+
+  .more {
+    grid-template-columns: 370px minmax(0, 1fr);
+    gap: 60px;
+  }
+
+  .stack {
+    padding-bottom: 124px;
+  }
+
+  .stack .onTop {
+    right: -14px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .screens {
+    border-radius: 20px;
+  }
+
+  .heroPhone {
+    right: -26px;
+    bottom: -54px;
+    width: 156px;
+    border-radius: 27px;
+  }
+
+  .heroPhone img {
+    border-radius: 22px;
+  }
+
+  .steps {
+    gap: 26px;
+  }
+
+  .step {
+    padding: 18px 18px 20px;
+  }
+
+  .stepScreen {
+    height: 300px;
+  }
+
+  .more {
+    grid-template-columns: 430px minmax(0, 1fr);
+    gap: 70px;
+  }
+
+  .stack {
+    padding-bottom: 150px;
+  }
+
+  .learn {
+    padding: 56px 54px 62px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .heroPhone {
+    width: 200px;
+    border-radius: 34px;
+  }
+
+  .heroPhone img {
+    border-radius: 29px;
+  }
+
+  .steps {
+    gap: 40px;
+  }
+
+  .step {
+    padding: 26px 26px 28px;
+  }
+
+  .stepTitle {
+    font-size: 21px;
+    line-height: 30px;
+  }
+
+  .stepText {
+    font-size: 17px;
+  }
+
+  .stepScreen {
+    height: 400px;
+  }
+
+  .more {
+    grid-template-columns: 560px minmax(0, 1fr);
+    gap: 110px;
+  }
+
+  .stack {
+    padding-bottom: 210px;
+  }
+}

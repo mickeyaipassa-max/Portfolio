@@ -40,3 +40,22 @@ export const AI_PROJECT: Project = {
   mediaSrc: "/ai-workflow/sketch-to-component.webp",
   mediaAlt: "A paper sketch of a form that turns into a real interface component",
 };
+
+// Two more a.s.r. cases, next to each other at the end of Latest work.
+export const HELP_PROJECT: Project = {
+  client: "a.s.r. Nederland",
+  title: "AI chat as contextual help",
+  discipline: "Ux, Ui & Conversation Design",
+  href: "/contextual-help",
+  mediaSrc: "/contextual-help/hero.webp",
+  mediaAlt: "The question “Hulp nodig met kiezen?” (need help choosing?) as a 3D tag on top of the AI chat it opens",
+};
+
+export const ADMINISTRATOR_PROJECT: Project = {
+  client: "a.s.r. Nederland",
+  title: "Sign-up flow for administrators",
+  discipline: "Ux, Ui & Form Design",
+  href: "/acting-for-others",
+  mediaSrc: "/acting-for-others/hero-1.webp",
+  mediaAlt: "The first step of the sign-up form for administrators",
+};
