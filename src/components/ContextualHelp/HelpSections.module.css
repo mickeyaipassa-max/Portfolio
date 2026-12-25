@@ -263,7 +263,7 @@
 @media (min-width: 900px) {
   .heroMedia {
     max-width: none;
-    margin: -10px 0 0;
+    margin: 0;
   }
 
   .secondLine {
@@ -302,7 +302,7 @@
 @media (min-width: 1200px) {
   .heroMedia {
     max-width: 540px;
-    margin: -16px 0 0 auto;
+    margin: 0 0 0 auto;
   }
 
   .card {
@@ -331,7 +331,7 @@
   .heroMedia {
     width: 616px;
     max-width: none;
-    margin: -22px -8px 0 auto;
+    margin: 0 -8px 0 auto;
   }
 
   .card {
