@@ -105,6 +105,9 @@
 /* The wall and the floor. Both fade into the page above and below the scene. */
 .room {
   --above: 300px;
+  /* From the sides inwards, for tension. */
+  --dark: rgba(9, 7, 17, 0.86), rgba(9, 7, 17, 0.74) 9%, rgba(9, 7, 17, 0.42) 21%,
+    rgba(9, 7, 17, 0.14) 32%, rgba(9, 7, 17, 0) 41%;
   --line: calc(var(--above) + var(--horizon));
   --fade: linear-gradient(
     transparent,
@@ -126,11 +129,15 @@
   right: 0;
 }
 
-/* The wall: lit from behind Mickey, and brightest at the floor. */
+/* The wall: lit from behind Mickey, brightest at the floor, and dark at both
+   sides. */
 .room::before {
   top: 0;
-  height: calc(var(--line) + 1px);
+  /* On behind the soft edge of the floor. */
+  height: calc(var(--line) + 5 * var(--k));
   background:
+    linear-gradient(90deg, var(--dark)),
+    linear-gradient(270deg, var(--dark)),
     linear-gradient(transparent calc(100% - 130 * var(--k)), rgba(190, 174, 255, 0.16)),
     radial-gradient(
       calc(860 * var(--k)) calc(600 * var(--k)) at 50% 82%,
@@ -146,6 +153,8 @@
   top: var(--line);
   bottom: 0;
   background:
+    linear-gradient(90deg, var(--dark)),
+    linear-gradient(270deg, var(--dark)),
     radial-gradient(
       calc(680 * var(--k)) calc(170 * var(--k)) at 50% calc(110 * var(--k)),
       rgba(168, 146, 250, 0.56),
