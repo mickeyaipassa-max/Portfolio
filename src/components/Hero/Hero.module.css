@@ -1,54 +1,43 @@
 /*
- * The portrait in the middle, with the quote card in front of it: below on
- * small viewports, on the left from 1200px. Everything is placed in one unit:
- * --u is one design pixel. It is exactly 1px at the width of the board and
- * grows and shrinks with the viewport in between.
+ * The quote on top, and below it Mickey with the work circling around him in
+ * real 3D: cards pass behind him and in front of him. Everything in the scene
+ * is placed in one unit: --u is one design pixel of the board. The numbers
+ * without a unit below are design pixels, multiplied by --u where used.
  */
 
+@property --orbit-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 .hero {
+  width: 100%;
+  margin-top: 26px;
   container-type: inline-size;
-  margin-top: 40px;
 }
 
-.stage {
-  --u: calc(100cqw / 342);
+.intro {
   position: relative;
-  isolation: isolate;
-  height: calc(468 * var(--u));
-}
-
-.person {
-  --unit: calc(0.7 * var(--u));
-  --wall-from: -2;
-  --wall-to: -1;
-  top: calc(-14 * var(--u));
-  left: calc(43 * var(--u));
-}
-
-.cardPlace {
-  position: absolute;
-  top: calc(304 * var(--u));
-  left: calc(6 * var(--u));
   z-index: 1;
-  width: calc(330 * var(--u));
-}
-
-.card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 18px 21px;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
 }
 
 .tagline {
+  max-width: 330px;
   font-weight: var(--font-weight-medium);
-  font-size: 17px;
-  line-height: 24px;
+  font-size: 18px;
+  line-height: 26px;
 }
 
 .skills {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
   list-style: none;
 }
@@ -59,45 +48,317 @@
   font-size: 11px;
 }
 
-/* The tags need a second line here, so the card is taller than on the board. */
-@media (max-width: 374.98px) {
-  .stage {
-    height: calc(304 * var(--u) + 206px);
+.stage {
+  --u: calc(100cqw / 390);
+  /* The portrait, and the middle of the ring measured from its top. */
+  --portrait: 0.8;
+  --middle-y: 210;
+  /* The orbit: half its width, half its depth, and how far it tilts down. */
+  --rx: 205;
+  --rz: 190;
+  --tilt: 40;
+  --card-scale: 0.58;
+  --card-radius: 15;
+  --perspective: 1000;
+  /* Three orbits: height, and the time of one lap. */
+  --high: -62;
+  --middle: 0;
+  --low: 56;
+  --high-time: 26s;
+  --middle-time: 30s;
+  --low-time: 34s;
+
+  --unit: calc(var(--portrait) * var(--u));
+  position: relative;
+  isolation: isolate;
+  height: calc(410 * var(--u));
+  margin-top: 40px;
+}
+
+.shadows {
+  left: calc(50% - 183 * var(--unit));
+  top: 0;
+}
+
+.space {
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--perspective) * var(--u));
+  perspective-origin: 50% calc((var(--middle-y) - 30) * var(--u));
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--middle-y) * var(--u));
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.person {
+  position: absolute;
+  left: calc(-183 * var(--unit));
+  top: calc(-1 * var(--middle-y) * var(--u));
+  pointer-events: none;
+}
+
+.item {
+  --base: var(--narrow-base);
+  --angle: calc(var(--orbit-angle) + var(--narrow-angle));
+  /* 1 in front of Mickey, -1 behind him. */
+  --near: cos(var(--angle));
+  --card-w: calc(var(--w) * var(--card-scale) * var(--u));
+  --card-h: calc(var(--h) * var(--card-scale) * var(--u));
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin: calc(var(--card-h) / -2) 0 0 calc(var(--card-w) / -2);
+  transform-style: preserve-3d;
+  transform: translate3d(
+      calc(sin(var(--angle)) * var(--rx) * var(--u)),
+      calc((var(--base) + var(--near) * var(--tilt)) * var(--u)),
+      calc(var(--near) * var(--rz) * var(--u))
+    )
+    rotateY(calc(sin(2 * var(--angle)) * 48deg));
+  animation: orbit var(--narrow-time) linear infinite;
+}
+
+.item:focus-visible {
+  border-radius: calc(var(--card-radius) * var(--u));
+}
+
+.wideOnly {
+  display: none;
+}
+
+/* Without trigonometry every card would sit on top of Mickey. */
+@supports not (transform: translateX(calc(sin(1deg) * 1px))) {
+  .item {
+    visibility: hidden;
   }
+}
+
+@keyframes orbit {
+  from {
+    --orbit-angle: 360deg;
+  }
+  to {
+    --orbit-angle: 0deg;
+  }
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  padding: calc(8 * max(var(--card-scale), 0.7) * var(--u));
+  background: linear-gradient(
+    135deg,
+    rgba(150, 178, 230, 0.26),
+    rgba(70, 76, 110, 0.2) 42%,
+    rgba(150, 110, 240, 0.26)
+  );
+  border-radius: calc(var(--card-radius) * var(--u));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 22px rgba(170, 160, 255, 0.22),
+    0 0 26px rgba(124, 98, 255, 0.26),
+    0 22px 34px -14px rgba(0, 0, 0, 0.6);
+  filter: brightness(calc(0.84 + var(--near) * 0.16));
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  background: linear-gradient(120deg, #d9e6ff, rgba(150, 130, 255, 0.5) 45%, #b98bff);
+  border-radius: inherit;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--card-radius) * 0.65 * var(--u));
+}
+
+.screen img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* Floats a little off the glass, towards the viewer on both sides of the ring. */
+.cutOut {
+  --lift: translateZ(
+    calc(max(var(--near), -1 * var(--near)) * 46 * var(--card-scale) * var(--u))
+  );
+  --image: calc(var(--image-w) * var(--card-scale) * var(--u));
+  position: absolute;
+  left: calc(50% - var(--image) / 2);
+  top: calc(var(--image-y) * var(--card-scale) * var(--u));
+  width: var(--image);
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.45));
+  transform: var(--lift);
+  translate: 0 0;
+  transition: translate 0.5s ease-in-out;
+}
+
+.item:hover .cutOut {
+  translate: 0 -8px;
+}
+
+/* A flat disc laid down on the orbit, cut in two so Mickey sits in between. */
+.trail {
+  --r: calc(var(--rx) * var(--u));
+  position: absolute;
+  left: calc(-1 * var(--r));
+  width: calc(2 * var(--r));
+  height: var(--r);
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateY(calc(var(--trail-base) * var(--u)))
+    rotateX(atan2(var(--rz), var(--tilt))) scaleY(calc(hypot(var(--rz), var(--tilt)) / var(--rx)));
+}
+
+.trail i {
+  position: absolute;
+  left: 0;
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r));
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(closest-side, transparent 90%, #000 95%, transparent 99.6%);
+  mask: radial-gradient(closest-side, transparent 90%, #000 95%, transparent 99.6%);
+  animation: trail var(--trail-time) linear infinite;
+}
+
+.back {
+  top: calc(-1 * var(--r));
+  opacity: 0.55;
+  transform-origin: 50% 100%;
+}
+
+.front {
+  top: 0;
+  transform-origin: 50% 0;
+}
+
+.front i {
+  top: calc(-1 * var(--r));
+}
+
+.back i {
+  top: 0;
+}
+
+.blue {
+  --trail-base: var(--middle);
+  --trail-time: calc(var(--middle-time) / 2);
+}
+
+.blue i {
+  background: conic-gradient(
+    rgba(150, 190, 255, 0.95),
+    rgba(130, 110, 255, 0.45) 40deg,
+    transparent 110deg,
+    transparent 180deg,
+    rgba(185, 166, 255, 0.9),
+    rgba(120, 100, 255, 0.3) 215deg,
+    transparent 280deg
+  );
+}
+
+.warm {
+  --trail-base: var(--low);
+  --trail-time: calc(var(--low-time) / 2);
+}
+
+.warm i {
+  background: conic-gradient(
+    from 80deg,
+    rgba(255, 206, 170, 0.85),
+    rgba(230, 150, 238, 0.45) 45deg,
+    transparent 120deg,
+    transparent 200deg,
+    rgba(150, 190, 255, 0.85),
+    rgba(130, 110, 255, 0.3) 235deg,
+    transparent 300deg
+  );
+}
+
+@keyframes trail {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Standing still: paused, off screen, or while pointing at a card. */
+.stage[data-orbit="pause"] :is(.item, .trail i),
+.stage[data-off-screen] :is(.item, .trail i),
+.ring:has(.item:focus-visible) :is(.item, .trail i) {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .ring:has(.item:hover) :is(.item, .trail i) {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage:not([data-orbit="play"]) :is(.item, .trail i) {
+    animation-play-state: paused;
+  }
+
+  .cutOut {
+    transition: none;
+  }
+}
+
+.pause {
+  position: absolute;
+  right: var(--grid-margin);
+  bottom: calc(-1 * 24px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text-primary);
+  background: rgba(44, 46, 53, 0.7);
+  border: 1px solid rgba(174, 160, 255, 0.55);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pause:hover {
+  background: rgba(134, 98, 255, 0.28);
 }
 
 @media (min-width: 600px) {
   .hero {
-    margin-top: 52px;
-  }
-
-  .stage {
-    --u: calc(100cqw / 536);
-    height: calc(598 * var(--u));
-  }
-
-  .person {
-    --unit: calc(0.92 * var(--u));
-    --wall-from: -2;
-    --wall-to: -1;
-    top: calc(-20 * var(--u));
-    left: calc(100 * var(--u));
-  }
-
-  .cardPlace {
-    left: calc(7 * var(--u));
-    top: calc(412 * var(--u));
-    width: calc(522 * var(--u));
-  }
-
-  .card {
-    gap: 16px;
-    padding: 24px 24px 27px;
+    margin-top: 32px;
   }
 
   .tagline {
-    font-size: 20px;
-    line-height: 28px;
+    max-width: 460px;
+    font-size: 21px;
+    line-height: 30px;
   }
 
   .skills {
@@ -109,134 +370,94 @@
     padding-inline: 16px;
     font-size: 13px;
   }
+
+  .stage {
+    --u: calc(100cqw / 560);
+  }
 }
 
 @media (min-width: 900px) {
   .hero {
-    margin-top: 32px;
+    margin-top: 36px;
   }
 
-  .stage {
-    --u: calc(100cqw / 772);
-    height: calc(664 * var(--u));
-  }
-
-  .person {
-    --unit: calc(1.06 * var(--u));
-    --wall-from: -2;
-    --wall-to: -1;
-    top: calc(-6 * var(--u));
-    left: calc(192 * var(--u));
-  }
-
-  .cardPlace {
-    top: calc(488 * var(--u));
-    left: calc(106 * var(--u));
-    width: calc(560 * var(--u));
-  }
-
-  .card {
+  .intro {
     gap: 18px;
-    padding: 26px 26px 29px;
+  }
+
+  .tagline {
+    max-width: none;
+    font-size: 24px;
+    line-height: 34px;
+  }
+
+  .skills {
+    gap: 10px;
   }
 
   .skills span {
-    padding-inline: 14px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .stage {
+    /* Never taller than what is left of the window under the quote. */
+    --u: clamp(0.68px, (100svh - 300px) / 640, 100cqw / 1320);
+    --portrait: 1.18;
+    --middle-y: 302;
+    --rx: 590;
+    --rz: 430;
+    --tilt: 62;
+    --card-scale: 1;
+    --card-radius: 20;
+    --perspective: 1700;
+    --high: -92;
+    --middle: 4;
+    --low: 92;
+    --high-time: 30s;
+    --middle-time: 34s;
+    --low-time: 38s;
+    height: calc(640 * var(--u));
+    margin-top: 44px;
+  }
+
+  .item {
+    --base: var(--wide-base);
+    --angle: calc(var(--orbit-angle) + var(--wide-angle));
+    animation-duration: var(--wide-time);
+  }
+
+  .wideOnly {
+    display: block;
+  }
+
+  .pause {
+    bottom: 0;
   }
 }
 
 @media (min-width: 1200px) {
   .stage {
-    --u: calc(100cqw / 1000);
-    height: calc(500 * var(--u));
+    --u: clamp(0.68px, (100svh - 300px) / 640, 100cqw / 1440);
   }
 
-  .person {
-    --unit: calc(1.02 * var(--u));
-    top: calc(0 * var(--u));
-    left: calc(313 * var(--u));
-  }
-
-  .cardPlace {
-    top: calc(84 * var(--u));
-    left: 0;
-    width: calc(322 * var(--u));
-  }
-}
-
-@media (min-width: 1440px) {
-  .hero {
-    margin-top: 36px;
-  }
-
-  .stage {
-    --u: calc(100cqw / 1200);
-    height: calc(600 * var(--u));
-  }
-
-  .person {
-    --unit: calc(1.22 * var(--u));
-    top: calc(0 * var(--u));
-    left: calc(377 * var(--u));
-  }
-
-  .cardPlace {
-    top: calc(110 * var(--u));
-    left: 0;
-    width: calc(388 * var(--u));
-  }
-
-  .card {
-    gap: 20px;
-    padding: 30px 30px 33px;
-  }
-
-  .tagline {
-    font-size: 21px;
-    line-height: 30px;
-  }
-
-  .skills span {
-    height: 38px;
-    padding-inline: 16px;
-    font-size: 14px;
+  .pause {
+    right: max(var(--grid-margin), (100% - var(--content-max-width)) / 2);
   }
 }
 
 @media (min-width: 1800px) {
   .hero {
-    margin-top: 60px;
-  }
-
-  .stage {
-    --u: calc(100cqw / 1600);
-    height: calc(800 * var(--u));
-  }
-
-  .person {
-    --unit: calc(1.62 * var(--u));
-    top: calc(0 * var(--u));
-    left: calc(504 * var(--u));
-  }
-
-  .cardPlace {
-    top: calc(150 * var(--u));
-    left: 0;
-    width: calc(520 * var(--u));
-  }
-
-  .card {
-    gap: 26px;
-    padding: 40px 40px 44px;
+    margin-top: 48px;
   }
 
   .tagline {
-    font-size: 26px;
-    line-height: 36px;
+    font-size: 28px;
+    line-height: 40px;
   }
 
-  .skills {
-    gap: 10px;
+  .stage {
+    --u: clamp(0.68px, (100svh - 350px) / 640, 100cqw / 1440);
   }
 
   .skills span {

@@ -6,8 +6,10 @@ import styles from "./SeatedPortrait.module.css";
  * Drawn on a 366 × 480 box. The parent positions it through CSS variables:
  *   --unit       length of one design pixel (sets the size)
  *   --wall-from, --wall-to   fade-in of the wall shadow, in design pixels
+ * With `photo={false}` only the shadows are drawn, for a scene that places
+ * SeatedPhoto itself.
  */
-export function SeatedPortrait({ className }: { className?: string }) {
+export function SeatedPortrait({ className, photo = true }: { className?: string; photo?: boolean }) {
   const shadow = (name: string) => (
     <Image src="/glass/seated.webp" alt="" width={366} height={480} sizes="128px" className={`${styles.shadow} ${name}`} />
   );
@@ -25,15 +27,22 @@ export function SeatedPortrait({ className }: { className?: string }) {
       <i aria-hidden="true" className={`${styles.contact} ${styles.contact2}`} />
       <i aria-hidden="true" className={`${styles.contact} ${styles.contact3}`} />
       <i aria-hidden="true" className={`${styles.contact} ${styles.contact4}`} />
-      <Image
-        src="/glass/seated.webp"
-        alt="Portret van Mickey Aipassa"
-        width={366}
-        height={480}
-        sizes="(min-width: 1800px) 580px, (min-width: 900px) 490px, 380px"
-        className={styles.photo}
-        preload
-      />
+      {photo && <SeatedPhoto />}
     </div>
+  );
+}
+
+/** Only the photo, in the top left corner of its positioned parent. */
+export function SeatedPhoto() {
+  return (
+    <Image
+      src="/glass/seated.webp"
+      alt="Portret van Mickey Aipassa"
+      width={366}
+      height={480}
+      sizes="(min-width: 1800px) 580px, (min-width: 900px) 490px, 380px"
+      className={styles.photo}
+      preload
+    />
   );
 }
