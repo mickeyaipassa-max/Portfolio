@@ -1,5 +1,6 @@
 /*
- * Name, quote card and portrait overlap, so everything is placed in one unit:
+ * The portrait in the middle, with the quote card in front of it: below on
+ * small viewports, on the left from 1200px. Everything is placed in one unit:
  * --u is one design pixel. It is exactly 1px at the width of the board and
  * grows and shrinks with the viewport in between.
  */
@@ -13,33 +14,21 @@
   --u: calc(100cqw / 342);
   position: relative;
   isolation: isolate;
-  height: calc(366 * var(--u));
-}
-
-/* The name in capitals over the full width, behind the card and the portrait. */
-.name {
-  --headline-size: 22.36cqw;
-  --headline-line: 0.8;
-  padding-top: 0.01em;
-  font-weight: 900;
-  letter-spacing: 0.001em;
-  text-align: center;
-  text-transform: uppercase;
+  height: calc(468 * var(--u));
 }
 
 .person {
-  --unit: calc(0.448 * var(--u));
-  --wall-from: 193;
-  --wall-to: 293;
-  top: calc(-12 * var(--u));
-  left: calc(122 * var(--u));
+  --unit: calc(0.7 * var(--u));
+  --wall-from: -2;
+  --wall-to: -1;
+  top: calc(-14 * var(--u));
+  left: calc(43 * var(--u));
 }
 
-/* Small viewports: the card lies over the portrait. */
 .cardPlace {
   position: absolute;
-  top: calc(204 * var(--u));
-  left: 0;
+  top: calc(304 * var(--u));
+  left: calc(6 * var(--u));
   z-index: 1;
   width: calc(330 * var(--u));
 }
@@ -70,6 +59,13 @@
   font-size: 11px;
 }
 
+/* The tags need a second line here, so the card is taller than on the board. */
+@media (max-width: 374.98px) {
+  .stage {
+    height: calc(304 * var(--u) + 206px);
+  }
+}
+
 @media (min-width: 600px) {
   .hero {
     margin-top: 52px;
@@ -77,19 +73,20 @@
 
   .stage {
     --u: calc(100cqw / 536);
-    height: calc(480 * var(--u));
+    height: calc(598 * var(--u));
   }
 
   .person {
-    --unit: calc(0.677 * var(--u));
-    --wall-from: 219;
-    --wall-to: 319;
-    top: calc(-36 * var(--u));
-    left: calc(173 * var(--u));
+    --unit: calc(0.92 * var(--u));
+    --wall-from: -2;
+    --wall-to: -1;
+    top: calc(-20 * var(--u));
+    left: calc(100 * var(--u));
   }
 
   .cardPlace {
-    top: calc(316 * var(--u));
+    left: calc(7 * var(--u));
+    top: calc(412 * var(--u));
     width: calc(522 * var(--u));
   }
 
@@ -121,22 +118,21 @@
 
   .stage {
     --u: calc(100cqw / 772);
-    height: calc(500 * var(--u));
+    height: calc(664 * var(--u));
   }
 
   .person {
-    --unit: calc(0.66 * var(--u));
+    --unit: calc(1.06 * var(--u));
     --wall-from: -2;
     --wall-to: -1;
-    top: calc(150 * var(--u));
-    left: calc(540 * var(--u));
+    top: calc(-6 * var(--u));
+    left: calc(192 * var(--u));
   }
 
   .cardPlace {
-    top: calc(286 * var(--u));
-    left: calc(28 * var(--u));
-    z-index: auto;
-    width: calc(460 * var(--u));
+    top: calc(488 * var(--u));
+    left: calc(106 * var(--u));
+    width: calc(560 * var(--u));
   }
 
   .card {
@@ -152,19 +148,19 @@
 @media (min-width: 1200px) {
   .stage {
     --u: calc(100cqw / 1000);
-    height: calc(430 * var(--u));
+    height: calc(500 * var(--u));
   }
 
   .person {
-    --unit: calc(0.65 * var(--u));
-    top: calc(128 * var(--u));
-    left: calc(586 * var(--u));
+    --unit: calc(1.02 * var(--u));
+    top: calc(0 * var(--u));
+    left: calc(313 * var(--u));
   }
 
   .cardPlace {
-    top: calc(92 * var(--u));
-    left: calc(150 * var(--u));
-    width: calc(430 * var(--u));
+    top: calc(84 * var(--u));
+    left: 0;
+    width: calc(322 * var(--u));
   }
 }
 
@@ -175,19 +171,19 @@
 
   .stage {
     --u: calc(100cqw / 1200);
-    height: calc(510 * var(--u));
+    height: calc(600 * var(--u));
   }
 
   .person {
-    --unit: calc(0.745 * var(--u));
-    top: calc(152 * var(--u));
-    left: calc(700 * var(--u));
+    --unit: calc(1.22 * var(--u));
+    top: calc(0 * var(--u));
+    left: calc(377 * var(--u));
   }
 
   .cardPlace {
-    top: calc(118 * var(--u));
-    left: calc(214 * var(--u));
-    width: calc(488 * var(--u));
+    top: calc(110 * var(--u));
+    left: 0;
+    width: calc(388 * var(--u));
   }
 
   .card {
@@ -214,19 +210,19 @@
 
   .stage {
     --u: calc(100cqw / 1600);
-    height: calc(680 * var(--u));
+    height: calc(800 * var(--u));
   }
 
   .person {
-    --unit: var(--u);
-    top: calc(196 * var(--u));
-    left: calc(916 * var(--u));
+    --unit: calc(1.62 * var(--u));
+    top: calc(0 * var(--u));
+    left: calc(504 * var(--u));
   }
 
   .cardPlace {
     top: calc(150 * var(--u));
-    left: calc(352 * var(--u));
-    width: calc(570 * var(--u));
+    left: 0;
+    width: calc(520 * var(--u));
   }
 
   .card {

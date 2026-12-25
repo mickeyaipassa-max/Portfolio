@@ -1,5 +1,4 @@
 import { Glass, Halo } from "@/components/Glass/Glass";
-import { Accent, Headline } from "@/components/Headline/Headline";
 import { SeatedPortrait } from "@/components/SeatedPortrait/SeatedPortrait";
 import { Tag } from "@/components/Tag/Tag";
 import styles from "./Hero.module.css";
@@ -10,9 +9,10 @@ export function Hero() {
   return (
     <header className={`grid-container ${styles.hero}`}>
       <div className={styles.stage}>
-        <Halo left="40%" top="8%" width="56%" height="103%" strength={0.42} />
+        <Halo left="20%" top="0%" width="60%" height="105%" strength={0.42} />
         <Halo left="-10%" top="-9%" width="50%" height="82%" strength={0.2} tone="blue" />
-        <Headline lines={["Mickey", <Accent key="name">Aipassa</Accent>]} className={styles.name} />
+        {/* The portrait says it all; the name stays for screen readers and search engines. */}
+        <h1 className="sr-only">Mickey Aipassa</h1>
         <div className={styles.cardPlace}>
           <Glass layers={2} glow translucent className={styles.card}>
             <p className={styles.tagline}>
