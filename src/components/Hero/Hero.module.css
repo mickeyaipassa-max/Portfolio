@@ -75,10 +75,10 @@
   --k: calc(var(--portrait) / 1.18 * var(--u));
   /* Where the wall meets the floor: just behind the back legs of the chair. */
   --horizon: calc(356 * var(--k));
-  /* The name in the wall: its width, and how far the first name is
-     lifted: here to just under the skills, so it stays readable around Mickey. */
-  --name-w: calc(358 * var(--u));
-  --lift-first: calc(101 * var(--u) + 26px);
+  /* The name in the wall. Here just under the skills, so it stays readable
+     around Mickey; from 900px it stands on the horizon. */
+  --name-w: calc(380 * var(--u));
+  --name-top: -24px;
   position: relative;
   isolation: isolate;
   height: calc(410 * var(--u));
@@ -168,23 +168,16 @@
   mask-image: var(--edge);
 }
 
-/* The last name stands on the horizon, the first name above it. One unit of the
-   drawing is --letter. */
+/* Mickey pressed into the wall (debossed): the image holds only the soft shadow
+   that falls into the letters, so the wall and its light show through. */
 .name {
-  --letter: calc(var(--name-w) / 358.26);
   position: absolute;
   left: calc(50% - var(--name-w) / 2);
+  top: var(--name-top);
   width: var(--name-w);
+  max-width: none;
   height: auto;
   pointer-events: none;
-}
-
-.firstName {
-  top: calc(var(--horizon) - 139.7 * var(--letter) - var(--lift-first));
-}
-
-.lastName {
-  top: calc(var(--horizon) - 28.3 * var(--letter));
 }
 
 .glow {
@@ -387,6 +380,7 @@
 
   .stage {
     --u: calc(100cqw / 560);
+    --name-w: calc(520 * var(--u));
   }
 }
 
@@ -431,8 +425,9 @@
     --high-time: 30s;
     --middle-time: 34s;
     --low-time: 38s;
-    --name-w: calc(1172 * var(--u));
-    --lift-first: 0px;
+    --name-w: min(1360 * var(--u), 96cqw);
+    /* The letters end at 97.8% of the height of the image. */
+    --name-top: calc(var(--horizon) - 0.2732 * var(--name-w));
     height: calc(640 * var(--u));
     margin-top: 44px;
   }

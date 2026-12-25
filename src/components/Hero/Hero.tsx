@@ -5,7 +5,6 @@ import { SeatedPhoto, SeatedPortrait } from "@/components/SeatedPortrait/SeatedP
 import { Tag } from "@/components/Tag/Tag";
 import { OrbitMotion } from "./OrbitMotion";
 import { ORBIT_ITEMS, type OrbitItem } from "./orbitItems";
-import { WallWord } from "./WallName";
 import styles from "./Hero.module.css";
 
 const SKILLS = ["Ux & Ui design", "Product design", "AI-Driven"];
@@ -60,7 +59,7 @@ function OrbitCard({ item }: { item: OrbitItem }) {
 export function Hero() {
   return (
     <header className={styles.hero}>
-      {/* The name in the wall is a drawing; this one is for screen readers and search engines. */}
+      {/* The first name in the wall is an image; this one is for screen readers and search engines. */}
       <h1 className="sr-only">Mickey Aipassa</h1>
       <div className={`grid-container ${styles.intro}`}>
         <p className={styles.tagline}>
@@ -80,8 +79,15 @@ export function Hero() {
         <Halo left="8%" top="-30%" width="84%" height="125%" strength={0.42} />
         <div aria-hidden="true" className={styles.vignette} />
         <div aria-hidden="true" className={styles.room} />
-        <WallWord word="first" className={`${styles.name} ${styles.firstName}`} />
-        <WallWord word="last" className={`${styles.name} ${styles.lastName}`} />
+        <Image
+          src="/hero/mickey-wall.webp"
+          alt=""
+          width={2720}
+          height={760}
+          sizes="95vw"
+          loading="eager"
+          className={styles.name}
+        />
         <div aria-hidden="true" className={styles.glow} />
         <SeatedPortrait photo={false} className={styles.shadows} />
         <div className={styles.space}>
