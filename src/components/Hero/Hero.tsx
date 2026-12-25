@@ -9,20 +9,6 @@ import styles from "./Hero.module.css";
 
 const SKILLS = ["Ux & Ui design", "Product design", "AI-Driven"];
 
-/** A trail of light along an orbit: one half behind Mickey, one in front. */
-function Trail({ className }: { className: string }) {
-  return (
-    <>
-      <span aria-hidden="true" className={`${styles.trail} ${styles.back} ${className}`}>
-        <i />
-      </span>
-      <span aria-hidden="true" className={`${styles.trail} ${styles.front} ${className}`}>
-        <i />
-      </span>
-    </>
-  );
-}
-
 function OrbitCard({ item }: { item: OrbitItem }) {
   const { src, width, height, cutOut, wide, narrow } = item;
   const place = narrow ?? wide;
@@ -91,14 +77,16 @@ export function Hero() {
       </div>
       <OrbitMotion>
         <Halo left="8%" top="-30%" width="84%" height="125%" strength={0.42} />
+        <div aria-hidden="true" className={styles.vignette} />
+        <div aria-hidden="true" className={styles.glow} />
+        <canvas aria-hidden="true" data-smoke="main" className={styles.smoke} />
         <SeatedPortrait photo={false} className={styles.shadows} />
         <div className={styles.space}>
           <div className={styles.ring}>
             <div className={styles.person}>
-              <SeatedPhoto />
+              <SeatedPhoto src="/hero/seated-smoke.webp" />
             </div>
-            <Trail className={styles.blue} />
-            <Trail className={styles.warm} />
+            <canvas aria-hidden="true" data-smoke="veil" className={styles.veil} />
             {ORBIT_ITEMS.map((item) => (
               <OrbitCard key={item.src} item={item} />
             ))}

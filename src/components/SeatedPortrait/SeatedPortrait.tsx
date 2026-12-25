@@ -6,8 +6,9 @@ import styles from "./SeatedPortrait.module.css";
  * Drawn on a 366 × 480 box. The parent positions it through CSS variables:
  *   --unit       length of one design pixel (sets the size)
  *   --wall-from, --wall-to   fade-in of the wall shadow, in design pixels
- * With `photo={false}` only the shadows are drawn, for a scene that places
- * SeatedPhoto itself.
+ *   --floor-fade   optional: fade-in of the floor shadow, in design pixels
+ * With `photo={false}` only the shadow on the floor is drawn, for a scene that
+ * places SeatedPhoto itself and has no wall.
  */
 export function SeatedPortrait({ className, photo = true }: { className?: string; photo?: boolean }) {
   const shadow = (name: string) => (
@@ -15,11 +16,15 @@ export function SeatedPortrait({ className, photo = true }: { className?: string
   );
   return (
     <div className={`${styles.portrait}${className ? ` ${className}` : ""}`}>
-      <div aria-hidden="true" className={styles.floorLight} />
-      <div aria-hidden="true" className={styles.wall}>
-        {shadow(styles.wallFar)}
-        {shadow(styles.wallNear)}
-      </div>
+      {photo && (
+        <>
+          <div aria-hidden="true" className={styles.floorLight} />
+          <div aria-hidden="true" className={styles.wall}>
+            {shadow(styles.wallFar)}
+            {shadow(styles.wallNear)}
+          </div>
+        </>
+      )}
       <div aria-hidden="true" className={styles.floor}>
         {shadow(styles.floorShadow)}
       </div>
@@ -33,10 +38,10 @@ export function SeatedPortrait({ className, photo = true }: { className?: string
 }
 
 /** Only the photo, in the top left corner of its positioned parent. */
-export function SeatedPhoto() {
+export function SeatedPhoto({ src = "/glass/seated.webp" }: { src?: string }) {
   return (
     <Image
-      src="/glass/seated.webp"
+      src={src}
       alt="Portret van Mickey Aipassa"
       width={366}
       height={480}

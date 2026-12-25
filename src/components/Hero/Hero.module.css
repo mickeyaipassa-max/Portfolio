@@ -1,6 +1,7 @@
 /*
  * The quote on top, and below it Mickey with the work circling around him in
- * real 3D: cards pass behind him and in front of him. Everything in the scene
+ * real 3D: cards pass behind him, through the smoke, and in front of him, in
+ * full colour. Everything in the scene
  * is placed in one unit: --u is one design pixel of the board. The numbers
  * without a unit below are design pixels, multiplied by --u where used.
  */
@@ -69,6 +70,10 @@
   --low-time: 34s;
 
   --unit: calc(var(--portrait) * var(--u));
+  /* One design pixel of the smoke, which is drawn around the desktop photo. */
+  --k: calc(var(--portrait) / 1.18 * var(--u));
+  --smoke-w: min(1440 * var(--k), 100cqw);
+  --floor-fade: 70;
   position: relative;
   isolation: isolate;
   height: calc(410 * var(--u));
@@ -78,6 +83,65 @@
 .shadows {
   left: calc(50% - 183 * var(--unit));
   top: 0;
+}
+
+/* Darkens the sides, so the light stays with Mickey. */
+.vignette {
+  position: absolute;
+  inset: -280px 0 0;
+  background: radial-gradient(
+    75% 62% at 50% 56%,
+    rgba(15, 12, 26, 0) 30%,
+    rgba(15, 12, 26, 0.62) 100%
+  );
+  -webkit-mask-image: linear-gradient(transparent, #000 60% 76%, transparent);
+  mask-image: linear-gradient(transparent, #000 60% 76%, transparent);
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  left: calc(50% - 450 * var(--k));
+  top: calc(-195 * var(--k));
+  width: calc(900 * var(--k));
+  height: calc(800 * var(--k));
+  background: radial-gradient(
+    closest-side,
+    rgba(201, 186, 255, 0.34),
+    rgba(150, 130, 240, 0.16) 45%,
+    rgba(112, 88, 255, 0)
+  );
+  pointer-events: none;
+}
+
+.smoke,
+.veil {
+  position: absolute;
+  width: var(--smoke-w);
+  height: calc(862 * var(--k));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease-in-out;
+}
+
+.smoke {
+  left: calc(50% - var(--smoke-w) / 2);
+  top: calc(-162 * var(--k));
+}
+
+.smoke[data-ready] {
+  opacity: 1;
+}
+
+/* The same smoke right behind Mickey: work that passes behind him is in it. */
+.veil {
+  left: calc(var(--smoke-w) / -2);
+  top: calc(-1 * var(--middle-y) * var(--u) - 162 * var(--k));
+  transform: translateZ(-1px);
+}
+
+.veil[data-ready] {
+  opacity: 0.62;
 }
 
 .space {
@@ -109,6 +173,9 @@
   --angle: calc(var(--orbit-angle) + var(--narrow-angle));
   /* 1 in front of Mickey, -1 behind him. */
   --near: cos(var(--angle));
+  /* 1 deep in the smoke behind Mickey, 0 everywhere else. */
+  --in-smoke: clamp(0, (-1 * var(--near) - 0.66) / 0.26, 1);
+  --light: calc(1 - var(--in-smoke) * 0.34);
   --card-w: calc(var(--w) * var(--card-scale) * var(--u));
   --card-h: calc(var(--h) * var(--card-scale) * var(--u));
   position: absolute;
@@ -163,7 +230,18 @@
     inset 0 0 22px rgba(170, 160, 255, 0.22),
     0 0 26px rgba(124, 98, 255, 0.26),
     0 22px 34px -14px rgba(0, 0, 0, 0.6);
-  filter: brightness(calc(0.84 + var(--near) * 0.16));
+  filter: brightness(var(--light)) saturate(calc(1 + var(--in-smoke) * 0.1));
+}
+
+/* The colour of the smoke over a card behind Mickey. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(146, 112, 255, 0.4), rgba(84, 50, 205, 0.46));
+  border-radius: inherit;
+  opacity: var(--in-smoke);
 }
 
 .glass::after {
@@ -208,103 +286,19 @@
   width: var(--image);
   max-width: none;
   height: auto;
-  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.45));
+  filter: brightness(var(--light)) saturate(calc(1 - var(--in-smoke) * 0.2))
+    drop-shadow(0 14px 14px rgba(0, 0, 0, 0.45));
   transform: var(--lift);
 }
 
-/* A flat disc laid down on the orbit, cut in two so Mickey sits in between. */
-.trail {
-  --r: calc(var(--rx) * var(--u));
-  position: absolute;
-  left: calc(-1 * var(--r));
-  width: calc(2 * var(--r));
-  height: var(--r);
-  overflow: hidden;
-  pointer-events: none;
-  transform: translateY(calc(var(--trail-base) * var(--u)))
-    rotateX(atan2(var(--rz), var(--tilt))) scaleY(calc(hypot(var(--rz), var(--tilt)) / var(--rx)));
-}
-
-.trail i {
-  position: absolute;
-  left: 0;
-  width: calc(2 * var(--r));
-  height: calc(2 * var(--r));
-  border-radius: 50%;
-  -webkit-mask: radial-gradient(closest-side, transparent 90%, #000 95%, transparent 99.6%);
-  mask: radial-gradient(closest-side, transparent 90%, #000 95%, transparent 99.6%);
-  animation: trail var(--trail-time) linear infinite;
-}
-
-.back {
-  top: calc(-1 * var(--r));
-  opacity: 0.55;
-  transform-origin: 50% 100%;
-}
-
-.front {
-  top: 0;
-  transform-origin: 50% 0;
-}
-
-.front i {
-  top: calc(-1 * var(--r));
-}
-
-.back i {
-  top: 0;
-}
-
-.blue {
-  --trail-base: var(--middle);
-  --trail-time: calc(var(--middle-time) / 2);
-}
-
-.blue i {
-  background: conic-gradient(
-    rgba(150, 190, 255, 0.95),
-    rgba(130, 110, 255, 0.45) 40deg,
-    transparent 110deg,
-    transparent 180deg,
-    rgba(185, 166, 255, 0.9),
-    rgba(120, 100, 255, 0.3) 215deg,
-    transparent 280deg
-  );
-}
-
-.warm {
-  --trail-base: var(--low);
-  --trail-time: calc(var(--low-time) / 2);
-}
-
-.warm i {
-  background: conic-gradient(
-    from 80deg,
-    rgba(255, 206, 170, 0.85),
-    rgba(230, 150, 238, 0.45) 45deg,
-    transparent 120deg,
-    transparent 200deg,
-    rgba(150, 190, 255, 0.85),
-    rgba(130, 110, 255, 0.3) 235deg,
-    transparent 300deg
-  );
-}
-
-@keyframes trail {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
 /* Off screen it stands still. */
-.stage[data-off-screen] :is(.item, .trail i) {
+.stage[data-off-screen] .item {
   animation-play-state: paused;
 }
 
 /* For visitors who turned off motion on their device. */
 @media (prefers-reduced-motion: reduce) {
-  .item,
-  .trail i {
+  .item {
     animation-play-state: paused;
   }
 }

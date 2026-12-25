@@ -83,8 +83,8 @@
   width: calc(800 * var(--unit));
   height: calc(200 * var(--unit));
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 calc(9 * var(--unit)));
-  mask-image: linear-gradient(180deg, transparent 0, #000 calc(9 * var(--unit)));
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--floor-fade, 9) * var(--unit)));
+  mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--floor-fade, 9) * var(--unit)));
 }
 
 .floorShadow {
