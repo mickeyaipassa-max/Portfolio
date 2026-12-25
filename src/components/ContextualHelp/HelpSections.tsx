@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { MotionIconButton } from "@/components/AiWorkflow/Motion";
 import {
   CaseCaption,
   CaseFactCards,
@@ -47,15 +46,14 @@ export function HelpHero() {
       <div className={styles.heroMedia}>
         <Halo left="-14%" top="-12%" width="128%" height="124%" strength={0.72} />
         <Image
-          src={`${ASSETS}/chat-3d.webp`}
+          src={`${ASSETS}/chat-3d-tag.webp`}
           alt="The question “Hulp nodig met kiezen?” (need help choosing?) as a 3D tag on the edge of the AI chat it opens"
           width={1300}
-          height={1153}
+          height={1056}
           sizes="(min-width: 1800px) 780px, (min-width: 1440px) 616px, (min-width: 1200px) 540px, (min-width: 900px) 420px, (min-width: 600px) 460px, 90vw"
           className={styles.heroImage}
           preload
         />
-        <MotionIconButton className={styles.pause} />
       </div>
     </CaseIntro>
   );

@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Halo } from "@/components/Glass/Glass";
 import { SeatedPhoto, SeatedPortrait } from "@/components/SeatedPortrait/SeatedPortrait";
 import { Tag } from "@/components/Tag/Tag";
@@ -25,7 +24,7 @@ function Trail({ className }: { className: string }) {
 }
 
 function OrbitCard({ item }: { item: OrbitItem }) {
-  const { label, href, src, width, height, cutOut, wide, narrow } = item;
+  const { src, width, height, cutOut, wide, narrow } = item;
   const place = narrow ?? wide;
   const style = {
     "--w": width,
@@ -43,9 +42,8 @@ function OrbitCard({ item }: { item: OrbitItem }) {
   const loading = narrow ? "eager" : "lazy";
 
   return (
-    <Link
-      href={href}
-      aria-label={label}
+    <div
+      aria-hidden="true"
       className={`${styles.item}${narrow ? "" : ` ${styles.wideOnly}`}`}
       style={style}
     >
@@ -68,7 +66,7 @@ function OrbitCard({ item }: { item: OrbitItem }) {
           style={{ "--image-w": cutOut.width, "--image-y": cutOut.offset } as CSSProperties}
         />
       )}
-    </Link>
+    </div>
   );
 }
 

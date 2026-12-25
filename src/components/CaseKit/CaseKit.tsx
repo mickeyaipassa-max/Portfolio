@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { MotionArea } from "@/components/AiWorkflow/Motion";
 import { Footer } from "@/components/Footer/Footer";
 import { Eyebrow, Glass, Halo, Tile } from "@/components/Glass/Glass";
 import { Navigation } from "@/components/Navigation/Navigation";
@@ -27,7 +26,7 @@ export function CasePage({
   children: ReactNode;
 }) {
   return (
-    <MotionArea className={styles.page}>
+    <div className={styles.page}>
       <ScrollReveal>
         <Navigation hrefs={NAV_HREFS} />
         <div className={`grid-container ${styles.hero}`}>{hero}</div>
@@ -35,7 +34,7 @@ export function CasePage({
         {children}
         <Footer hrefs={NAV_HREFS} />
       </ScrollReveal>
-    </MotionArea>
+    </div>
   );
 }
 

@@ -3,8 +3,6 @@
 .heroMedia {
   position: relative;
   isolation: isolate;
-  /* Room for the pause button below the screens. */
-  margin-bottom: 30px;
 }
 
 .screens {
@@ -95,25 +93,14 @@
   }
 }
 
-/* Paused: it stays on the screen it was showing. */
-:global([data-motion="pause"]) .screens img {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  :global([data-motion="auto"]) .screens img {
+  .screens img {
     animation: none;
   }
 }
 
 .heroPhone {
   display: none;
-}
-
-.pause {
-  position: absolute;
-  bottom: -56px;
-  left: 0;
 }
 
 /* ───────── Shared ───────── */
@@ -258,6 +245,11 @@
 }
 
 @media (min-width: 900px) {
+  /* Room for the phone, which sticks out below the screens. */
+  .heroMedia {
+    margin-bottom: 20px;
+  }
+
   .heroPhone {
     position: absolute;
     right: -16px;

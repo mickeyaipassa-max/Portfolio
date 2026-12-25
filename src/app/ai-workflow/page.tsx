@@ -13,7 +13,6 @@ import {
   AiGoal,
   AiClosing,
 } from "@/components/AiWorkflow/AiSections";
-import { MotionArea } from "@/components/AiWorkflow/Motion";
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { pageMetadata } from "@/lib/seo";
 import styles from "./ai-workflow.module.css";
@@ -41,7 +40,7 @@ const NAV_HREFS = {
 
 export default function AiWorkflow() {
   return (
-    <MotionArea className={`${styles.page} ${mono.variable}`}>
+    <div className={`${styles.page} ${mono.variable}`}>
       <ScrollReveal>
         <Navigation hrefs={NAV_HREFS} />
 
@@ -83,6 +82,6 @@ export default function AiWorkflow() {
 
         <Footer hrefs={NAV_HREFS} />
       </ScrollReveal>
-    </MotionArea>
+    </div>
   );
 }

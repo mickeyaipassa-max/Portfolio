@@ -53,8 +53,6 @@ export function ScrollReveal({ className, children }: { className?: string; chil
           element.dataset.revealState = "in";
           observer.unobserve(element);
           waiting.delete(element);
-          // Paused: already visible, and it should not play later on.
-          if (element.closest('[data-motion="pause"]')) show(element);
         });
 
         // Jumped past these: they are already there when scrolling back up.

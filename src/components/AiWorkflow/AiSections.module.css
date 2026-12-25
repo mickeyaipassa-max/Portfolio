@@ -2585,12 +2585,8 @@
   animation: grow 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-:global([data-motion="pause"]) .animated {
-  animation: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  :global([data-motion="auto"]) .animated {
+  .animated {
     animation: none;
   }
 }

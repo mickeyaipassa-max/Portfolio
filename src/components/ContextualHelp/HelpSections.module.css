@@ -16,24 +16,14 @@
   animation: float 7s ease-in-out infinite;
 }
 
-.pause {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-}
-
 @keyframes float {
   50% {
     translate: 0 -12px;
   }
 }
 
-:global([data-motion="pause"]) .heroImage {
-  animation: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  :global([data-motion="auto"]) .heroImage {
+  .heroImage {
     animation: none;
   }
 }

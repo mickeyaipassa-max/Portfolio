@@ -47,7 +47,7 @@ export const HELP_PROJECT: Project = {
   title: "AI chat as contextual help",
   discipline: "Ux, Ui & Conversation Design",
   href: "/contextual-help",
-  mediaSrc: "/contextual-help/chat-3d.webp",
+  mediaSrc: "/contextual-help/chat-3d-tag.webp",
   mediaAlt: "The question “Hulp nodig met kiezen?” (need help choosing?) as a 3D tag on the edge of the AI chat it opens",
 };
 

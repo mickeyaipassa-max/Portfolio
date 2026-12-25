@@ -83,6 +83,7 @@
 .space {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   perspective: calc(var(--perspective) * var(--u));
   perspective-origin: 50% calc((var(--middle-y) - 30) * var(--u));
 }
@@ -124,10 +125,6 @@
     )
     rotateY(calc(sin(2 * var(--angle)) * 48deg));
   animation: orbit var(--narrow-time) linear infinite;
-}
-
-.item:focus-visible {
-  border-radius: calc(var(--card-radius) * var(--u));
 }
 
 .wideOnly {
@@ -213,12 +210,6 @@
   height: auto;
   filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.45));
   transform: var(--lift);
-  translate: 0 0;
-  transition: translate 0.5s ease-in-out;
-}
-
-.item:hover .cutOut {
-  translate: 0 -8px;
 }
 
 /* A flat disc laid down on the orbit, cut in two so Mickey sits in between. */
@@ -305,49 +296,17 @@
   }
 }
 
-/* Standing still: paused, off screen, or while pointing at a card. */
-.stage[data-orbit="pause"] :is(.item, .trail i),
-.stage[data-off-screen] :is(.item, .trail i),
-.ring:has(.item:focus-visible) :is(.item, .trail i) {
+/* Off screen it stands still. */
+.stage[data-off-screen] :is(.item, .trail i) {
   animation-play-state: paused;
 }
 
-@media (hover: hover) {
-  .ring:has(.item:hover) :is(.item, .trail i) {
-    animation-play-state: paused;
-  }
-}
-
+/* For visitors who turned off motion on their device. */
 @media (prefers-reduced-motion: reduce) {
-  .stage:not([data-orbit="play"]) :is(.item, .trail i) {
+  .item,
+  .trail i {
     animation-play-state: paused;
   }
-
-  .cutOut {
-    transition: none;
-  }
-}
-
-.pause {
-  position: absolute;
-  right: var(--grid-margin);
-  bottom: calc(-1 * 24px);
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  color: var(--color-text-primary);
-  background: rgba(44, 46, 53, 0.7);
-  border: 1px solid rgba(174, 160, 255, 0.55);
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.pause:hover {
-  background: rgba(134, 98, 255, 0.28);
 }
 
 @media (min-width: 600px) {
@@ -430,19 +389,11 @@
   .wideOnly {
     display: block;
   }
-
-  .pause {
-    bottom: 0;
-  }
 }
 
 @media (min-width: 1200px) {
   .stage {
     --u: clamp(0.68px, (100svh - 300px) / 640, 100cqw / 1440);
-  }
-
-  .pause {
-    right: max(var(--grid-margin), (100% - var(--content-max-width)) / 2);
   }
 }
 

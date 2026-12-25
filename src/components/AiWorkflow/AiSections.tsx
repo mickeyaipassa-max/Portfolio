@@ -4,7 +4,7 @@ import { Button } from "@/components/Button/Button";
 import { CasePanel } from "@/components/CasePanel/CasePanel";
 import { Eyebrow, Glass, Halo, Tile } from "@/components/Glass/Glass";
 import { Accent, Headline } from "@/components/Headline/Headline";
-import { MotionButton, ToggleCardFilm } from "./Motion";
+import { ToggleCardFilm } from "./Motion";
 import { ToggleCard } from "./ToggleCard";
 import styles from "./AiSections.module.css";
 
@@ -486,7 +486,6 @@ export function AiExample() {
           <Eyebrow>First example · Toggle Card</Eyebrow>
           <Heading>From design to review package in one day</Heading>
         </div>
-        <MotionButton />
       </div>
 
       <div className={styles.filmRow}>

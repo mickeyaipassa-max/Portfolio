@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { MotionIconButton } from "@/components/AiWorkflow/Motion";
 import {
   CaseCaption,
   CaseFactCards,
@@ -58,7 +57,6 @@ export function ActingHero() {
           ))}
         </div>
         <CasePhone image={PHONE_FORM} sizes="200px" className={styles.heroPhone} />
-        <MotionIconButton className={styles.pause} />
       </div>
     </CaseIntro>
   );
