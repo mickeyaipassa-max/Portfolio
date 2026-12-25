@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CookieSettings } from "@/components/CookieNotice/CookieNotice";
 import { Icon } from "@/components/Glass/Glass";
 import styles from "./Footer.module.css";
 
@@ -53,6 +54,7 @@ export function Footer({ hrefs }: FooterProps) {
         ))}
       </nav>
       <p className={styles.copyright}>{copyright}</p>
+      <CookieSettings className={styles.cookies} />
     </footer>
   );
 }

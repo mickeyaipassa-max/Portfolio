@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import "@/styles/tokens.css";
 import "@/styles/grid.css";
+import { CookieNotice } from "@/components/CookieNotice/CookieNotice";
 import { SITE_URL } from "@/lib/seo";
 
 const inter = Inter({
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${inter.variable} ${interItalic.variable}`}>
       <body>
         <div className="site">{children}</div>
+        <CookieNotice />
       </body>
     </html>
   );
