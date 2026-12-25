@@ -9,7 +9,7 @@ import { Halo } from "@/components/Glass/Glass";
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { SectionHeading } from "@/components/SectionHeading/SectionHeading";
 import { ProductCardGroup } from "@/components/ProductCardGroup/ProductCardGroup";
-import { PROJECTS } from "@/components/ProductCardGroup/projects";
+import { HOME_PROJECTS } from "@/components/ProductCardGroup/projects";
 import { LogoCarousel } from "@/components/LogoCarousel/LogoCarousel";
 import styles from "./page.module.css";
 
@@ -61,7 +61,7 @@ export default function Home() {
         <Halo left="18%" top="100px" width="70%" height="800px" strength={0.35} />
         <SectionHeading>Latest work...</SectionHeading>
         <div className={styles.cards}>
-          <ProductCardGroup projects={PROJECTS} deep />
+          <ProductCardGroup projects={HOME_PROJECTS} deep />
         </div>
       </section>
 

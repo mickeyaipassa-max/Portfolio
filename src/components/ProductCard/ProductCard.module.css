@@ -80,6 +80,16 @@
   margin-top: 24px;
 }
 
+/* In a row the arrows line up, also when one title takes two lines. */
+.card:not(.wide) .text {
+  flex-grow: 1;
+}
+
+.card:not(.wide) .action {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
 @media (min-width: 600px) {
   .card {
     --inset: 16px;
@@ -241,6 +251,11 @@
 
   .action {
     margin-top: 32px;
+  }
+
+  .card:not(.wide) .action {
+    margin-top: auto;
+    padding-top: 32px;
   }
 
   .card:not(.wide) .text > span {

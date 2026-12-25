@@ -1,6 +1,6 @@
 import type { Project } from "./ProductCardGroup";
 
-// The three cases shown on Home and on the Latest work page.
+// The first three cases on the Latest work page.
 export const PROJECTS: [Project, Project, Project] = [
   {
     client: "a.s.r. Nederland",
@@ -40,6 +40,13 @@ export const AI_PROJECT: Project = {
   mediaSrc: "/ai-workflow/sketch-to-component.webp",
   mediaAlt: "A paper sketch of a form that turns into a real interface component",
 };
+
+// The three cases on Home: the AI workflow takes the place of the purchase flow.
+export const HOME_PROJECTS: [Project, Project, Project] = [
+  { ...AI_PROJECT, mediaFit: "contain" },
+  PROJECTS[1],
+  PROJECTS[2],
+];
 
 // Two more a.s.r. cases, next to each other at the end of Latest work.
 export const HELP_PROJECT: Project = {
