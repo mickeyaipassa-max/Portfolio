@@ -16,9 +16,15 @@
   height: calc(366 * var(--u));
 }
 
-/* Keeps the negative margins of the letters inside the stage. */
-.stage h1 {
-  display: flow-root;
+/* The name in capitals over the full width, behind the card and the portrait. */
+.name {
+  --headline-size: 22.36cqw;
+  --headline-line: 0.8;
+  padding-top: 0.01em;
+  font-weight: 900;
+  letter-spacing: 0.001em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .person {

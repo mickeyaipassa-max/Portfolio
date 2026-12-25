@@ -1,0 +1,55 @@
+/* A page can overrule the size and the line height (a number) with
+   --headline-size and --headline-line. */
+.headline {
+  --size: var(--headline-size, var(--h1-size));
+  --line: var(--headline-line, 1.06);
+  display: flow-root;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--size);
+  line-height: var(--line);
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.case {
+  --size: var(--headline-size, var(--h1-case-size));
+}
+
+/* Cuts the empty space above the capitals and below the baseline, so margins
+   count from the letters themselves. Inter's capitals are 0.727em high and sit
+   exactly in the middle of the line. */
+.headline::before,
+.headline::after {
+  display: table;
+  content: "";
+}
+
+.headline::before {
+  margin-bottom: calc((0.727em - var(--line) * 1em) / 2);
+}
+
+.headline::after {
+  margin-top: calc((0.727em - var(--line) * 1em) / 2);
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* The padding gives the last letter room that the tight spacing takes away. */
+.accent {
+  padding-right: 0.06em;
+  margin-right: -0.06em;
+  color: transparent;
+  background: var(--headline-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@media (forced-colors: active) {
+  .accent {
+    color: CanvasText;
+    background: none;
+  }
+}

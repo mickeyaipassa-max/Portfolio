@@ -1,5 +1,5 @@
 import { Eyebrow, Glass, Halo, Icon, PillLayers } from "@/components/Glass/Glass";
-import { Relief } from "@/components/Glass/Relief";
+import { Accent, Headline } from "@/components/Headline/Headline";
 import { SeatedPortrait } from "@/components/SeatedPortrait/SeatedPortrait";
 import { ContactForm } from "./ContactForm";
 import styles from "./ContactHero.module.css";
@@ -42,9 +42,7 @@ export function ContactHero() {
       <div className={styles.stage}>
         <Halo left="30%" top="0px" width="70%" height="800px" strength={0.38} />
         <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
-        <h1 className={styles.word}>
-          <Relief name="contact" alt="Contact" eager />
-        </h1>
+        <Headline lines={[<Accent key="title">Contact</Accent>]} className={styles.word} />
 
         <div className={styles.photo}>
           <SeatedPortrait className={styles.person} />

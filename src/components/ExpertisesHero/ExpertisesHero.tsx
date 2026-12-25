@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/Button/Button";
 import { Eyebrow, Glass, Halo, Icon } from "@/components/Glass/Glass";
-import { Relief } from "@/components/Glass/Relief";
+import { Accent, Headline } from "@/components/Headline/Headline";
 import styles from "./ExpertisesHero.module.css";
 
 const AREAS: [string, string][] = [
@@ -46,9 +46,7 @@ export function ExpertisesHero() {
         <Halo left="35%" top="0px" width="70%" height="900px" strength={0.34} />
         <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
         <span aria-hidden="true" className={`${styles.portrait} ${styles.light}`} />
-        <h1 className={styles.word}>
-          <Relief name="expertises" alt="Expertises" eager />
-        </h1>
+        <Headline lines={[<Accent key="title">Expertises</Accent>]} className={styles.word} />
         <div aria-hidden="true" className={styles.shadowBox}>
           <Image
             src="/expertises/portrait-cutout.webp"

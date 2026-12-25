@@ -1,9 +1,9 @@
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { Button } from "@/components/Button/Button";
 import { CasePanel } from "@/components/CasePanel/CasePanel";
 import { Eyebrow, Glass, Halo, Tile } from "@/components/Glass/Glass";
-import { Relief } from "@/components/Glass/Relief";
+import { Accent, Headline } from "@/components/Headline/Headline";
 import { MotionButton, ToggleCardFilm } from "./Motion";
 import { ToggleCard } from "./ToggleCard";
 import styles from "./AiSections.module.css";
@@ -79,10 +79,15 @@ export function AiHero() {
       <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
       <div className={styles.heroText}>
         <p className={styles.heroEyebrow}>Introducing an</p>
-        <h1 className={styles.heroTitle} aria-label="AI-powered UX workflow">
-          <Relief name="ai-powered-ux" alt="" eager />
-          <Relief name="workflow" alt="" eager />
-        </h1>
+        <Headline
+          size="case"
+          lines={[
+            <Fragment key="ai">
+              <Accent>AI-powered</Accent> UX
+            </Fragment>,
+            "workflow",
+          ]}
+        />
         <div className={styles.heroSubtitle}>
           <p className={styles.heroLead}>From picture to product</p>
           <p>

@@ -12,12 +12,6 @@
   letter-spacing: -0.4px;
 }
 
-.title {
-  display: flex;
-  flex-direction: column;
-  gap: calc(0.2 * var(--letters));
-}
-
 .subtitle {
   margin-top: calc(0.36 * var(--letters) + 8px);
   font-size: calc(var(--body-size) + 1px);

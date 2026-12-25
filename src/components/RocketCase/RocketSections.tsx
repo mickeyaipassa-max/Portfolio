@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Button } from "@/components/Button/Button";
 import { CasePanel } from "@/components/CasePanel/CasePanel";
 import { Glass, Halo, Tile } from "@/components/Glass/Glass";
-import { Relief } from "@/components/Glass/Relief";
+import { Accent, Headline } from "@/components/Headline/Headline";
 import styles from "./RocketSections.module.css";
 
 /* ───────── Shared ───────── */
@@ -105,9 +105,8 @@ export function RocketHero() {
       <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
       <div className={styles.heroText}>
         <p className={styles.heroEyebrow}>Full campaign for</p>
-        <h1>
-          <Relief name="rocketsourcers" alt="RocketSourcers" eager />
-        </h1>
+        {/* One name, over two lines. */}
+        <Headline lines={["Rocket", <Accent key="sourcers">Sourcers</Accent>]} />
         <div className={styles.heroSubtitle}>
           <p className={styles.heroLead}>From LinkedIn feed to filled-in form</p>
           <p>

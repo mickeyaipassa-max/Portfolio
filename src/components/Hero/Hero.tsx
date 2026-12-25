@@ -1,5 +1,5 @@
 import { Glass, Halo } from "@/components/Glass/Glass";
-import { Relief } from "@/components/Glass/Relief";
+import { Accent, Headline } from "@/components/Headline/Headline";
 import { SeatedPortrait } from "@/components/SeatedPortrait/SeatedPortrait";
 import { Tag } from "@/components/Tag/Tag";
 import styles from "./Hero.module.css";
@@ -12,9 +12,7 @@ export function Hero() {
       <div className={styles.stage}>
         <Halo left="40%" top="8%" width="56%" height="103%" strength={0.42} />
         <Halo left="-10%" top="-9%" width="50%" height="82%" strength={0.2} tone="blue" />
-        <h1>
-          <Relief name="name" alt="Mickey Aipassa" fluid eager />
-        </h1>
+        <Headline lines={["Mickey", <Accent key="name">Aipassa</Accent>]} className={styles.name} />
         <div className={styles.cardPlace}>
           <Glass layers={2} glow translucent className={styles.card}>
             <p className={styles.tagline}>

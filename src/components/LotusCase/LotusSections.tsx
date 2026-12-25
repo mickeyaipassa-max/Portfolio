@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Button } from "@/components/Button/Button";
 import { CasePanel } from "@/components/CasePanel/CasePanel";
 import { Glass, Halo } from "@/components/Glass/Glass";
-import { Relief } from "@/components/Glass/Relief";
+import { Accent, Headline } from "@/components/Headline/Headline";
 import styles from "./LotusSections.module.css";
 
 /* ───────── Shared ───────── */
@@ -61,9 +61,7 @@ export function LotusHero() {
       <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
       <div className={styles.heroText}>
         <p className={styles.heroEyebrow}>Digital campaign for</p>
-        <h1>
-          <Relief name="lotus-cars" alt="Lotus Cars" eager />
-        </h1>
+        <Headline lines={["Lotus", <Accent key="cars">Cars</Accent>]} />
         <div className={styles.heroSubtitle}>
           <p className={styles.heroLead}>See you in Monaco</p>
           <p>

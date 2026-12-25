@@ -19,11 +19,10 @@
 }
 
 .word {
-  width: 100%;
-}
-
-.word > * {
-  margin-inline: auto;
+  --headline-size: calc(62 * var(--u));
+  /* Room for the tail of the y. */
+  padding-bottom: 0.14em;
+  text-align: center;
 }
 
 .bio {
@@ -59,6 +58,10 @@
 }
 
 @media (min-width: 600px) {
+  .word {
+    --headline-size: 84px;
+  }
+
   .bio {
     font-size: 18px;
   }
@@ -97,8 +100,9 @@
     height: calc(100% - 20px);
   }
 
-  .word > * {
-    margin-inline: 0;
+  .word {
+    --headline-size: calc(88 * var(--u));
+    text-align: left;
   }
 
   .bio {
@@ -132,8 +136,8 @@
     width: calc(540 * var(--u));
   }
 
-  .word > * {
-    width: calc(560 * var(--u));
+  .word {
+    --headline-size: calc(112 * var(--u));
   }
 
   .bio {
@@ -157,8 +161,8 @@
     height: calc(100% - 40px);
   }
 
-  .word > * {
-    width: calc(640 * var(--u));
+  .word {
+    --headline-size: calc(130 * var(--u));
   }
 
   .bio {
@@ -186,8 +190,8 @@
     width: calc(880 * var(--u));
   }
 
-  .word > * {
-    width: calc(820 * var(--u));
+  .word {
+    --headline-size: calc(172 * var(--u));
   }
 
   .bio {

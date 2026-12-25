@@ -1,6 +1,7 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import { Halo } from "@/components/Glass/Glass";
-import { Relief } from "@/components/Glass/Relief";
+import { Accent, Headline } from "@/components/Headline/Headline";
 import styles from "./CaseHero.module.css";
 
 export function CaseHero() {
@@ -10,10 +11,15 @@ export function CaseHero() {
       <Halo left="-10%" top="-60px" width="60%" height="600px" strength={0.2} tone="blue" />
       <div className={styles.text}>
         <p className={styles.eyebrow}>Design a generic</p>
-        <h1 className={styles.title} aria-label="Insurance Purchase Flow">
-          <Relief name="insurance" alt="" eager />
-          <Relief name="purchase-flow" alt="" eager />
-        </h1>
+        <Headline
+          size="case"
+          lines={[
+            "Insurance",
+            <Fragment key="flow">
+              <Accent>Purchase</Accent> Flow
+            </Fragment>,
+          ]}
+        />
         <p className={styles.subtitle}>
           How I redesigned our application flow into a scalable, reusable experience, balancing user
           needs, business requirements and design system standards.
