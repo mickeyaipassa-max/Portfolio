@@ -19,6 +19,8 @@ type ProductCardProps = {
   mediaFit?: "cover" | "contain";
   /** The image runs up to the right edge of the card. */
   mediaBleed?: boolean;
+  /** A standing ad (4:5), whole, in the same glass as in the homepage hero. */
+  mediaFrame?: boolean;
   /** Drawing shown instead of the image. */
   media?: ReactNode;
   /** Fills the width of its parent instead of a fixed width. */
@@ -40,6 +42,7 @@ export function ProductCard({
   mediaAlt,
   mediaFit = "cover",
   mediaBleed = false,
+  mediaFrame = false,
   media,
   fill = false,
   deep = false,
@@ -47,6 +50,15 @@ export function ProductCard({
   wide = false,
   headingLevel: Heading = "h3",
 }: ProductCardProps) {
+  const image = (
+    <Image
+      src={mediaSrc}
+      alt={mediaAlt}
+      fill
+      sizes="(min-width: 1800px) 450px, (min-width: 1440px) 350px, (min-width: 900px) 33vw, 100vw"
+      className={styles.image}
+    />
+  );
   return (
     <Glass
       as="article"
@@ -62,13 +74,13 @@ export function ProductCard({
         <div
           className={`${styles.media}${mediaFit === "contain" ? ` ${styles.contain}` : ""}${mediaBleed ? ` ${styles.bleed}` : ""}`}
         >
-          <Image
-            src={mediaSrc}
-            alt={mediaAlt}
-            fill
-            sizes="(min-width: 1800px) 450px, (min-width: 1440px) 350px, (min-width: 900px) 33vw, 100vw"
-            className={styles.image}
-          />
+          {mediaFrame ? (
+            <div className={styles.frame}>
+              <div className={styles.ad}>{image}</div>
+            </div>
+          ) : (
+            image
+          )}
         </div>
       )}
       <div className={styles.text}>

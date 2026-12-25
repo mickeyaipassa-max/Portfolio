@@ -11,6 +11,8 @@ export type Project = {
   mediaFit?: "cover" | "contain";
   /** The image runs up to the right edge of the card. */
   mediaBleed?: boolean;
+  /** A standing ad, whole, in the same glass as in the homepage hero. */
+  mediaFrame?: boolean;
 };
 
 type ProductCardGroupProps = {

@@ -16,8 +16,9 @@ export const PROJECTS: [Project, Project, Project] = [
     title: "Public sector campaign",
     discipline: "Ux, Ui & Campaign Design",
     href: "/rocketsourcers",
-    mediaSrc: "/product-cards/rocketsourcers.webp",
-    mediaAlt: "RocketSourcers project",
+    mediaSrc: "/rocketsourcers/slide-1.webp",
+    mediaAlt: "RocketSourcers ad: “Jullie volgende vacature hoeft niet bij nul te beginnen” (your next vacancy does not have to start from zero)",
+    mediaFrame: true,
   },
   {
     client: "Lotus Cars",
