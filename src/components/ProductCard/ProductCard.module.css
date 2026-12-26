@@ -252,8 +252,8 @@
   }
 }
 
-/* Narrow columns: the same card, with smaller text and less padding. */
-@media (min-width: 600px) {
+/* Two next to each other on a tablet: smaller text and less padding. */
+@media (min-width: 600px) and (max-width: 899.98px) {
   .compact {
     --inset: 12px;
     padding-bottom: 28px;
@@ -263,62 +263,15 @@
     aspect-ratio: 1;
   }
 
-  .compact.card .title {
+  .compact .title {
     font-size: 21px;
     line-height: 29px;
   }
 
-  .compact.card .text > span {
+  .compact .text > span {
     height: 34px;
     padding-inline: 12px;
     font-size: 13px;
-  }
-}
-
-@media (min-width: 900px) and (max-width: 1199.98px) {
-  .compact.card .title {
-    font-size: 24px;
-    line-height: 32px;
-  }
-}
-
-@media (min-width: 1200px) and (max-width: 1439.98px) {
-  .compact.card {
-    --inset: 10px;
-  }
-
-  .compact.card .title {
-    font-size: 19px;
-    line-height: 27px;
-  }
-
-  .compact.card .text > span {
-    padding-inline: 10px;
-    font-size: 12px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .compact .contain .image {
-    padding: 8px;
-  }
-}
-
-@media (min-width: 1800px) {
-  .compact.card {
-    --inset: 16px;
-    padding-bottom: 36px;
-  }
-
-  .compact.card .title {
-    font-size: 26px;
-    line-height: 34px;
-  }
-
-  .compact.card .text > span {
-    height: 38px;
-    padding-inline: 16px;
-    font-size: 15px;
   }
 }
 

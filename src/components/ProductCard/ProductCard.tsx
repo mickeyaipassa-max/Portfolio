@@ -29,7 +29,7 @@ type ProductCardProps = {
   /** Third plate behind the card, on the widest viewport. */
   deep?: boolean;
   glow?: boolean;
-  /** For narrow columns: two next to each other from 600px up, four from 1200px up. */
+  /** For two next to each other between 600 and 900px. */
   compact?: boolean;
   headingLevel?: "h2" | "h3";
 };
@@ -57,11 +57,7 @@ export function ProductCard({
       src={mediaSrc}
       alt={mediaAlt}
       fill
-      sizes={
-        compact
-          ? "(min-width: 1800px) 380px, (min-width: 1200px) 25vw, (min-width: 600px) 50vw, 100vw"
-          : "(min-width: 1800px) 450px, (min-width: 1440px) 350px, (min-width: 900px) 33vw, 100vw"
-      }
+      sizes={`(min-width: 1800px) 450px, (min-width: 1440px) 350px, (min-width: 900px) 33vw, ${compact ? "(min-width: 600px) 50vw, " : ""}100vw`}
       className={styles.image}
       style={{ objectPosition: mediaPosition }}
     />

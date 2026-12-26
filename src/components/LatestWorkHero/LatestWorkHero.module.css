@@ -27,20 +27,22 @@
   }
 }
 
+/* Never more than three next to each other; the next case starts a new row. */
 @media (min-width: 900px) {
   .hero {
     margin-top: 40px;
   }
 
   .projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px 26px;
     margin-top: 40px;
   }
 }
 
 @media (min-width: 1200px) {
   .projects {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 40px 28px;
+    gap: 44px 36px;
     margin-top: 46px;
   }
 }
@@ -51,7 +53,7 @@
   }
 
   .projects {
-    gap: 48px 36px;
+    gap: 52px 44px;
     margin-top: 52px;
   }
 }
@@ -62,7 +64,7 @@
   }
 
   .projects {
-    gap: 60px 48px;
+    gap: 76px 68px;
     margin-top: 64px;
   }
 }
