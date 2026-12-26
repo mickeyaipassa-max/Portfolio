@@ -5,7 +5,7 @@ import { FotoreisshopView } from "@/views/FotoreisshopView";
 const PAGE: PageInfo = {
   title: "Huisstijl en website voor fotoreizen — Fotoreisshop",
   description:
-    "Hoe twee kleine zoekerhoekjes het merk van Fotoreisshop werden, en hoe de website mensen van een mooie foto naar een geboekte fotoreis brengt.",
+    "Hoe twee hoekjes uit de zoeker van een camera het gezicht van Fotoreisshop werden, en hoe de website bezoekers op weg helpt naar hun fotoreis.",
   page: "fotoreisshop",
   lang: "nl",
 };
