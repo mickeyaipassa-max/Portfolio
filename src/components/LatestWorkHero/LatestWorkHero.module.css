@@ -114,3 +114,10 @@
   width: 100%;
   height: auto;
 }
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}

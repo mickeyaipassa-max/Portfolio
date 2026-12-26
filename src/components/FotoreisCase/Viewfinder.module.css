@@ -1,0 +1,28 @@
+/* --corner: length of the lines, --line: how thick they are. */
+/* :where, so the place that uses it can position it. */
+:where(.viewfinder) {
+  position: relative;
+}
+
+.viewfinder::before,
+.viewfinder::after {
+  position: absolute;
+  width: var(--corner, 24px);
+  height: var(--corner, 24px);
+  pointer-events: none;
+  content: "";
+  border: 0 solid #fff;
+}
+
+.viewfinder::before {
+  top: 0;
+  left: 0;
+  border-width: var(--line, 4px) 0 0 var(--line, 4px);
+}
+
+.viewfinder::after {
+  right: 0;
+  bottom: 0;
+  border-color: #ff9600;
+  border-width: 0 var(--line, 4px) var(--line, 4px) 0;
+}

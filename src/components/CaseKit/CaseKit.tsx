@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Footer } from "@/components/Footer/Footer";
 import { Eyebrow, Glass, Halo, Tile } from "@/components/Glass/Glass";
 import { Navigation } from "@/components/Navigation/Navigation";
@@ -13,24 +13,28 @@ const TEXT: Record<Lang, { facts: string; idea: string; questions: string }> = {
   nl: { facts: "Feiten", idea: "Het idee", questions: "Wat we willen leren" },
 };
 
-/* The parts that the cases Contextual Help, Acting for Others and Sticky CTA share. */
+/* The parts that the cases Contextual Help, Acting for Others, Sticky CTA and Fotoreisshop share. */
 
 /** The page around a case: navigation, hero, facts, sections and footer. */
 export function CasePage({
   lang,
   page,
+  backdrop,
   hero,
   facts,
   children,
 }: {
   lang: Lang;
   page: PageKey;
+  /** A picture behind the navigation and the hero, over the full width. */
+  backdrop?: ReactNode;
   hero: ReactNode;
   facts: ReactNode;
   children: ReactNode;
 }) {
   return (
     <div className={styles.page}>
+      {backdrop}
       <ScrollReveal>
         <Navigation lang={lang} page={page} />
         <div className={`grid-container ${styles.hero}`}>{hero}</div>
@@ -197,6 +201,32 @@ export function CaseCard({
   );
 }
 
+/** A number on an image, or in front of its explanation. */
+export function CaseMarker({ number, className, style }: { number: number; className?: string; style?: CSSProperties }) {
+  return (
+    <span aria-hidden="true" className={`${styles.marker}${className ? ` ${className}` : ""}`} style={style}>
+      {number}
+    </span>
+  );
+}
+
+/** What the numbers on an image stand for. */
+export function CaseParts({ parts, className }: { parts: { title: string; text: string }[]; className?: string }) {
+  return (
+    <ol data-reveal-children className={`${styles.parts}${className ? ` ${className}` : ""}`}>
+      {parts.map(({ title, text }, i) => (
+        <li key={title}>
+          <CaseMarker number={i + 1} />
+          <div>
+            <h3 className={styles.cardTitle}>{title}</h3>
+            <p className={styles.cardLine}>{text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export type CasePart = {
   title: string;
   text: string;
@@ -228,14 +258,12 @@ export function CaseAnatomy({
           className={imageClassName}
         />
         {parts.map(({ title: part, marker: { top, left, edge } }, i) => (
-          <span
+          <CaseMarker
             key={part}
-            aria-hidden="true"
-            className={`${styles.marker}${edge === "right" ? ` ${styles.onRight}` : ""}`}
+            number={i + 1}
+            className={edge === "right" ? styles.onRight : undefined}
             style={{ top, left }}
-          >
-            {i + 1}
-          </span>
+          />
         ))}
       </div>
       <div>
@@ -243,23 +271,14 @@ export function CaseAnatomy({
           {tag}
         </Tag>
         <h2 className={`${styles.heading} ${styles.anatomyHeading}`}>{title}</h2>
-        <ol data-reveal-children className={styles.parts}>
-          {parts.map(({ title: part, text }, i) => (
-            <li key={part}>
-              <span aria-hidden="true" className={styles.marker}>
-                {i + 1}
-              </span>
-              <div>
-                <h3 className={styles.cardTitle}>{part}</h3>
-                <p className={styles.cardLine}>{text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <CaseParts parts={parts} />
       </div>
     </div>
   );
 }
+
+/** The title of a section, where it is not centred. */
+export const caseHeadingClass = styles.heading;
 
 /** Two columns from 900px up. */
 export const casePairClass = styles.pair;

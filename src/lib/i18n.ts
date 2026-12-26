@@ -21,6 +21,7 @@ export const ROUTES = {
   "contextual-help": { en: "/contextual-help", nl: "/nl/ai-chat" },
   "acting-for-others": { en: "/acting-for-others", nl: "/nl/bewindvoerders" },
   "sticky-cta": { en: "/sticky-cta", nl: "/nl/sticky-cta" },
+  fotoreisshop: { en: "/fotoreisshop", nl: "/nl/fotoreisshop" },
 } as const satisfies Record<string, { en: string; nl?: string }>;
 
 export type PageKey = keyof typeof ROUTES;

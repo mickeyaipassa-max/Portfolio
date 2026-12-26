@@ -134,6 +134,23 @@ const SOURCES = {
       },
     },
   },
+  fotoreis: {
+    page: "fotoreisshop",
+    client: "Fotoreisshop",
+    mediaSrc: "/fotoreisshop/card.webp",
+    text: {
+      en: {
+        title: "Brand & website for photo trips",
+        discipline: "Ux, Ui & Brand Identity",
+        mediaAlt: "The homepage of Fotoreisshop on a phone, in front of a desert landscape with a hot-air balloon",
+      },
+      nl: {
+        title: "Huisstijl & website voor fotoreizen",
+        discipline: "UX-, UI- & huisstijldesign",
+        mediaAlt: "De homepage van Fotoreisshop op een telefoon, voor een woestijnlandschap met een luchtballon",
+      },
+    },
+  },
 } as const satisfies Record<string, ProjectSource>;
 
 function project(key: keyof typeof SOURCES, lang: Lang): Project {
@@ -146,13 +163,14 @@ export function homeProjects(lang: Lang): Project[] {
   return [{ ...project("ai", lang), mediaFit: "contain" }, project("campaign", lang), project("lotus", lang)];
 }
 
-/** All cases on Latest work: a row of three, the AI workflow on its own row, a pair, and the sticky CTA on its own row. */
+/** All cases on Latest work: a row of three, the AI workflow on its own row, a pair, and Fotoreisshop and the sticky CTA each on their own row. */
 export function allProjects(lang: Lang) {
   return {
     row: [project("purchase", lang), project("campaign", lang), project("lotus", lang)],
     ai: project("ai", lang),
     help: project("help", lang),
     administrator: project("administrator", lang),
+    fotoreis: project("fotoreis", lang),
     sticky: project("sticky", lang),
   };
 }
