@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import "@/app/globals.css";
 import "@/styles/tokens.css";
 import "@/styles/grid.css";
+import { VisitCounter } from "@/components/VisitCounter/VisitCounter";
 import type { Lang } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
 
@@ -39,6 +40,7 @@ export function SiteHtml({ lang, children }: { lang: Lang; children: ReactNode }
     <html lang={lang} className={`${inter.variable} ${interItalic.variable}`}>
       <body>
         <div className="site">{children}</div>
+        <VisitCounter />
       </body>
     </html>
   );
