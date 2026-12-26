@@ -170,7 +170,7 @@ export function homeProjects(lang: Lang): Project[] {
 
 /** All cases on Latest work, in order. */
 export function allProjects(lang: Lang): Project[] {
-  return (["purchase", "campaign", "lotus", "ai", "help", "administrator", "fotoreis", "sticky"] as const).map((key) =>
+  return (["ai", "campaign", "purchase", "help", "fotoreis", "sticky", "administrator", "lotus"] as const).map((key) =>
     project(key, lang),
   );
 }
