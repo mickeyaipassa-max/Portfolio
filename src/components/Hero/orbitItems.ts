@@ -86,9 +86,9 @@ export const ORBIT_ITEMS: OrbitItem[] = [
     narrow: { orbit: "low", angle: 200 },
   },
   {
-    src: "/case-asr/hero-main.webp",
-    width: 214,
-    height: 172,
+    src: "/hero/fotoreisshop.webp",
+    width: 224,
+    height: 164,
     wide: { orbit: "low", angle: 150 },
     narrow: { orbit: "low", angle: 320 },
   },
