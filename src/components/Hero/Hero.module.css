@@ -63,13 +63,12 @@
   --card-scale: 0.58;
   --card-radius: 15;
   --perspective: 1000;
-  /* Three orbits: height, and the time of one lap. */
+  /* Three orbits at their own height, and one lap time for all of them: that
+     way the cards keep their distance and never overtake each other. */
   --high: -62;
   --middle: 0;
   --low: 56;
-  --high-time: 26s;
-  --middle-time: 30s;
-  --low-time: 34s;
+  --lap-time: 30s;
 
   --unit: calc(var(--portrait) * var(--u));
   /* One design pixel of the room, which is drawn around the desktop photo. */
@@ -246,7 +245,7 @@
       calc(var(--near) * var(--rz) * var(--u))
     )
     rotateY(calc(sin(2 * var(--angle)) * 48deg));
-  animation: orbit var(--narrow-time) linear infinite;
+  animation: orbit var(--lap-time) linear infinite;
 }
 
 .wideOnly {
@@ -423,9 +422,7 @@
     --high: -92;
     --middle: 4;
     --low: 92;
-    --high-time: 30s;
-    --middle-time: 34s;
-    --low-time: 38s;
+    --lap-time: 34s;
     --name-w: min(1360 * var(--u), 96cqw);
     /* The letters end at 97.8% of the height of the image. */
     --name-top: calc(var(--horizon) - 0.2732 * var(--name-w));
@@ -436,7 +433,6 @@
   .item {
     --base: var(--wide-base);
     --angle: calc(var(--orbit-angle) + var(--wide-angle));
-    animation-duration: var(--wide-time);
   }
 
   .wideOnly {

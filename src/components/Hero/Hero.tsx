@@ -26,10 +26,8 @@ function OrbitCard({ item }: { item: OrbitItem }) {
     "--w": width,
     "--h": height,
     "--narrow-base": `var(--${place.orbit})`,
-    "--narrow-time": `var(--${place.orbit}-time)`,
     "--narrow-angle": `${place.angle}deg`,
     "--wide-base": `var(--${wide.orbit})`,
-    "--wide-time": `var(--${wide.orbit}-time)`,
     "--wide-angle": `${wide.angle}deg`,
   } as CSSProperties;
 
