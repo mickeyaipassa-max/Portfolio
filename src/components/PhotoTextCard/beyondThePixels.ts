@@ -34,9 +34,9 @@ export const BEYOND_THE_PIXELS: Record<Lang, PhotoTextCardProps> = {
     heading: "Voorbij de pixels",
     subheading: "Als ik niet ontwerp, doe ik graag iets heel anders.",
     paragraphs: [
-      "Je vindt me vaak in een museum, met een kwast in mijn hand, in de sportschool of op een camping ver weg van de drukte. Of op iets met wat meer snelheid: mijn motor, soms ook op het circuit.",
+      "Je vindt me vaak in een museum, met een kwast in mijn hand, in de sportschool of op een camping ver weg van de drukte. Of ik zit op mijn motor, soms zelfs op het circuit.",
       "Ik hou van dat contrast: inspiratie halen uit kunst en cultuur, iets met mijn handen maken, buiten zijn, en af en toe zoeken naar de perfecte lijn door een bocht.",
-      "Verschillende werelden, maar ze geven me allemaal nieuwe energie, inspiratie en een frisse blik die ik meeneem in mijn werk.",
+      "Het zijn verschillende werelden, maar ze geven me allemaal nieuwe energie, inspiratie en een frisse blik. Die neem ik mee in mijn werk.",
     ],
   },
 };

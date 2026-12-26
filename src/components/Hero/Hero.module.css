@@ -30,6 +30,7 @@
 }
 
 .tagline {
+  text-wrap: balance;
   max-width: 330px;
   font-weight: var(--font-weight-medium);
   font-size: 18px;

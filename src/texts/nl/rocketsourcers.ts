@@ -4,7 +4,7 @@ export const NL = {
   "Full campaign for": "Complete campagne voor",
   "From LinkedIn feed to filled-in form": "Van LinkedIn-feed tot ingevuld formulier",
   "A landing page, two forms, SEO and GEO, and a LinkedIn ad. One story for recruiters in the Dutch public sector.":
-    "Een landingspagina, twee formulieren, SEO en GEO, en een LinkedIn-advertentie. Eén verhaal voor recruiters in de publieke sector.",
+    "Een landingspagina, twee formulieren, SEO en GEO en een LinkedIn-advertentie vertellen samen één verhaal aan recruiters in de publieke sector.",
   "Desktop page in white and orange. The headline says: your next vacancy does not have to start from zero. Seven people look and point at each other.":
     "Desktoppagina in wit en oranje. De kop luidt: jullie volgende vacature hoeft niet bij nul te beginnen. Zeven mensen kijken en wijzen naar elkaar.",
   "The same page on a phone": "Dezelfde pagina op een telefoon",
@@ -23,27 +23,27 @@ export const NL = {
   "Plan a call about the roles that are hard to fill.": "Plan een gesprek over de functies die moeilijk te vullen zijn.",
   "Every vacancy started from zero": "Elke vacature begon bij nul",
   "Recruiters in government look for the same few specialists again and again. When a vacancy closes, the contacts they made often fade.":
-    "Recruiters bij de overheid zoeken steeds weer dezelfde schaarse specialisten. Sluit een vacature, dan verwateren de contacten vaak.",
+    "Recruiters bij de overheid zoeken steeds weer dezelfde schaarse specialisten. Als een vacature sluit, verwateren de contacten vaak.",
   "RocketSourcers builds a talent pool that stays. That is hard to explain in one line, and the audience is small and busy.":
-    "RocketSourcers bouwt een talentpool die blijft. Dat leg je niet makkelijk in één zin uit, en de doelgroep is klein en druk.",
+    "RocketSourcers bouwt een talentpool die blijft. Dat leg je niet makkelijk in één zin uit. Bovendien is de doelgroep klein en heeft die het druk.",
   "So the campaign had to do two things: name their problem in seconds, and make the next step feel small.":
-    "De campagne moest dus twee dingen doen: hun probleem in een paar seconden benoemen en de volgende stap klein laten voelen.",
+    "De campagne moest dus twee dingen doen: hun probleem in een paar seconden benoemen en de drempel voor de volgende stap verlagen.",
   "Two ways in": "Twee manieren om te beginnen",
   "Not everyone is ready to talk. That is why there are two next steps.":
     "Niet iedereen is al toe aan een gesprek. Daarom zijn er twee vervolgstappen.",
   // Route
   "LinkedIn ad": "LinkedIn-advertentie",
   "A document of six pages that people swipe through in their feed.":
-    "Een document van zes pagina’s waar mensen in hun feed doorheen swipen.",
+    "Mensen swipen in hun feed door een document van zes pagina’s.",
   "Landing page": "Landingspagina",
   "The same words and pictures, so people know they are in the right place.":
-    "Dezelfde woorden en beelden, zodat mensen weten dat ze goed zitten.",
+    "De pagina gebruikt dezelfde woorden en beelden, zodat mensen weten dat ze goed zitten.",
   Form: "Formulier",
   "Name, work email and organisation. The same three fields for both steps.":
-    "Naam, zakelijk e-mailadres en organisatie. Voor beide stappen dezelfde drie velden.",
+    "Beide stappen hebben dezelfde drie velden: naam, zakelijk e-mailadres en organisatie.",
   "Follow-up": "Opvolging",
   "The worksheet by email, or a call within two working days.":
-    "Het werkblad per e-mail, of een telefoontje binnen twee werkdagen.",
+    "Mensen krijgen het werkblad per e-mail of worden binnen twee werkdagen gebeld.",
   "One story, from feed to form": "Eén verhaal, van feed tot formulier",
   "Every step picks up where the last one stopped. The headline in the ad is the headline on the page.":
     "Elke stap gaat verder waar de vorige stopte. De kop in de advertentie is ook de kop op de pagina.",
@@ -52,28 +52,28 @@ export const NL = {
     "Telefoon met een kaart voor het Rijk, met vier voorbeeldfuncties",
   "Is this about us?": "Gaat dit over ons?",
   "Three cards: central government, municipalities and water boards.":
-    "Drie kaarten: Rijk, gemeenten en waterschappen.",
+    "Er zijn drie kaarten: voor het Rijk, voor gemeenten en voor waterschappen.",
   "Phone with client results in white and orange on black":
     "Telefoon met klantresultaten in wit en oranje op zwart",
   "Does it work?": "Werkt het?",
   "Client results, with the client named next to every figure.":
-    "Resultaten van klanten, met bij elk cijfer de naam van de klant.",
+    "Bij elk cijfer staat de naam van de klant die het resultaat behaalde.",
   "Phone with step one and two of the way of working": "Telefoon met stap één en twee van de werkwijze",
   "What do you do?": "Wat doen jullie?",
   "The work in clear steps: what the sourcers do, what the team keeps doing.":
-    "Het werk in duidelijke stappen: wat de sourcers doen en wat het team zelf blijft doen.",
+    "In duidelijke stappen lees je wat de sourcers doen en wat het team zelf blijft doen.",
   "Phone with a list of questions about talent sourcing": "Telefoon met een lijst vragen over talent sourcing",
   "What if…?": "Wat als…?",
   "Ten questions recruiters ask, answered in plain words.":
-    "Tien vragen van recruiters, in gewone taal beantwoord.",
+    "Tien vragen van recruiters worden in gewone taal beantwoord.",
   "Phone with the worksheet form: name, work email and organisation":
     "Telefoon met het formulier voor het werkblad: naam, zakelijk e-mailadres en organisatie",
   "What now?": "Wat nu?",
   "Two forms side by side on desktop, one after the other on a phone.":
-    "Twee formulieren: naast elkaar op desktop, onder elkaar op een telefoon.",
+    "De twee formulieren staan op desktop naast elkaar en op een telefoon onder elkaar.",
   "One page that answers one question at a time": "Eén pagina die steeds één vraag beantwoordt",
   "A visitor from LinkedIn does not know the company yet. The order of the page follows the questions in their head.":
-    "Een bezoeker vanaf LinkedIn kent het bedrijf nog niet. De volgorde van de pagina volgt de vragen in hun hoofd.",
+    "Een bezoeker die via LinkedIn komt, kent het bedrijf nog niet. De pagina beantwoordt daarom de vragen in de volgorde waarin ze opkomen.",
   "Five screens of the page": "Vijf schermen van de pagina",
   // Style
   Orange: "Oranje",
@@ -87,14 +87,14 @@ export const NL = {
   "The labels in the hero show how contact grows: from starting over to back in the picture.":
     "De labels bovenaan laten zien hoe contact groeit: van opnieuw beginnen tot weer in beeld.",
   "A rocket that takes off": "Een raket die opstijgt",
-  "It picks up the name and points to the cards below.": "Die verwijst naar de naam en wijst naar de kaarten eronder.",
+  "It picks up the name and points to the cards below.": "De raket verwijst naar de naam en wijst naar de kaarten eronder.",
   "Readable buttons": "Leesbare knoppen",
   "White on bright orange had a contrast of 2.98 to 1. A deeper orange brought it to at least 4.59.":
-    "Wit op feloranje had een contrast van 2,98 op 1. Met donkerder oranje werd dat minstens 4,59.",
+    "Wit op feloranje had een contrast van 2,98 op 1. Met een donkerder oranje werd dat minstens 4,59 op 1.",
   "Part of the page with three cards, a rocket that takes off and soft clouds":
     "Deel van de pagina met drie kaarten, een raket die opstijgt en zachte wolken",
   Colours: "Kleuren",
-  "Loud headlines, calm answers": "Luide koppen, rustige antwoorden",
+  "Loud headlines, calm answers": "Opvallende koppen, rustige antwoorden",
   // Forms
   "First version of the two forms. The worksheet form has an optional third question.":
     "Eerste versie van de twee formulieren. Het formulier voor het werkblad heeft een optionele derde vraag.",
@@ -105,10 +105,10 @@ export const NL = {
     "Nieuwe versie van de twee formulieren, allebei met naam, zakelijk e-mailadres en organisatie",
   "Live version": "Liveversie",
   "Both ask for the same three things, and the text says what you get.":
-    "Beide vragen om dezelfde drie dingen, en de tekst zegt wat je krijgt.",
+    "Beide vragen om dezelfde drie dingen en in de tekst staat wat je krijgt.",
   "Two forms that ask for less thinking": "Twee formulieren die minder denkwerk vragen",
   "I looked at every field and every line of text, and kept what helps someone decide.":
-    "Ik bekeek elk veld en elke regel tekst, en hield over wat iemand helpt om te kiezen.",
+    "Ik bekeek elk veld en elke regel tekst, en liet alleen staan wat iemand helpt om te kiezen.",
   "Form with an incomplete email address. A red line below the field says: enter a valid email address.":
     "Formulier met een onvolledig e-mailadres. Een rode regel onder het veld vraagt om een geldig e-mailadres.",
   "Help at the field, not at the end": "Hulp bij het veld, niet aan het eind",
@@ -127,7 +127,7 @@ export const NL = {
   "Photos are sent in the size the screen needs.": "Foto’s worden geladen in het formaat dat het scherm nodig heeft.",
   "Questions as people ask them": "Vragen zoals mensen ze stellen",
   "Ten questions, each with an answer that makes sense on its own.":
-    "Tien vragen, elk met een antwoord dat je los kunt begrijpen.",
+    "Er staan tien vragen op de pagina, met antwoorden die je ook los van elkaar begrijpt.",
   "The same answer for people and machines": "Hetzelfde antwoord voor mens en machine",
   "The marked-up text matches the visible text, word for word.":
     "De tekst in de code is woord voor woord gelijk aan de zichtbare tekst.",
@@ -157,15 +157,15 @@ export const NL = {
     "Laatste pagina: kijk of het past, met een knop en een raket die opstijgt",
   "The page, told in six swipes": "De pagina, verteld in zes swipes",
   "The ad uses the same headlines, colours and people. Light and dark take turns, so every swipe feels like a step.":
-    "De advertentie gebruikt dezelfde koppen, kleuren en mensen. Licht en donker wisselen elkaar af, zodat elke swipe als een stap voelt.",
+    "De advertentie gebruikt dezelfde koppen, kleuren en mensen. Licht en donker wisselen elkaar af, zodat elke swipe als een stap vooruit voelt.",
   "Six pages of the LinkedIn ad": "Zes pagina’s van de LinkedIn-advertentie",
   // Changes
   "A clearer promise": "Een duidelijkere belofte",
   "“You do the interviews” became “you build on it”. That says what the client keeps.":
-    "“Jullie voeren de gesprekken” werd “jullie bouwen erop voort”. Dat zegt wat de klant overhoudt.",
-  "One case, not four figures": "Eén case, geen vier cijfers",
+    "“Jullie voeren de gesprekken” werd “jullie bouwen erop voort”. Dat vertelt wat de klant eraan overhoudt.",
+  "One case, not four figures": "Eén case in plaats van vier cijfers",
   "Four loose numbers from three clients became one story from one ministry.":
-    "Vier losse cijfers van drie klanten werden één verhaal van één ministerie.",
+    "Vier losse cijfers van drie klanten werden één verhaal over één ministerie.",
   "A button where people look": "Een knop waar mensen kijken",
   "“The link is in the first comment” works for a post. An ad needs a button.":
     "“De link staat in de eerste reactie” werkt bij een post. Een advertentie heeft een knop nodig.",
@@ -183,22 +183,22 @@ export const NL = {
     "De regels waren verbonden met “of”. Wie aan één ervan voldeed, hoorde erbij.",
   "23,000": "23.000",
   "Only recruiters. Still every recruiter in the Netherlands.":
-    "Alleen recruiters. Maar nog wel alle recruiters in Nederland.",
+    "Dit zijn alleen recruiters, maar nog wel alle recruiters in Nederland.",
   "2,600": "2.600",
   "Recruiters and a government sector: both have to be true.":
-    "Recruiter én werkzaam bij de overheid: het moet allebei kloppen.",
+    "Iemand moet recruiter zijn én bij de overheid werken.",
   "1,400": "1.400",
   "Communication agencies taken out. The right people are left.":
-    "Communicatiebureaus eruit gehaald. De juiste mensen blijven over.",
+    "De communicatiebureaus zijn eruit gehaald. Zo blijven de juiste mensen over.",
   "A document, not loose pictures": "Een document, geen losse beelden",
   "Six pages in portrait, just as designed, with a button below.":
-    "Zes staande pagina’s, precies zoals ontworpen, met een knop eronder.",
+    "De zes staande pagina’s zien er precies zo uit als ik ze heb ontworpen, met een knop eronder.",
   "Two texts, one design": "Twee teksten, één ontwerp",
   "Version A asks a question. Version B makes a promise. The rest is the same.":
     "Versie A stelt een vraag. Versie B doet een belofte. De rest is gelijk.",
   "Only on LinkedIn": "Alleen op LinkedIn",
   "No partner apps and no “similar” people. A small group needs precise reach.":
-    "Geen apps van partners en geen “vergelijkbare” mensen. Een kleine groep vraagt om precisie.",
+    "De advertentie verschijnt niet in apps van partners en niet bij “vergelijkbare” mensen. Een kleine groep vraagt om precisie.",
   "From 3.7 million to 1,400 people": "Van 3,7 miljoen naar 1.400 mensen",
   "I set the campaign up in LinkedIn Campaign Manager. Most of the work was making the audience smaller.":
     "Ik zette de campagne op in LinkedIn Campaign Manager. Het meeste werk zat in het kleiner maken van de doelgroep.",
@@ -208,10 +208,10 @@ export const NL = {
   "We can see which part of the page leads to a form.": "Zo zien we welk deel van de pagina naar een formulier leidt.",
   "Two forms, two counts": "Twee formulieren, twee tellingen",
   "Worksheet and call are measured apart, without names or email addresses.":
-    "Werkblad en gesprek meten we apart, zonder namen of e-mailadressen.",
-  "Links that tell the source": "Links die de bron vertellen",
+    "Het werkblad en het gesprek meten we apart, zonder namen of e-mailadressen.",
+  "Links that tell the source": "Links die de bron laten zien",
   "Each ad text has its own tag, from the click to the request.":
-    "Elke advertentietekst heeft een eigen code, van klik tot aanvraag.",
+    "Elke advertentietekst heeft een eigen code, die meegaat van de klik tot de aanvraag.",
   "First yes, then measure": "Eerst ja, dan meten",
   "The LinkedIn tag loads only after a visitor accepts marketing cookies.":
     "De LinkedIn-tag laadt pas als een bezoeker marketingcookies accepteert.",
@@ -221,11 +221,11 @@ export const NL = {
   // Status
   "Which text brings the right people?": "Welke tekst brengt de juiste mensen?",
   "The question or the promise, counted in requests and not only in clicks.":
-    "De vraag of de belofte, geteld in aanvragen en niet alleen in klikken.",
+    "Ik vergelijk de vraag en de belofte op het aantal aanvragen, niet alleen op klikken.",
   "Which step do they choose?": "Welke stap kiezen ze?",
-  "The worksheet, the call, or first one and then the other.": "Het werkblad, het gesprek, of eerst het een en dan het ander.",
+  "The worksheet, the call, or first one and then the other.": "Dat kan het werkblad zijn, het gesprek, of eerst het een en dan het ander.",
   "Do AI tools mention the page?": "Noemen AI-tools de pagina?",
-  "By asking them the questions from the page.": "Door ze de vragen van de pagina te stellen.",
+  "By asking them the questions from the page.": "Dat test ik door ze de vragen van de pagina te stellen.",
   "Where it stands": "Hoe het ervoor staat",
   "The page and both forms are live. The ad was set up for a short test before Christmas, with a restart planned in January, when recruiters are back at work.":
     "De pagina en beide formulieren staan live. De advertentie is klaargezet voor een korte test voor kerst, met een herstart in januari, als recruiters weer aan het werk zijn.",

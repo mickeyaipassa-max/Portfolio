@@ -65,7 +65,7 @@ const HOW_I_WORK: Record<Lang, [Service, Service, Service, Service]> = {
       tag: "Afstemmen & opleveren",
       title: "Mensen meenemen",
       description:
-        "Ik werk nauw samen met product, tech en stakeholders om op één lijn te komen, keuzes te maken en van ideeën verzorgde, schaalbare ervaringen te maken.",
+        "Ik werk nauw samen met productteams, developers en stakeholders. Zo komen we op één lijn, maken we keuzes en werken we ideeën uit tot verzorgde, schaalbare ervaringen.",
     },
   ],
 };

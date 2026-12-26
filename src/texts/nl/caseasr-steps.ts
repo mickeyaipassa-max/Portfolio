@@ -10,11 +10,11 @@ export const NL = {
   "Goal: Provide users with an overview of their selected products and information. Also to finalize the application with informed consent and clarity.":
     "Doel: een overzicht geven van de gekozen producten en gegevens, zodat mensen goed geïnformeerd akkoord gaan.",
   "Goal: Confirm the successful submission of the application.": "Doel: bevestigen dat de aanvraag goed is verstuurd.",
-  "Foundation, six steps six goals": "De basis, zes stappen zes doelen",
+  "Foundation, six steps six goals": "De basis, zes stappen, zes doelen",
   "Foundation,": "De basis,",
-  "six steps six goals": "zes stappen zes doelen",
+  "six steps six goals": "zes stappen, zes doelen",
   "The design decisions at a glance. Each step shows the existing screen and its purpose within the insurance application flow.":
-    "De ontwerpkeuzes in één oogopslag. Elke stap laat het bestaande scherm zien en wat het doel ervan is binnen de aanvraagflow.",
+    "Dit zijn de ontwerpkeuzes in één oogopslag. Bij elke stap zie je het bestaande scherm en het doel ervan binnen de aanvraagflow.",
   Steps: "Stappen",
   Step: "Stap",
   of: "van",

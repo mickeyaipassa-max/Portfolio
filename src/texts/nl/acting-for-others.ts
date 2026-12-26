@@ -18,15 +18,15 @@ export const NL = {
   // Audience
   "One form, two very different people": "Eén formulier, twee heel verschillende mensen",
   "Some administrators do this once, for a relative or someone they know. Others do it for a living, for several clients at once. The form starts with that difference and only shows the questions that fit.":
-    "Sommige bewindvoerders doen dit één keer, voor een familielid of bekende. Voor anderen is het hun beroep, voor meerdere klanten tegelijk. Het formulier begint bij dat verschil en toont alleen de vragen die passen.",
+    "Sommige bewindvoerders doen dit één keer, voor een familielid of bekende. Anderen doen het beroepsmatig, voor meerdere klanten tegelijk. Het formulier begint bij dat verschil en toont alleen de vragen die van toepassing zijn.",
   Private: "Particulier",
   "For a relative or acquaintance": "Voor een familielid of bekende",
-  "Asks for name and date of birth, as shown on an ID.": "Vraagt naam en geboortedatum, zoals op het identiteitsbewijs.",
+  "Asks for name and date of birth, as shown on an ID.": "Het formulier vraagt naar de naam en geboortedatum zoals die op het identiteitsbewijs staan.",
   "The questions for a private administrator": "De vragen voor een particuliere bewindvoerder",
   Professional: "Zakelijk",
   "For a company or organisation": "Voor een bedrijf of organisatie",
   "Asks for the registered name and Chamber of Commerce number, and offers a separate email address per client.":
-    "Vraagt de statutaire naam en het KVK-nummer, en biedt per klant een apart e-mailadres.",
+    "Het formulier vraagt naar de statutaire naam en het KVK-nummer. Per klant is een apart e-mailadres mogelijk.",
   "The questions for a professional administrator": "De vragen voor een zakelijke bewindvoerder",
   "One subject at a time, and always clear": "Eén onderwerp tegelijk, en altijd duidelijk",
   "what happens next": "wat er daarna gebeurt",
@@ -34,14 +34,14 @@ export const NL = {
   Administrator: "Bewindvoerder",
   "Who are you, and how can a.s.r. reach you?": "Wie ben je, en hoe kan a.s.r. je bereiken?",
   "Case details": "Bewindgegevens",
-  "The court case number, the dates and the court order.": "Het zaaknummer, de data en de beschikking van de rechtbank.",
+  "The court case number, the dates and the court order.": "Vul het zaaknummer en de data in en voeg de beschikking van de rechtbank toe.",
   Client: "Klant",
   "Who are you acting for?": "Voor wie regel je dit?",
   "Check and send": "Controleren en verzenden",
-  "All answers together, before anything is sent.": "Alle antwoorden bij elkaar, voordat er iets wordt verstuurd.",
+  "All answers together, before anything is sent.": "Je ziet alle antwoorden bij elkaar voordat er iets wordt verstuurd.",
   "Four steps, four subjects": "Vier stappen, vier onderwerpen",
   "Yourself, the case, your client, and a final check. Each step is about one thing, so there’s never more to think about than that.":
-    "Jijzelf, het bewind, je klant en een laatste controle. Elke stap gaat over één ding, dus je hoeft nooit over meer tegelijk na te denken.",
+    "Het formulier gaat over jezelf, het bewind en je klant, en eindigt met een laatste controle. Elke stap gaat over één onderwerp, zodat je nooit over meer dingen tegelijk hoeft na te denken.",
   Step: "Stap",
   "of the form on a phone": "van het formulier op een telefoon",
   "The first answer shapes the rest": "Het eerste antwoord bepaalt de rest",
@@ -49,8 +49,8 @@ export const NL = {
     "Particulier of zakelijk is de allereerste vraag. Die bepaalt welke velden je ziet.",
   "Clear how far along you are": "Duidelijk hoe ver je bent",
   "Every step opens with a progress bar: what is done and what is still to come.":
-    "Elke stap begint met een voortgangsbalk: wat is klaar en wat komt er nog.",
-  "Buttons that say where they go": "Knoppen die zeggen waar ze heen gaan",
+    "Elke stap begint met een voortgangsbalk die laat zien wat klaar is en wat er nog komt.",
+  "Buttons that say where they go": "Knoppen die zeggen waar je heen gaat",
   "” (to client) instead of just “next”. The way back has a name as well.":
     "” in plaats van alleen “volgende”. Ook de weg terug heeft een naam.",
   // Details
@@ -59,10 +59,10 @@ export const NL = {
     "Bestandstypen en maximale grootte staan boven de uploadknop, niet achteraf in een foutmelding.",
   "Errors that help you on": "Foutmeldingen die je verder helpen",
   "“You haven’t entered anything. Enter your client’s first name.” What’s wrong, and what to do about it.":
-    "“Je hebt niets ingevuld. Vul de voornaam van je cliënt in.” Wat er mis is, en wat je eraan doet.",
+    "“Je hebt niets ingevuld. Vul de voornaam van je cliënt in.” De melding zegt wat er mis is en wat je eraan kunt doen.",
   "Less to type": "Minder typen",
   "A postcode and house number are enough. Street and town are looked up automatically.":
-    "Een postcode en huisnummer zijn genoeg. Straat en plaats worden automatisch opgezocht.",
+    "Een postcode en huisnummer zijn genoeg. De straat en plaats worden automatisch opgezocht.",
   "One request less": "Eén aanvraag minder",
   "After registering, administrators automatically receive information about the client’s insurance and any overdue payments.":
     "Na het aanmelden krijgen bewindvoerders automatisch informatie over de verzekeringen van de klant en eventuele betalingsachterstanden.",
@@ -73,7 +73,7 @@ export const NL = {
   // Certainty
   "Certainty before and after sending": "Zekerheid voor en na het versturen",
   "Registering has consequences for someone else. So there’s a moment to check everything first, and a clear explanation afterwards.":
-    "Aanmelden heeft gevolgen voor iemand anders. Daarom is er eerst een moment om alles te controleren, en daarna een duidelijke uitleg.",
+    "Aanmelden heeft gevolgen voor iemand anders. Daarom kun je eerst alles controleren en krijg je daarna een duidelijke uitleg.",
   "Overview of all answers, with a change link for each part": "Overzicht van alle antwoorden, met per onderdeel een link om te wijzigen",
   "Before: every part has its own “": "Vooraf: elk onderdeel heeft een eigen link “",
   "” (change) link": "”",
@@ -88,9 +88,9 @@ export const NL = {
   // More
   "More than a form": "Meer dan een formulier",
   "Registering is only the beginning. A page for administrators brings everything together that they may need to arrange for a client: from requesting a policy to ending the administration.":
-    "Aanmelden is pas het begin. Een pagina voor bewindvoerders brengt alles samen wat ze voor een klant moeten kunnen regelen: van een polis opvragen tot het bewind beëindigen.",
+    "Aanmelden is pas het begin. Een pagina voor bewindvoerders brengt alles samen wat ze voor een klant moeten kunnen regelen: van het opvragen van een polis tot het beëindigen van het bewind.",
   "Next to that, it answers four common situations, such as an overdue payment or taking over a client. The explanation opens on the same page, in plain language.":
-    "Daarnaast geeft de pagina antwoord bij vier veelvoorkomende situaties, zoals een betalingsachterstand of een klant overnemen. De uitleg opent op dezelfde pagina, in gewone taal.",
+    "Daarnaast helpt de pagina bij vier veelvoorkomende situaties, zoals een betalingsachterstand of het overnemen van een klant. De uitleg opent op dezelfde pagina, in gewone taal.",
   "Four common situations for administrators": "Vier veelvoorkomende situaties voor bewindvoerders",
   "Explanation about an overdue payment": "Uitleg over een betalingsachterstand",
   "Just as clear on a phone": "Net zo duidelijk op een telefoon",

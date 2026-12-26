@@ -14,7 +14,7 @@ const TEXT: Record<Lang, { greeting: string; bio: string; work: string; contact:
   },
   nl: {
     greeting: "Ik ben",
-    bio: "Senior Product Designer. Ik maak van complexe vraagstukken intuïtieve digitale ervaringen, door samen te werken, te experimenteren en met een gezonde dosis nieuwsgierigheid.",
+    bio: "Als Senior Product Designer maak ik van complexe vraagstukken intuïtieve digitale ervaringen. Dat doe ik door samen te werken, te experimenteren en altijd nieuwsgierig te blijven.",
     work: "Bekijk mijn werk",
     contact: "Neem contact op",
   },

@@ -23,19 +23,19 @@ export const NL = {
   "Desktop page with the title Eletre, a letter to partners and a photo of the car":
     "Desktoppagina met de titel Eletre, een brief aan partners en een foto van de auto",
   "The invitation": "De uitnodiging",
-  "A letter to partners, with one button to book a day.": "Een brief aan partners, met één knop om een dag te boeken.",
+  "A letter to partners, with one button to book a day.": "De brief aan partners heeft één knop om een dag te boeken.",
   "Dark booking form with yellow lines and a yellow confirm button":
     "Donker boekingsformulier met gele lijnen en een gele bevestigknop",
   "The booking": "De boeking",
   "Name, email and diet, plus a promise to keep the car a secret.":
-    "Naam, e-mail en dieetwensen, plus de belofte om de auto geheim te houden.",
+    "Gasten vullen hun naam, e-mailadres en dieetwensen in en beloven de auto geheim te houden.",
   "Long desktop page with the car, the location, three key figures and the interior":
     "Lange desktoppagina met de auto, de locatie, drie kerncijfers en het interieur",
   "The details": "De details",
-  "The address, travel times and parking, next to the car.": "Het adres, reistijden en parkeren, naast de auto.",
+  "The address, travel times and parking, next to the car.": "Het adres, de reistijden en de parkeerinformatie staan naast de auto.",
   "First, a private preview": "Eerst een besloten preview",
   "Before the world saw the car, partners were invited to Vianen in the Netherlands, in March 2022. They got their own page.":
-    "Voordat de wereld de auto zag, waren partners in maart 2022 uitgenodigd in Vianen. Zij kregen een eigen pagina.",
+    "Voordat de wereld de auto zag, werden partners in maart 2022 uitgenodigd in Vianen. Zij kregen een eigen pagina.",
   // Screens
   "Secure your spot": "Reserveer je plek",
   "The invitation opens with the car and one question: are you coming?":
@@ -44,22 +44,22 @@ export const NL = {
   "Guests share the event through WhatsApp, email or Facebook.":
     "Gasten delen het event via WhatsApp, e-mail of Facebook.",
   "Stay the night": "Blijf slapen",
-  "Hotel suggestions, with an address and a phone number.": "Hoteltips, met een adres en telefoonnummer.",
+  "Hotel suggestions, with an address and a phone number.": "Gasten krijgen hoteltips met een adres en telefoonnummer.",
   "Find the way": "Vind de weg",
-  "The address in Monaco and two places to park.": "Het adres in Monaco en twee plekken om te parkeren.",
+  "The address in Monaco and two places to park.": "Hier staan het adres in Monaco en twee plekken om te parkeren.",
   "Count down": "Tel af",
   "Days, hours, minutes and seconds until the event starts.":
-    "Dagen, uren, minuten en seconden tot het event begint.",
-  "Then Monaco: everything on one website": "Dan Monaco: alles op één website",
+    "De klok telt de dagen, uren, minuten en seconden af tot het event begint.",
+  "Then Monaco: everything on one website": "Daarna Monaco: alles op één website",
   "The site for the main event takes a guest from the invitation to the front door. Each part answers one question, on one screen.":
     "De site voor het grote event brengt een gast van de uitnodiging tot aan de voordeur. Elk onderdeel beantwoordt één vraag, op één scherm.",
   // Devices
   "Tablet with the yellow location page": "Tablet met de gele locatiepagina",
   Location: "Locatie",
-  "The car runs off the screen, the address stands next to it.": "De auto loopt het scherm uit, het adres staat ernaast.",
+  "The car runs off the screen, the address stands next to it.": "De auto loopt het scherm uit en het adres staat ernaast.",
   "Tablet with the countdown: See you in Monaco": "Tablet met de aftelklok: See you in Monaco",
   Countdown: "Aftellen",
-  "A yellow photo, a short line and four numbers.": "Een gele foto, een korte zin en vier getallen.",
+  "A yellow photo, a short line and four numbers.": "Een gele foto, een korte zin en vier getallen zijn genoeg.",
   "Tablet with a calendar to choose a date and time": "Tablet met een kalender om een datum en tijd te kiezen",
   "Pick a time": "Kies een tijd",
   "Guests choose the date and confirm in one window.": "Gasten kiezen de datum en bevestigen in één venster.",
@@ -80,7 +80,7 @@ export const NL = {
     "Boven elk onderdeel staat dezelfde pijl, die naar de inhoud wijst.",
   "The car breaks the frame": "De auto breekt uit het kader",
   "Photos run to the edge of the screen, so the car feels bigger than the phone.":
-    "Foto’s lopen door tot de rand van het scherm, zodat de auto groter voelt dan de telefoon.",
+    "Foto’s lopen door tot de rand van het scherm, zodat de auto groter lijkt dan de telefoon.",
   "Lotus yellow": "Lotus-geel",
   Black: "Zwart",
   White: "Wit",
@@ -91,19 +91,19 @@ export const NL = {
   // Mobile
   "Choose a language first": "Eerst een taal kiezen",
   "The language menu sits at the top of the opening screen.": "Het taalmenu staat bovenaan het openingsscherm.",
-  "Ready to tap": "Klaar om te tikken",
+  "Ready to tap": "Makkelijk aan te tikken",
   "Large share buttons, and hotel numbers in link colour.":
-    "Grote deelknoppen, en telefoonnummers van hotels in de linkkleur.",
+    "De deelknoppen zijn groot en de telefoonnummers van hotels hebben de linkkleur.",
   "Short text": "Korte teksten",
-  "A title, a few lines and the details a guest needs.": "Een titel, een paar regels en de details die een gast nodig heeft.",
+  "A title, a few lines and the details a guest needs.": "Elk scherm heeft een titel, een paar regels tekst en de details die een gast nodig heeft.",
   "Made for the phone in your hand": "Gemaakt voor de telefoon in je hand",
   "An invitation is opened on the go, and so is the route on the day itself.":
     "Een uitnodiging open je onderweg, en de route op de dag zelf ook.",
   // Recommendation
   "“Mickey is fantastic to work with. He combines a strong knowledge of UX with great design skills and zero ego.":
-    "“Het is fantastisch om met Mickey te werken. Hij combineert een sterke kennis van UX met geweldige ontwerpvaardigheden en nul ego.",
+    "“Het is fantastisch om met Mickey te werken. Hij combineert veel kennis van UX met geweldige ontwerpvaardigheden en heeft totaal geen ego.",
   "He can easily tell clients what the best options are, but also listen and collaborate very well on other’s ideas. As part of my team, he worked on designing and launching complex brand websites, eCom sites and IOT interface designs.”":
-    "Hij vertelt klanten met gemak wat de beste opties zijn, maar kan ook heel goed luisteren en meewerken aan ideeën van anderen. In mijn team werkte hij aan het ontwerp en de lancering van complexe merkwebsites, webshops en interfaces voor IoT.”",
+    "Hij vertelt klanten met gemak wat de beste opties zijn, maar kan ook heel goed luisteren en samenwerken aan ideeën van anderen. In mijn team werkte hij aan het ontwerp en de lancering van complexe merkwebsites, webshops en interfaces voor IoT.”",
   "Portrait of Fanny Favre": "Portret van Fanny Favre",
   "Event Manager, Lotus Cars Europe": "Event Manager, Lotus Cars Europe (vertaald uit het Engels)",
   // Closing

@@ -20,9 +20,9 @@ const TEXT: Record<Lang, { title: string; subheading: string; paragraphs: string
     subheading: "Ontwerpen hoort al mijn hele leven bij mij!",
     paragraphs: [
       "Ik ontwerp al zo lang ik me kan herinneren. Als kind maakte ik nieuwe versies van gamecovers en LP-hoezen, gewoon omdat ik dacht dat het beter kon. Die nieuwsgierigheid bracht me naar het Grafisch Lyceum en later naar de Willem de Kooning Academie, waar ontwerpen meer werd dan een interesse: het werd mijn vak.",
-      "Ik begon mijn carrière in branding, met visuele identiteiten en de manier waarop merken zich laten zien. Gaandeweg verschoof mijn nieuwsgierigheid van hoe dingen eruitzien naar hoe ze werken, hoe mensen zich gedragen en waarom ze bepaalde keuzes maken.",
+      "Ik begon mijn carrière in branding. Daar werkte ik aan visuele identiteiten en aan de manier waarop merken zich laten zien. Gaandeweg verschoof mijn nieuwsgierigheid van hoe dingen eruitzien naar hoe ze werken, hoe mensen zich gedragen en waarom ze bepaalde keuzes maken.",
       "Zo kwam ik terecht bij digital product design. Daar komen business, menselijk gedrag en design samen en kan ik iets maken dat echt waarde toevoegt.",
-      "Vandaag loopt mijn werk uiteen van het kleinste visuele detail tot het ontrafelen van complexe klantreizen, die ik terugbreng tot eenvoudige, intuïtieve digitale ervaringen. Andere uitdagingen, maar dezelfde nieuwsgierigheid als toen ik die covers opnieuw ontwierp: hoe kan dit beter, voor de mensen die het gebruiken en voor het doel dat het moet dienen?",
+      "Tegenwoordig werk ik aan alles van het kleinste visuele detail tot complexe klantreizen, die ik ontrafel en terugbreng tot eenvoudige, intuïtieve digitale ervaringen. De uitdagingen zijn anders, maar mijn nieuwsgierigheid is nog dezelfde als toen ik die covers opnieuw ontwierp: hoe kan dit beter, voor de mensen die het gebruiken en voor het doel dat het moet dienen?",
     ],
   },
 };

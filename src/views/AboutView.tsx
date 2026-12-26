@@ -71,14 +71,14 @@ const HOW_I_WORK: Record<Lang, WorkStep[]> = {
       icon: "/icon-card/search.svg",
       title: "Beginnen met waarom",
       description:
-        "Voordat ik aan oplossingen begin, wil ik het probleem en de context begrijpen en weten wanneer het geslaagd is. Een helder doel zorgt later voor betere keuzes.",
+        "Voordat ik aan oplossingen begin, wil ik het probleem en de context begrijpen en weten wanneer een oplossing geslaagd is. Een helder doel zorgt later voor betere keuzes.",
       tag: "Begrijpen",
     },
     {
       icon: "/icon-card/pie-chart.svg",
       title: "Gedrag begrijpen",
       description:
-        "Wat mensen zeggen en wat ze doen, is niet altijd hetzelfde. Met onderzoek, data en observatie begrijp ik gedrag, ontdek ik waar het stroef loopt en zie ik kansen.",
+        "Wat mensen zeggen en wat ze doen, is niet altijd hetzelfde. Met onderzoek, data en observaties leer ik gedrag begrijpen, ontdek ik waar het stroef loopt en vind ik kansen.",
       tag: "Verkennen & leren",
     },
     {
@@ -92,7 +92,7 @@ const HOW_I_WORK: Record<Lang, WorkStep[]> = {
       icon: "/icon-card/message-circle.svg",
       title: "Niets aannemen",
       description:
-        "Design zit vol aannames. Ik maak er hypotheses van en leer met feedback, tests en data wat werkt en wat niet.",
+        "Design zit vol aannames. Ik maak er hypotheses van en ontdek met feedback, tests en data wat werkt en wat niet.",
       tag: "Valideren",
     },
     {
@@ -106,7 +106,7 @@ const HOW_I_WORK: Record<Lang, WorkStep[]> = {
       icon: "/icon-card/youtube.svg",
       title: "Kan dit beter?",
       description:
-        "Beter is niet alleen mooier of makkelijker in gebruik. Het is de juiste ervaring voor de mensen die het gebruiken, terwijl het product zijn doel bereikt.",
+        "Beter is niet alleen mooier of makkelijker in gebruik. Een beter product geeft gebruikers de juiste ervaring én bereikt zijn doel.",
       tag: "Blijven vragen",
     },
   ],
@@ -114,7 +114,7 @@ const HOW_I_WORK: Record<Lang, WorkStep[]> = {
 
 const INTRO: Record<Lang, string> = {
   en: "Good design starts with understanding what we’re trying to achieve, for the people using the product and for the organisation behind it. I don’t believe in following a design process just for the sake of it. Every challenge is different. What matters is asking the right questions, making ideas tangible and learning as quickly as possible.",
-  nl: "Goed design begint met begrijpen wat we willen bereiken, voor de mensen die het product gebruiken en voor de organisatie erachter. Ik geloof niet in een ontwerpproces volgen omdat het nu eenmaal zo hoort. Elke uitdaging is anders. Het gaat erom dat je de juiste vragen stelt, ideeën tastbaar maakt en zo snel mogelijk leert.",
+  nl: "Goed design begint met begrijpen wat we willen bereiken, voor de mensen die het product gebruiken en voor de organisatie erachter. Ik geloof er niet in om een ontwerpproces te volgen omdat het nu eenmaal zo hoort. Elke uitdaging is anders. Het gaat erom dat je de juiste vragen stelt, ideeën tastbaar maakt en zo snel mogelijk leert.",
 };
 
 export function AboutView({ lang }: { lang: Lang }) {

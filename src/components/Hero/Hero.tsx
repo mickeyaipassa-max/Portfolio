@@ -14,7 +14,7 @@ const TEXT: Record<Lang, { tagline: string; skills: string[] }> = {
     skills: ["Ux & Ui design", "Product design", "AI-Driven"],
   },
   nl: {
-    tagline: "“Ik ontwerp digitale producten, van complexe klantreis tot ervaring die zich bewijst.”",
+    tagline: "“Ik maak van complexe klantreizen digitale producten die zich bewijzen.”",
     skills: ["UX- & UI-design", "Product design", "AI-gedreven"],
   },
 };

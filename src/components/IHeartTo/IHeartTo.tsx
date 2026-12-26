@@ -50,7 +50,7 @@ const ITEMS: Record<Lang, Item[]> = {
       icon: "/ilto/icon-share.svg",
       title: "Richting geven aan complexiteit",
       description:
-        "Ik vertaal gebruikersbehoeften, bedrijfsdoelen en data naar duidelijke kansen. Met klantreizen, hypotheses en afstemming met stakeholders help ik teams focussen op wat ertoe doet.",
+        "Ik vertaal gebruikersbehoeften, bedrijfsdoelen en data naar duidelijke kansen. Met klantreizen, hypotheses en afstemming met stakeholders help ik teams om zich te richten op wat ertoe doet.",
       skills:
         "Productstrategie · Klantreizen · Data & inzichten · Hypotheses · Stakeholdermanagement",
     },
@@ -58,7 +58,7 @@ const ITEMS: Record<Lang, Item[]> = {
       icon: "/ilto/icon-user.svg",
       title: "Ervaringen ontwerpen die werken",
       description:
-        "Ik maak van inzichten een intuïtieve ervaring, van begin tot eind. Van de eerste flows en concepten tot prototypes, testen en doorlopend verbeteren.",
+        "Ik maak van inzichten een ervaring die van begin tot eind intuïtief is. Ik werk aan de eerste flows en concepten, maak en test prototypes en blijf het ontwerp verbeteren.",
       skills: "UX-design · Userflows · Prototyping · Validatie · Optimalisatie · Figma",
     },
     {
@@ -72,7 +72,7 @@ const ITEMS: Record<Lang, Item[]> = {
       icon: "/ilto/icon-inbox.svg",
       title: "Ontdekken wat AI mogelijk maakt",
       description:
-        "Ik gebruik AI in het hele ontwerpproces om sneller te verkennen, prototypes te maken en te valideren. En ik ontwerp nieuwe AI-ervaringen rond echte gebruikersbehoeften.",
+        "Ik gebruik AI in het hele ontwerpproces om sneller te verkennen, te prototypen en te valideren. Ook ontwerp ik nieuwe AI-ervaringen die uitgaan van echte gebruikersbehoeften.",
       skills: "AI-prototyping · AI-workflows · Conceptontwikkeling · Experimenteren · AI-ervaringen",
     },
   ],

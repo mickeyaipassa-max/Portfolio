@@ -78,7 +78,7 @@ const SOURCES = {
       nl: {
         title: "UX-workflow met AI",
         discipline: "AI, UX & designsysteem",
-        mediaAlt: "Een schets van een formulier op papier die verandert in een echt interfacecomponent",
+        mediaAlt: "Een papieren schets van een formulier die verandert in een echt interfacecomponent",
       },
     },
   },
@@ -96,7 +96,7 @@ const SOURCES = {
       nl: {
         title: "AI-chat als hulp op het juiste moment",
         discipline: "UX-, UI- & conversationdesign",
-        mediaAlt: "De vraag “Hulp nodig met kiezen?” als 3D-tag op de rand van de AI-chat die hij opent",
+        mediaAlt: "De vraag “Hulp nodig met kiezen?” als 3D-tag op de rand van de AI-chat die ermee opengaat",
       },
     },
   },

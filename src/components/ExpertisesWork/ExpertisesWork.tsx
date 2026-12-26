@@ -106,7 +106,7 @@ const EXPERTISES: Record<Lang, Expertise[]> = {
       tags: ["Gebruikersonderzoek", "Probleemdefinitie", "Afstemming met de business", "Roadmapping"],
       work: {
         title: "RocketSourcers — Platformstrategie",
-        text: "De productrichting bepaald op basis van gebruikersonderzoek en bedrijfsdoelen, met een gerichte roadmap als resultaat.",
+        text: "Ik heb de productrichting bepaald op basis van gebruikersonderzoek en bedrijfsdoelen. Het resultaat is een gerichte roadmap.",
         page: "rocketsourcers",
         items: [
           ["user", "Gebruikersinterviews"],
@@ -120,11 +120,11 @@ const EXPERTISES: Record<Lang, Expertise[]> = {
       icon: "chart",
       label: "UX-DESIGN & OPTIMALISATIE",
       title: "Ervaringen ontwerpen die meetbaar verschil maken.",
-      text: "Ik ontwerp en verbeter klantreizen van begin tot eind, met de focus op minder drempels en meer conversie. Oplossingen toets ik door te testen en bij te stellen, zodat ze echt iets opleveren voor gebruikers en voor het bedrijf.",
+      text: "Ik ontwerp en verbeter klantreizen van begin tot eind, met de focus op minder drempels en meer conversie. Ik test mijn oplossingen en stel ze bij, zodat ze echt iets opleveren voor gebruikers en voor het bedrijf.",
       tags: ["Klantreizen", "Prototyping", "Gebruikerstesten", "Conversieoptimalisatie"],
       work: {
         title: "a.s.r. — Aanvraagfunnels voor verzekeringen",
-        text: "De aanvraagfunnels voor de opstal-, inboedel- en aansprakelijkheidsverzekering opnieuw ontworpen, met een hogere conversie en meer verkopen als resultaat.",
+        text: "Ik heb de aanvraagfunnels voor de opstal-, inboedel- en aansprakelijkheidsverzekering opnieuw ontworpen. Dat leverde een hogere conversie en meer verkopen op.",
         page: "caseasr",
         metrics: [
           ["+51%", "Funnelconversie (opstalverzekering)"],
@@ -141,7 +141,7 @@ const EXPERTISES: Record<Lang, Expertise[]> = {
       tags: ["UI-design", "Designsystemen", "Toegankelijkheid", "Componentdesign"],
       work: {
         title: "Lotus Cars — Wereldwijde website",
-        text: "Een hoogwaardige website ontworpen waarin content centraal staat, met aandacht voor merkbeleving, prestaties en een flexibel designsysteem.",
+        text: "Ik heb een hoogwaardige website ontworpen waarin de content centraal staat, met aandacht voor merkbeleving, prestaties en een flexibel designsysteem.",
         page: "lotuscars",
         items: [
           ["grid", "Designsysteem"],
@@ -159,7 +159,7 @@ const EXPERTISES: Record<Lang, Expertise[]> = {
       tags: ["AI-prototyping", "Promptdesign", "AI-ervaringen", "Innovatie"],
       work: {
         title: "AI verkennen — Nieuwe mogelijkheden prototypen",
-        text: "Geëxperimenteerd met AI-concepten om nieuwe gebruikerservaringen te verkennen en al vroeg in het productproces te toetsen wat ze waard zijn.",
+        text: "Ik heb geëxperimenteerd met AI-concepten om nieuwe gebruikerservaringen te verkennen en al vroeg in het productproces te toetsen wat ze waard zijn.",
         page: "ai-workflow",
         items: [
           ["bulb", "Conceptontwikkeling"],

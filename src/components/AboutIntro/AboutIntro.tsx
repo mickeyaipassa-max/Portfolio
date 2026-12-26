@@ -13,8 +13,8 @@ const TEXT: Record<Lang, { lede: string; body: string; work: string; contact: st
     contact: "Contact me",
   },
   nl: {
-    lede: "Ik ben Senior Product Designer en maak van complexe vraagstukken het liefst eenvoudige ervaringen die ertoe doen.",
-    body: "Ik werk in het hele ontwerpproces: van klantreizen begrijpen en ideeën vormgeven tot prototypes maken, valideren en digitale producten tot in de details afwerken. Ik werk graag nauw samen met anderen, stel aannames ter discussie en gebruik data en AI om betere oplossingen te vinden.",
+    lede: "Ik ben Senior Product Designer. Het liefst maak ik van complexe vraagstukken eenvoudige ervaringen die ertoe doen.",
+    body: "Ik ben betrokken bij het hele ontwerpproces: ik breng klantreizen in kaart, geef ideeën vorm, maak en valideer prototypes en werk digitale producten tot in de details uit. Daarbij werk ik graag nauw samen met anderen, stel ik aannames ter discussie en gebruik ik data en AI om betere oplossingen te vinden.",
     work: "Bekijk mijn werk",
     contact: "Neem contact op",
   },

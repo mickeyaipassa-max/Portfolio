@@ -7,7 +7,7 @@ import styles from "./NotFoundView.module.css";
 
 const TEXT: Record<Lang, { title: string; accent: string; body: string; home: string }> = {
   en: { title: "Page not", accent: "found", body: "This address does not exist, or no longer does.", home: "Go to the homepage" },
-  nl: { title: "Pagina niet", accent: "gevonden", body: "Dit adres bestaat niet, of niet meer.", home: "Naar de homepage" },
+  nl: { title: "Pagina niet", accent: "gevonden", body: "Dit adres bestaat niet of niet meer.", home: "Naar de homepage" },
 };
 
 export function NotFoundView({ lang }: { lang: Lang }) {

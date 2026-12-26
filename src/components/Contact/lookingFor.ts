@@ -10,8 +10,8 @@ export const LOOKING_FOR: Record<Lang, { eyebrow: string; title: string; accent:
   },
   nl: {
     eyebrow: "Laten we samenwerken",
-    title: "Op zoek naar een product designer die van ideeën",
-    accent: "impact maakt?",
+    title: "Op zoek naar een product designer die ideeën",
+    accent: "omzet in impact?",
     body: "Ik sta open voor nieuwe kansen, van een vaste baan tot freelance opdrachten. Neem contact op, dan kijken we samen hoe ik je team kan helpen.",
   },
 };

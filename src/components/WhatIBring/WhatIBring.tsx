@@ -55,7 +55,7 @@ const CARDS: Record<Lang, BringCard[]> = {
     },
     {
       tag: "Leiderschap & samenwerking",
-      title: "Impact maken, verder dan design",
+      title: "Impact die verder gaat dan design",
       description:
         "Ik breng mensen samen rond design. Door stakeholders mee te nemen, werk zichtbaar te maken en gebruikersbehoeften te verbinden met bedrijfsdoelen, help ik teams op één lijn te komen, betere keuzes te maken en samen vooruit te gaan.",
       skills: "Stakeholdermanagement · Faciliteren · Presenteren · Afstemming · Design uitdragen",
@@ -64,14 +64,14 @@ const CARDS: Record<Lang, BringCard[]> = {
       tag: "UI & systemen",
       title: "Ervaringen maken die meegroeien",
       description:
-        "Ik let op de details die een ervaring goed laten voelen. Met een achtergrond in branding en visueel ontwerp maak ik interfaces die intuïtief, consistent en herkenbaar zijn. Daarnaast bouw ik systemen waarmee teams die kwaliteit op grote schaal vasthouden.",
+        "Ik let op de details waardoor een ervaring goed voelt. Met een achtergrond in branding en visueel ontwerp maak ik interfaces die intuïtief, consistent en herkenbaar zijn. Daarnaast bouw ik systemen waarmee teams die kwaliteit op grote schaal vasthouden.",
       skills: "UI-design · Designsystemen · Componenten · Figma · Branding · Visuele identiteit",
     },
     {
       tag: "AI-gedreven",
       title: "Ontdekken wat AI mogelijk maakt",
       description: [
-        "Ik gebruik AI als ontwerptool én als nieuw ontwerpterrein. Het helpt me sneller ideeën te verkennen, prototypes te maken en te leren, en het daagt me uit om opnieuw na te denken over hoe mensen met digitale producten omgaan.",
+        "Ik gebruik AI als ontwerptool én als nieuw ontwerpterrein. Het helpt me om sneller ideeën te verkennen, prototypes te maken en te leren. Ook daagt het me uit om opnieuw na te denken over hoe mensen met digitale producten omgaan.",
         "Ik zoek naar plekken waar AI echt iets toevoegt, niet naar plekken waar het toevallig kan.",
       ],
       skills: "AI-prototyping · AI-workflows · AI-ervaringen · Conceptontwikkeling · Experimenteren",

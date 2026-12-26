@@ -3,9 +3,9 @@ export const NL = {
   // Hero and facts
   "From picture to product": "Van plaatje naar product",
   "At a.s.r. we build everything twice: first in Figma, then in code. I designed a way of working with one source, the code. Claude does the work, a person decides.":
-    "Bij a.s.r. bouwen we alles twee keer: eerst in Figma, dan in code. Ik ontwierp een manier van werken met één bron: de code. Claude doet het werk, een mens beslist.",
+    "Bij a.s.r. bouwen we alles twee keer: eerst in Figma en daarna in code. Ik ontwierp een manier van werken met één bron: de code. Claude doet het werk en een mens beslist.",
   "A paper sketch of a form that turns into a real interface component":
-    "Een schets van een formulier op papier die verandert in een echt interfacecomponent",
+    "Een papieren schets van een formulier die verandert in een echt interfacecomponent",
   Facts: "Feiten",
   Role: "Rol",
   Scope: "Scope",
@@ -19,15 +19,15 @@ export const NL = {
     "De Figma-bibliotheek is een kopie van de code en loopt achter.",
   "Handover as translation": "Overdracht als vertaling",
   "A picture with annotations. The developer builds it again.":
-    "Een plaatje met aantekeningen. De developer bouwt het opnieuw.",
+    "De developer krijgt een plaatje met aantekeningen en bouwt het opnieuw.",
   "Repeated design checks": "Steeds weer designchecks",
-  "Several rounds per viewport, for both disciplines.": "Meerdere rondes per schermformaat, voor beide disciplines.",
+  "Several rounds per viewport, for both disciplines.": "Elk schermformaat kost beide disciplines meerdere rondes.",
   "A full backlog": "Een volle backlog",
   "New components and small changes wait. Teams build around them.":
-    "Nieuwe componenten en kleine wijzigingen blijven liggen. Teams bouwen eromheen.",
+    "Nieuwe componenten en kleine wijzigingen blijven liggen. Teams werken eromheen.",
   "Two hours of work, months of waiting": "Twee uur werk, maanden wachten",
   "It isn’t the people. We build everything twice, and that takes the hours the backlog needs. So even a small change to a pattern stays on the shelf.":
-    "Het ligt niet aan de mensen. We bouwen alles twee keer, en dat kost de uren die de backlog nodig heeft. Zo blijft zelfs een kleine wijziging op de plank liggen.",
+    "Het ligt niet aan de mensen. We bouwen alles twee keer en dat kost uren die we nodig hebben voor de backlog. Daardoor blijft zelfs een kleine wijziging op de plank liggen.",
   "Two identical houses: a glass blueprint on the left, the solid version on the right":
     "Twee dezelfde huizen: links een glazen blauwdruk, rechts de echte versie",
   "a rebuild": "nagebouwd",
@@ -47,7 +47,7 @@ export const NL = {
   "Development decides": "Development beslist",
   "One continuous loop, with the code as the source": "Eén doorlopende loop, met de code als bron",
   "Claude does the work in every phase, but a person decides. UX in the first four, development at release. Real components are the starting point and the result.":
-    "Claude doet in elke fase het werk, maar een mens beslist. UX in de eerste vier fases, development bij het opleveren. Echte componenten zijn het begin én het resultaat.",
+    "Claude doet in elke fase het werk, maar een mens beslist. In de eerste vier fases is dat UX, bij het opleveren is dat development. Echte componenten zijn het vertrekpunt én het resultaat.",
   "A ring with five green balls, one for each phase, and a person in the middle":
     "Een ring met vijf groene ballen, één per fase, en een mens in het midden",
   "A person decides": "Een mens beslist",
@@ -56,7 +56,7 @@ export const NL = {
   "Every review comment becomes a fixed rule for Claude, so we don’t have to make the same remark twice.":
     "Elke opmerking uit een review wordt een vaste regel voor Claude, zodat we niets twee keer hoeven te zeggen.",
   // Steps
-  "Finds what already exists and collects the sources": "Zoekt wat er al is en verzamelt de bronnen",
+  "Finds what already exists and collects the sources": "Zoekt uit wat er al is en verzamelt de bronnen",
   "Confirms the goal and makes the design": "Bevestigt het doel en maakt het ontwerp",
   "Reads the Figma design and writes the build plan": "Leest het Figma-ontwerp en schrijft het bouwplan",
   "on the build plan": "op het bouwplan",
@@ -66,16 +66,16 @@ export const NL = {
   "Tests with a screen reader, judges the findings": "Test met een schermlezer en beoordeelt de bevindingen",
   "Puts the review package together": "Stelt het reviewpakket samen",
   "Hands over the package": "Draagt het pakket over",
-  "after review, development opens the PR and merges": "na de review opent development de PR en voegt die samen",
-  "Development joins at the start": "Development is er vanaf het begin bij",
+  "after review, development opens the PR and merges": "na de review opent development de PR en voegt die toe aan de code",
+  "Development joins at the start": "Development doet vanaf het begin mee",
   "They decide if the change fits the next major version.":
-    "Zij bepalen of de wijziging in de volgende grote versie past.",
-  "Without a break if we can": "Als het kan zonder breuk",
+    "Development bepaalt of de wijziging in de volgende grote versie past.",
+  "Without a break if we can": "Zonder breuk als dat kan",
   "Then the old name keeps working and teams notice nothing.":
     "Dan blijft de oude naam werken en merken teams er niets van.",
-  "One team tries it first": "Eén team probeert het eerst",
+  "One team tries it first": "Eén team probeert het als eerste",
   "They test the migration note before anything is merged.":
-    "Zij testen de migratie-uitleg voordat er iets wordt samengevoegd.",
+    "Dat team test de migratie-uitleg voordat er iets wordt samengevoegd.",
   Approval: "Akkoord",
   "How we make a new component": "Zo maken we een nieuw component",
   "UX approves twice: the plan before there is any code, and the result before it is tested.":
@@ -88,11 +88,11 @@ export const NL = {
   "And if a change breaks something?": "En als een wijziging iets breekt?",
   // Example
   "of UX time, by my own estimate afterwards. There was a design to start from.":
-    "UX-tijd, naar mijn eigen schatting achteraf. Er lag al een ontwerp om mee te beginnen.",
+    "aan UX-tijd, volgens mijn eigen schatting achteraf. Er lag al een ontwerp om mee te beginnen.",
   "of Claude working on design, code, tests and documentation":
     "werk van Claude aan ontwerp, code, tests en documentatie",
   "new tests, which together touch all code of the component":
-    "nieuwe tests, die samen alle code van het component raken",
+    "nieuwe tests die samen alle code van het component raken",
   Component: "Component",
   "built with existing tokens": "gebouwd met bestaande tokens",
   "59 new ones": "59 nieuwe",
@@ -123,12 +123,12 @@ export const NL = {
   "Only after review and a green pipeline.": "Pas na een review en een groene pipeline.",
   "Development stays in control": "Development houdt de regie",
   "UX can’t push anything to production. Development is the gate.":
-    "UX kan niets naar productie sturen. Development is de poort.",
+    "UX kan niets naar productie sturen. Development is de poortwachter.",
   "A gate with a green light, where a package passes through on a path":
     "Een poort met een groen licht, waar een pakket over een pad doorheen gaat",
   // Goal
   "≤ today": "≤ nu",
-  "8 of 10": "8 van 10",
+  "8 of 10": "8 op 10",
   "review round per contribution": "reviewronde per bijdrage",
   "fewer developer hours": "minder uren voor developers",
   "merged without a rebuild": "samengevoegd zonder herbouw",
@@ -136,7 +136,7 @@ export const NL = {
   "Our goal: from six days": "Ons doel: van zes dagen",
   "to six hours": "naar zes uur",
   "For one new component, UX and development together. Today is an estimate. A pilot of twelve weeks measures both.":
-    "Voor één nieuw component, UX en development samen. De tijd van nu is een schatting. Een pilot van twaalf weken meet beide.",
+    "Dit geldt voor één nieuw component, voor UX en development samen. De huidige tijd is een schatting. In een pilot van twaalf weken meten we beide.",
   "Today, estimate": "Nu, geschat",
   "6 days": "6 dagen",
   Goal: "Doel",
