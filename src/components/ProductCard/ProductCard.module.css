@@ -99,11 +99,6 @@
   border-radius: 0;
 }
 
-.drawing {
-  width: 100%;
-  padding: 14px 6px 0;
-}
-
 .text {
   display: flex;
   flex-direction: column;
@@ -132,11 +127,11 @@
 }
 
 /* In a row the arrows line up, also when one title takes two lines. */
-.card:not(.wide) .text {
+.card .text {
   flex-grow: 1;
 }
 
-.card:not(.wide) .action {
+.card .action {
   margin-top: auto;
   padding-top: 24px;
 }
@@ -175,41 +170,10 @@
     line-height: 27px;
   }
 
-  .card:not(.wide) .text > span {
+  .card .text > span {
     height: 34px;
     padding-inline: 12px;
     font-size: 13px;
-  }
-
-  .card.wide {
-    flex-direction: row;
-    gap: 36px;
-    padding: 24px 28px;
-    text-align: left;
-  }
-
-  .wide .drawing {
-    flex: 0 0 41%;
-    padding: 0;
-  }
-
-  .wide .text {
-    flex: 1 1 0;
-    align-items: flex-start;
-    min-width: 0;
-  }
-
-  .wide .client {
-    margin-top: 0;
-  }
-
-  .wide .title {
-    font-size: 29px;
-    line-height: 39px;
-  }
-
-  .wide .action {
-    margin-top: 32px;
   }
 }
 
@@ -232,24 +196,10 @@
     line-height: 30px;
   }
 
-  .card:not(.wide) .text > span {
+  .card .text > span {
     height: 38px;
     padding-inline: 18px;
     font-size: 15px;
-  }
-
-  .card.wide {
-    gap: 64px;
-    padding: 30px 40px;
-  }
-
-  .wide .drawing {
-    flex-basis: 370px;
-  }
-
-  .wide .title {
-    font-size: 32px;
-    line-height: 42px;
   }
 }
 
@@ -261,20 +211,6 @@
   .title {
     font-size: 26px;
     line-height: 34px;
-  }
-
-  .card.wide {
-    gap: 84px;
-    padding: 36px 52px;
-  }
-
-  .wide .drawing {
-    flex-basis: 430px;
-  }
-
-  .wide .title {
-    font-size: 36px;
-    line-height: 46px;
   }
 }
 
@@ -304,29 +240,85 @@
     margin-top: 32px;
   }
 
-  .card:not(.wide) .action {
+  .card .action {
     margin-top: auto;
     padding-top: 32px;
   }
 
-  .card:not(.wide) .text > span {
+  .card .text > span {
     height: 42px;
     padding-inline: 20px;
     font-size: 16px;
   }
+}
 
-  .card.wide {
-    gap: 120px;
-    padding: 44px 72px;
+/* Narrow columns: the same card, with smaller text and less padding. */
+@media (min-width: 600px) {
+  .compact {
+    --inset: 12px;
+    padding-bottom: 28px;
   }
 
-  .wide .drawing {
-    flex-basis: 560px;
+  .compact .media {
+    aspect-ratio: 1;
   }
 
-  .wide .title {
-    font-size: 42px;
-    line-height: 52px;
+  .compact.card .title {
+    font-size: 21px;
+    line-height: 29px;
+  }
+
+  .compact.card .text > span {
+    height: 34px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .compact.card .title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .compact.card {
+    --inset: 10px;
+  }
+
+  .compact.card .title {
+    font-size: 19px;
+    line-height: 27px;
+  }
+
+  .compact.card .text > span {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .compact .contain .image {
+    padding: 8px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .compact.card {
+    --inset: 16px;
+    padding-bottom: 36px;
+  }
+
+  .compact.card .title {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .compact.card .text > span {
+    height: 38px;
+    padding-inline: 16px;
+    font-size: 15px;
   }
 }
 

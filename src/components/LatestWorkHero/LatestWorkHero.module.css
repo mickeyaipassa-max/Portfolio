@@ -4,55 +4,15 @@
   margin-top: 26px;
 }
 
+/* One size for every card: equal columns and equal rows. */
 .projects {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  margin-top: 30px;
-}
-
-.row {
-  padding-right: calc(2 * var(--stack));
-}
-
-.pair {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: inherit;
+  grid-auto-rows: 1fr;
+  gap: 30px;
+  margin-top: 30px;
+  /* Room for the plates behind the last card. */
   padding-right: calc(2 * var(--stack));
-}
-
-.pairMedia {
-  position: relative;
-  /* The shape of the screenshot, so nothing is cut off. */
-  aspect-ratio: 1500 / 889;
-}
-
-.cutOut {
-  object-fit: contain;
-}
-
-.screen {
-  object-fit: cover;
-  object-position: 0 0;
-  border-radius: 14px;
-}
-
-/* The lower part of the phone, with the bar; the top fades into the card. */
-.phone {
-  position: relative;
-  aspect-ratio: 969 / 767;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(transparent, #000 34%);
-  mask-image: linear-gradient(transparent, #000 34%);
-}
-
-.phone img {
-  position: absolute;
-  right: 7%;
-  bottom: 0;
-  width: 86%;
-  height: auto;
 }
 
 @media (min-width: 600px) {
@@ -61,29 +21,26 @@
   }
 
   .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 36px;
     margin-top: 36px;
   }
 }
 
 @media (min-width: 900px) {
-  .pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .hero {
     margin-top: 40px;
   }
 
   .projects {
-    gap: 26px;
     margin-top: 40px;
   }
 }
 
 @media (min-width: 1200px) {
   .projects {
-    gap: 36px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 28px;
     margin-top: 46px;
   }
 }
@@ -94,7 +51,7 @@
   }
 
   .projects {
-    gap: 44px;
+    gap: 48px 36px;
     margin-top: 52px;
   }
 }
@@ -105,19 +62,7 @@
   }
 
   .projects {
-    gap: 68px;
+    gap: 60px 48px;
     margin-top: 64px;
   }
-}
-
-.sketch {
-  width: 100%;
-  height: auto;
-}
-
-.photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
 }

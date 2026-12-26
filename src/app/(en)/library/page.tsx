@@ -473,7 +473,7 @@ export default function LibraryPage() {
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-semibold">Product Card</h2>
         <div className="flex flex-wrap items-start gap-10">
-          <ProductCard lang="en" {...allProjects("en").row[0]} />
+          <ProductCard lang="en" {...allProjects("en")[0]} />
         </div>
       </section>
 

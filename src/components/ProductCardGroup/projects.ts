@@ -69,6 +69,7 @@ const SOURCES = {
     page: "ai-workflow",
     client: "a.s.r. Nederland",
     mediaSrc: "/ai-workflow/sketch-to-component.webp",
+    mediaFit: "contain",
     text: {
       en: {
         title: "AI-powered UX workflow",
@@ -86,6 +87,7 @@ const SOURCES = {
     page: "contextual-help",
     client: "a.s.r. Nederland",
     mediaSrc: "/contextual-help/chat-3d-tag.webp",
+    mediaFit: "contain",
     text: {
       en: {
         title: "AI chat as contextual help",
@@ -103,7 +105,9 @@ const SOURCES = {
   administrator: {
     page: "acting-for-others",
     client: "a.s.r. Nederland",
-    mediaSrc: "/acting-for-others/hero-1.webp",
+    mediaSrc: "/acting-for-others/step-1.webp",
+    mediaFrame: true,
+    mediaPosition: "0 0",
     text: {
       en: {
         title: "Sign-up flow for administrators",
@@ -121,6 +125,7 @@ const SOURCES = {
     page: "sticky-cta",
     client: "a.s.r. Nederland",
     mediaSrc: "/sticky-cta/phone-3d.webp",
+    mediaFit: "contain",
     text: {
       en: {
         title: "Sticky call to action",
@@ -137,17 +142,17 @@ const SOURCES = {
   fotoreis: {
     page: "fotoreisshop",
     client: "Fotoreisshop",
-    mediaSrc: "/fotoreisshop/card.webp",
+    mediaSrc: "/fotoreisshop/card-square.webp",
     text: {
       en: {
         title: "Brand & website for photo trips",
         discipline: "Ux, Ui & Brand Identity",
-        mediaAlt: "The homepage of Fotoreisshop on a phone, in front of a desert landscape with a hot-air balloon",
+        mediaAlt: "The homepage of Fotoreisshop on a phone, in front of a desert landscape",
       },
       nl: {
         title: "Huisstijl & website voor fotoreizen",
         discipline: "UX-, UI- & huisstijldesign",
-        mediaAlt: "De homepage van Fotoreisshop op een telefoon, voor een woestijnlandschap met een luchtballon",
+        mediaAlt: "De homepage van Fotoreisshop op een telefoon, voor een woestijnlandschap",
       },
     },
   },
@@ -160,17 +165,12 @@ function project(key: keyof typeof SOURCES, lang: Lang): Project {
 
 /** The three cases on Home. */
 export function homeProjects(lang: Lang): Project[] {
-  return [{ ...project("ai", lang), mediaFit: "contain" }, project("campaign", lang), project("lotus", lang)];
+  return [project("ai", lang), project("campaign", lang), project("lotus", lang)];
 }
 
-/** All cases on Latest work: a row of three, the AI workflow on its own row, a pair, and Fotoreisshop and the sticky CTA each on their own row. */
-export function allProjects(lang: Lang) {
-  return {
-    row: [project("purchase", lang), project("campaign", lang), project("lotus", lang)],
-    ai: project("ai", lang),
-    help: project("help", lang),
-    administrator: project("administrator", lang),
-    fotoreis: project("fotoreis", lang),
-    sticky: project("sticky", lang),
-  };
+/** All cases on Latest work, in order. */
+export function allProjects(lang: Lang): Project[] {
+  return (["purchase", "campaign", "lotus", "ai", "help", "administrator", "fotoreis", "sticky"] as const).map((key) =>
+    project(key, lang),
+  );
 }

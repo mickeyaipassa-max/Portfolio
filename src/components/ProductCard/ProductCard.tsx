@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 import { Glass } from "@/components/Glass/Glass";
 import { IconButton } from "@/components/IconButton/IconButton";
 import { Tag } from "@/components/Tag/Tag";
@@ -21,17 +20,17 @@ type ProductCardProps = {
   mediaFit?: "cover" | "contain";
   /** The image runs up to the right edge of the card. */
   mediaBleed?: boolean;
-  /** A standing ad (4:5), whole, in the same glass as in the homepage hero. */
+  /** A standing image (4:5) in the same glass as in the homepage hero. */
   mediaFrame?: boolean;
-  /** Drawing shown instead of the image. */
-  media?: ReactNode;
+  /** Which part stays in view when the image is cropped (CSS object-position). */
+  mediaPosition?: string;
   /** Fills the width of its parent instead of a fixed width. */
   fill?: boolean;
   /** Third plate behind the card, on the widest viewport. */
   deep?: boolean;
   glow?: boolean;
-  /** From 900px up: media on the left, text beside it. */
-  wide?: boolean;
+  /** For narrow columns: two next to each other from 600px up, four from 1200px up. */
+  compact?: boolean;
   headingLevel?: "h2" | "h3";
 };
 
@@ -46,11 +45,11 @@ export function ProductCard({
   mediaFit = "cover",
   mediaBleed = false,
   mediaFrame = false,
-  media,
+  mediaPosition,
   fill = false,
   deep = false,
   glow = false,
-  wide = false,
+  compact = false,
   headingLevel: Heading = "h3",
 }: ProductCardProps) {
   const image = (
@@ -58,8 +57,13 @@ export function ProductCard({
       src={mediaSrc}
       alt={mediaAlt}
       fill
-      sizes="(min-width: 1800px) 450px, (min-width: 1440px) 350px, (min-width: 900px) 33vw, 100vw"
+      sizes={
+        compact
+          ? "(min-width: 1800px) 380px, (min-width: 1200px) 25vw, (min-width: 600px) 50vw, 100vw"
+          : "(min-width: 1800px) 450px, (min-width: 1440px) 350px, (min-width: 900px) 33vw, 100vw"
+      }
       className={styles.image}
+      style={{ objectPosition: mediaPosition }}
     />
   );
   return (
@@ -69,23 +73,19 @@ export function ProductCard({
       radius={24}
       glow={glow}
       // The whole card is one tile: the arrow link is stretched over it.
-      className={`${styles.card}${fill ? "" : ` ${styles.fixed}`}${wide ? ` ${styles.wide}` : ""}`}
+      className={`${styles.card}${fill ? "" : ` ${styles.fixed}`}${compact ? ` ${styles.compact}` : ""}`}
     >
-      {media ? (
-        <div className={styles.drawing}>{media}</div>
-      ) : (
-        <div
-          className={`${styles.media}${mediaFit === "contain" ? ` ${styles.contain}` : ""}${mediaBleed ? ` ${styles.bleed}` : ""}`}
-        >
-          {mediaFrame ? (
-            <div className={styles.frame}>
-              <div className={styles.ad}>{image}</div>
-            </div>
-          ) : (
-            image
-          )}
-        </div>
-      )}
+      <div
+        className={`${styles.media}${mediaFit === "contain" ? ` ${styles.contain}` : ""}${mediaBleed ? ` ${styles.bleed}` : ""}`}
+      >
+        {mediaFrame ? (
+          <div className={styles.frame}>
+            <div className={styles.ad}>{image}</div>
+          </div>
+        ) : (
+          image
+        )}
+      </div>
       <div className={styles.text}>
         <p className={styles.client}>{client}</p>
         <Heading className={styles.title}>{title}</Heading>
