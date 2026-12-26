@@ -55,8 +55,9 @@
   padding-right: var(--stack);
 }
 
-.learn {
-  padding: 28px 18px 34px;
+.resultNotes {
+  max-width: 1240px;
+  margin-inline: auto;
 }
 
 /* ───────── Wider viewports ───────── */
@@ -69,10 +70,6 @@
   .moments {
     padding-left: 24px;
     margin-inline: -24px;
-  }
-
-  .learn {
-    padding: 34px 28px 40px;
   }
 }
 
@@ -88,10 +85,6 @@
     padding: 0;
     margin-inline: 0;
     overflow: visible;
-  }
-
-  .learn {
-    padding: 40px 36px 46px;
   }
 }
 
@@ -114,10 +107,6 @@
 
   .moments {
     gap: 44px;
-  }
-
-  .learn {
-    padding: 56px 54px 62px;
   }
 }
 

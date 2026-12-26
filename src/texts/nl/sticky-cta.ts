@@ -13,7 +13,7 @@ export const NL = {
   "Place in the journey": "Plek in de klantreis",
   "Car insurance, product page on a phone": "Autoverzekering, productpagina op de telefoon",
   Status: "Status",
-  "Working prototype": "Werkend prototype",
+  "Tested on the health insurance page": "Getest op de pagina van de zorgverzekering",
   // Problem
   "Only at the top": "Alleen bovenaan",
   "Calm, but whoever is ready to start has to go looking for the button again.":
@@ -107,10 +107,29 @@ export const NL = {
     "Wie meer wil weten, tikt door. Wie genoeg heeft gezien, begint meteen.",
   "Cards for roadside assistance and passenger injury cover": "Kaarten voor pechhulp en schade inzittenden",
   "Cards for passenger injury cover and legal assistance": "Kaarten voor schade inzittenden en rechtsbijstand",
-  // Questions
-  "Do more people get to see their premium, and not just tap the button?":
-    "Zien meer mensen hun premie, of tikken er alleen meer mensen op de knop?",
-  "Does a number plate field work better than a button alone?": "Werkt een kentekenveld beter dan alleen een knop?",
-  "Can existing customers still find what they came for, such as reporting damage?":
-    "Vinden bestaande klanten nog steeds waarvoor ze komen, zoals schade melden?",
+  // Results
+  RESULTS: "RESULTATEN",
+  "More people calculate their premium": "Meer mensen berekenen hun premie",
+  "We tested the sticky bar on the a.s.r. health insurance page: some visitors saw it, the others didn’t. The effect was strongest on phones.":
+    "We hebben de sticky balk getest op de zorgverzekeringspagina van a.s.r. Een deel van de bezoekers kreeg de balk te zien, de rest niet. Op de telefoon was het effect het grootst.",
+  "On phones": "Op de telefoon",
+  "+21.8%": "+21,8%",
+  "premiums calculated": "premies berekend",
+  "More visitors went all the way to their premium.": "Meer bezoekers gingen door tot ze hun premie zagen.",
+  "7.8% of visits": "7,8% van de bezoeken",
+  "(vs. 6.4% without the bar)": "(zonder balk 6,4%)",
+  "+11.3%": "+11,3%",
+  "applications started": "aanvragen gestart",
+  "More visitors went from the page to the first step.": "Meer bezoekers gingen van de pagina naar de eerste stap.",
+  "25.4% of visits": "25,4% van de bezoeken",
+  "(vs. 22.8% without the bar)": "(zonder balk 22,8%)",
+  "Across all devices too": "Ook over alle apparaten samen",
+  "With desktop and tablet included, 8.1% more visitors started and 9.1% more calculated their premium.":
+    "Tel je desktop en tablet mee, dan begonnen 8,1% meer bezoekers aan de aanvraag en berekenden 9,1% meer hun premie.",
+  "An extra way in": "Een extra ingang",
+  "On phones, about 1 in 6 visitors who tapped a button used the bar. The regular buttons were used just as often as before.":
+    "Van de mensen die op hun telefoon op een knop tikten, deed ongeveer 1 op de 6 dat in de balk. De gewone knoppen werden net zo vaak gebruikt als zonder balk.",
+  "What the test doesn’t say": "Wat de test niet laat zien",
+  "It ran for a week, which is too short to say anything about sales. The tested bar had a button, but no number plate field yet.":
+    "De test duurde een week. Dat is te kort om iets over de verkoop te zeggen. De geteste balk had wel een knop, maar nog geen kentekenveld.",
 } as const;

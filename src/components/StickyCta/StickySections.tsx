@@ -13,10 +13,10 @@ import {
   casePairClass,
   CasePhone,
   CasePhones,
-  CaseQuestions,
 } from "@/components/CaseKit/CaseKit";
 import { CaseHeader, CasePanel } from "@/components/CasePanel/CasePanel";
-import { Glass, Halo } from "@/components/Glass/Glass";
+import { ResultCard, ResultsSection } from "@/components/CaseResults/CaseResults";
+import { Halo } from "@/components/Glass/Glass";
 import { Accent, Headline } from "@/components/Headline/Headline";
 import { translator, type Lang } from "@/lib/i18n";
 import { NL } from "@/texts/nl/sticky-cta";
@@ -71,7 +71,7 @@ export function StickyFacts({ lang }: { lang: Lang }) {
         },
         { label: t("Scope"), value: t("UX · UI · Interaction design") },
         { label: t("Place in the journey"), value: t("Car insurance, product page on a phone") },
-        { label: t("Status"), value: t("Working prototype") },
+        { label: t("Status"), value: t("Tested on the health insurance page") },
       ]}
     />
   );
@@ -345,20 +345,57 @@ export function StickyContent({ lang }: { lang: Lang }) {
   );
 }
 
-export function StickyQuestions({ lang }: { lang: Lang }) {
+/* ───────── Results of the A/B test ───────── */
+
+export function StickyResults({ lang }: { lang: Lang }) {
   const t = texts(lang);
   return (
-    <div className={styles.plates}>
-      <Glass radius={26} className={styles.learn}>
-        <CaseQuestions
-          lang={lang}
-          questions={[
-            t("Do more people get to see their premium, and not just tap the button?"),
-            t("Does a number plate field work better than a button alone?"),
-            t("Can existing customers still find what they came for, such as reporting damage?"),
+    <>
+      <ResultsSection
+        tag={t("RESULTS")}
+        title={t("More people calculate their premium")}
+        intro={t("We tested the sticky bar on the a.s.r. health insurance page: some visitors saw it, the others didn’t. The effect was strongest on phones.")}
+      >
+        <ResultCard
+          icon="/icon-card/pie-chart.svg"
+          title={t("On phones")}
+          figure={t("+21.8%")}
+          label={t("premiums calculated")}
+          description={t("More visitors went all the way to their premium.")}
+          detailStrong={t("7.8% of visits")}
+          detail={t("(vs. 6.4% without the bar)")}
+        />
+        <ResultCard
+          icon="/icon-card/users.svg"
+          title={t("On phones")}
+          figure={t("+11.3%")}
+          label={t("applications started")}
+          description={t("More visitors went from the page to the first step.")}
+          detailStrong={t("25.4% of visits")}
+          detail={t("(vs. 22.8% without the bar)")}
+        />
+      </ResultsSection>
+      <div className={styles.resultNotes}>
+        <CaseNotes
+          notes={[
+            {
+              icon: `${ASSETS}/icons/eye.svg`,
+              title: t("Across all devices too"),
+              text: t("With desktop and tablet included, 8.1% more visitors started and 9.1% more calculated their premium."),
+            },
+            {
+              icon: `${ASSETS}/icons/sync.svg`,
+              title: t("An extra way in"),
+              text: t("On phones, about 1 in 6 visitors who tapped a button used the bar. The regular buttons were used just as often as before."),
+            },
+            {
+              icon: "/icon-card/search.svg",
+              title: t("What the test doesn’t say"),
+              text: t("It ran for a week, which is too short to say anything about sales. The tested bar had a button, but no number plate field yet."),
+            },
           ]}
         />
-      </Glass>
-    </div>
+      </div>
+    </>
   );
 }

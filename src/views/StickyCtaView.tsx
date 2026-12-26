@@ -10,7 +10,7 @@ import {
   StickyMoments,
   StickyNextPage,
   StickyProblem,
-  StickyQuestions,
+  StickyResults,
 } from "@/components/StickyCta/StickySections";
 import type { PageInfo } from "@/lib/seo";
 
@@ -39,7 +39,7 @@ export function StickyCtaView(page: PageInfo) {
         <StickyContent lang={page.lang} />
       </CaseSection>
       <CaseSection>
-        <StickyQuestions lang={page.lang} />
+        <StickyResults lang={page.lang} />
       </CaseSection>
       <CaseJsonLd {...page} />
     </CasePage>
