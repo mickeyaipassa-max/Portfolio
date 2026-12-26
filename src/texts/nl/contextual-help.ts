@@ -25,8 +25,8 @@ export const NL = {
   "More information, without a fuller page": "Meer informatie, zonder een vollere pagina",
   "Choosing insurance raises questions, and not everyone has the same ones. Answer them all on the page and it gets longer for everybody. Leave them out and some people get stuck.":
     "Een verzekering kiezen roept vragen op, en niet iedereen heeft dezelfde. Beantwoord je ze allemaal op de pagina, dan wordt die voor iedereen langer. Laat je ze weg, dan loopt een deel van de mensen vast.",
-  "Don’t add the answer to the page. Add": "Zet niet het antwoord op de pagina, maar",
-  "a way to ask for it": "een manier om ernaar te vragen",
+  "Don’t add the answer to the page. Add": "Zet niet alle antwoorden op de pagina, maar",
+  "a way to ask for it": "maak het makkelijk om ernaar te vragen",
   // In the page
   "The same page with the chat open on the right, over part of the choice":
     "Dezelfde pagina met rechts de geopende chat, over een deel van de keuze heen",
@@ -35,16 +35,16 @@ export const NL = {
   "In the page, next to the question": "In de pagina, naast de vraag",
   "A chat button usually sits in a corner of the screen, far away from what someone is looking at. This one sits behind the question it helps with.":
     "Een chatknop zit meestal in een hoek van het scherm, ver weg van waar iemand naar kijkt. Deze staat direct achter de vraag waarbij hij helpt.",
-  "At rest it takes up one short line": "Gesloten is het één korte regel",
+  "At rest it takes up one short line": "Gesloten: niet meer dan één korte regel",
   "One tap opens the chat over the same page": "Eén tik opent de chat over dezelfde pagina",
   "Placed in context": "Op de juiste plek",
   "Right behind “": "Direct achter “",
   "” (choose your basic cover), the moment people start to compare.":
     "”, op het moment dat mensen gaan vergelijken.",
-  "Named after the need": "Genoemd naar de behoefte",
+  "Named after the need": "Een duidelijke naam",
   "” (need help choosing?) says what you get. The general chat link stays at the top of the page.":
     "” zegt wat je krijgt. De algemene chatlink blijft bovenaan de pagina staan.",
-  "Never out of the funnel": "Nooit uit de funnel",
+  "Never out of the funnel": "Je blijft in de funnel",
   "No new page and no lost answers. Part of the choice stays visible next to the chat.":
     "Geen nieuwe pagina en geen verloren antwoorden. Een deel van de keuze blijft zichtbaar naast de chat.",
   // Answers
@@ -59,7 +59,7 @@ export const NL = {
     "Geen probleem. De assistent zoekt het samen met de klant uit en begint bij de leeftijd van de auto.",
   "“I have another question”": "“Ik heb een andere vraag”",
   "The conversation opens up. Customers type what they want to know.":
-    "Het gesprek gaat open. Klanten typen wat ze willen weten.",
+    "Klanten typen zelf wat ze willen weten.",
   "One question, four ways in": "Eén vraag, vier ingangen",
   "“What matters most to you in your car insurance?” Every answer leads to its own next step, so customers only read what applies to them.":
     "“Wat vind je belangrijk bij je autoverzekering?” Elk antwoord leidt naar een eigen vervolgstap, zodat klanten alleen lezen wat voor hen geldt.",
@@ -86,7 +86,7 @@ export const NL = {
   "A phone has even less room for explanations, so here it matters most. The link stays with the question, and the chat gets almost the whole screen.":
     "Op een telefoon is nog minder ruimte voor uitleg, dus juist daar is hulp in de chat belangrijk. De link blijft bij de vraag staan en de chat krijgt bijna het hele scherm.",
   "A strip of the page remains visible around it. That way it’s clear that the application is still there, right behind the conversation.":
-    "Eromheen blijft een strook van de pagina zichtbaar. Zo is duidelijk dat de aanvraag er nog is, direct achter het gesprek.",
+    "Eromheen blijft een strook van de pagina zichtbaar. Zo zie je dat je aanvraag er nog is, direct achter het gesprek.",
   "The cover step on a phone, with the help link next to the question":
     "De dekkingsstap op een telefoon, met de hulplink naast de vraag",
   "The chat on a phone, open over the same page": "De chat op een telefoon, geopend over dezelfde pagina",

@@ -16,7 +16,7 @@ export const NL = {
   Status: "Status",
   "Working prototype": "Werkend prototype",
   // Audience
-  "One form, two very different people": "Eén formulier, twee heel verschillende mensen",
+  "One form, two very different people": "Eén formulier voor twee heel verschillende groepen",
   "Some administrators do this once, for a relative or someone they know. Others do it for a living, for several clients at once. The form starts with that difference and only shows the questions that fit.":
     "Sommige bewindvoerders doen dit één keer, voor een familielid of bekende. Anderen doen het beroepsmatig, voor meerdere klanten tegelijk. Het formulier begint bij dat verschil en toont alleen de vragen die van toepassing zijn.",
   Private: "Particulier",
@@ -54,7 +54,7 @@ export const NL = {
   "” (to client) instead of just “next”. The way back has a name as well.":
     "” in plaats van alleen “volgende”. Ook de weg terug heeft een naam.",
   // Details
-  "Say it before it goes wrong": "Zeg het voordat het misgaat",
+  "Say it before it goes wrong": "Uitleg voordat het misgaat",
   "File types and maximum size are stated above the upload button, not in an error afterwards.":
     "Bestandstypen en maximale grootte staan boven de uploadknop, niet achteraf in een foutmelding.",
   "Errors that help you on": "Foutmeldingen die je verder helpen",

@@ -70,7 +70,7 @@ export const NL = {
   "Simple by default": "Standaard eenvoudig",
   "Simple where possible, detailed where needed.": "Eenvoudig waar het kan, uitgebreid waar het moet.",
   "Keep the experience focused and only introduce complexity when it adds value or is necessary.":
-    "Houd de ervaring gefocust en maak die alleen complexer als dat iets toevoegt of echt nodig is.",
+    "Beperk je tot de kern en voeg alleen iets toe als dat helpt of echt nodig is.",
   Effortless: "Moeiteloos",
   "Remove unnecessary friction.": "Haal onnodige drempels weg.",
   "Minimise the effort required to understand, navigate and complete the application.":

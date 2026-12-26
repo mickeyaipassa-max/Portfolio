@@ -17,7 +17,7 @@ export const NL = {
   "Two sources of truth": "Twee bronnen",
   "The Figma library is a copy of the code, and it runs behind.":
     "De Figma-bibliotheek is een kopie van de code en loopt achter.",
-  "Handover as translation": "Overdracht als vertaling",
+  "Handover as translation": "Elke overdracht is een vertaling",
   "A picture with annotations. The developer builds it again.":
     "De developer krijgt een plaatje met aantekeningen en bouwt het opnieuw.",
   "Repeated design checks": "Steeds weer designchecks",
@@ -45,7 +45,7 @@ export const NL = {
   Release: "Opleveren",
   "UX decides": "UX beslist",
   "Development decides": "Development beslist",
-  "One continuous loop, with the code as the source": "Eén doorlopende loop, met de code als bron",
+  "One continuous loop, with the code as the source": "Eén doorlopende cyclus, met de code als bron",
   "Claude does the work in every phase, but a person decides. UX in the first four, development at release. Real components are the starting point and the result.":
     "Claude doet in elke fase het werk, maar een mens beslist. In de eerste vier fases is dat UX, bij het opleveren is dat development. Echte componenten zijn het vertrekpunt én het resultaat.",
   "A ring with five green balls, one for each phase, and a person in the middle":
@@ -70,7 +70,7 @@ export const NL = {
   "Development joins at the start": "Development doet vanaf het begin mee",
   "They decide if the change fits the next major version.":
     "Development bepaalt of de wijziging in de volgende grote versie past.",
-  "Without a break if we can": "Zonder breuk als dat kan",
+  "Without a break if we can": "Liefst zonder dat er iets breekt",
   "Then the old name keeps working and teams notice nothing.":
     "Dan blijft de oude naam werken en merken teams er niets van.",
   "One team tries it first": "Eén team probeert het als eerste",

@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   lang: "nl",
   title: "Cases over UX en product design — Mickey Aipassa",
   description:
-    "Zes designcases van Mickey Aipassa: een aankoopflow, AI-chat, aanmeldformulier en AI-workflow voor a.s.r. Nederland, en campagnes voor RocketSourcers en Lotus Cars.",
+    "Acht designcases van Mickey Aipassa, waaronder een aankoopflow, AI-chat en AI-workflow voor a.s.r. Nederland en werk voor Fotoreisshop, RocketSourcers en Lotus Cars.",
 });
 
 export default function LatestWorkPage() {

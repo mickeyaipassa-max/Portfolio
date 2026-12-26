@@ -35,7 +35,7 @@ export const NL = {
   "The address, travel times and parking, next to the car.": "Het adres, de reistijden en de parkeerinformatie staan naast de auto.",
   "First, a private preview": "Eerst een besloten preview",
   "Before the world saw the car, partners were invited to Vianen in the Netherlands, in March 2022. They got their own page.":
-    "Voordat de wereld de auto zag, werden partners in maart 2022 uitgenodigd in Vianen. Zij kregen een eigen pagina.",
+    "Voordat het grote publiek de auto zag, werden partners in maart 2022 uitgenodigd in Vianen. Zij kregen een eigen pagina.",
   // Screens
   "Secure your spot": "Reserveer je plek",
   "The invitation opens with the car and one question: are you coming?":
@@ -52,11 +52,11 @@ export const NL = {
     "De klok telt de dagen, uren, minuten en seconden af tot het event begint.",
   "Then Monaco: everything on one website": "Daarna Monaco: alles op één website",
   "The site for the main event takes a guest from the invitation to the front door. Each part answers one question, on one screen.":
-    "De site voor het grote event brengt een gast van de uitnodiging tot aan de voordeur. Elk onderdeel beantwoordt één vraag, op één scherm.",
+    "De site voor het grote event begeleidt gasten van de uitnodiging tot aan de voordeur. Elk onderdeel beantwoordt één vraag, op één scherm.",
   // Devices
   "Tablet with the yellow location page": "Tablet met de gele locatiepagina",
   Location: "Locatie",
-  "The car runs off the screen, the address stands next to it.": "De auto loopt het scherm uit en het adres staat ernaast.",
+  "The car runs off the screen, the address stands next to it.": "De auto loopt door tot buiten het scherm, met het adres ernaast.",
   "Tablet with the countdown: See you in Monaco": "Tablet met de aftelklok: See you in Monaco",
   Countdown: "Aftellen",
   "A yellow photo, a short line and four numbers.": "Een gele foto, een korte zin en vier getallen zijn genoeg.",
@@ -96,7 +96,7 @@ export const NL = {
     "De deelknoppen zijn groot en de telefoonnummers van hotels hebben de linkkleur.",
   "Short text": "Korte teksten",
   "A title, a few lines and the details a guest needs.": "Elk scherm heeft een titel, een paar regels tekst en de details die een gast nodig heeft.",
-  "Made for the phone in your hand": "Gemaakt voor de telefoon in je hand",
+  "Made for the phone in your hand": "Gemaakt voor onderweg",
   "An invitation is opened on the go, and so is the route on the day itself.":
     "Een uitnodiging open je onderweg, en de route op de dag zelf ook.",
   // Recommendation

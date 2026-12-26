@@ -10,7 +10,7 @@ import styles from "./CaseKit.module.css";
 
 const TEXT: Record<Lang, { facts: string; idea: string; questions: string }> = {
   en: { facts: "Facts", idea: "The idea", questions: "What we want to learn" },
-  nl: { facts: "Feiten", idea: "Het idee", questions: "Wat we willen leren" },
+  nl: { facts: "Feiten", idea: "Het idee", questions: "Wat we nog willen weten" },
 };
 
 /* The parts that the cases Contextual Help, Acting for Others, Sticky CTA and Fotoreisshop share. */

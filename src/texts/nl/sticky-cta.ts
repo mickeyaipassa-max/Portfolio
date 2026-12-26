@@ -20,15 +20,15 @@ export const NL = {
     "De pagina is rustig, maar wie wil beginnen, moet de knop weer opzoeken.",
   "Always on the screen": "Altijd in beeld",
   "Never far away, but often there twice, and it takes space from the content.":
-    "De knop is nooit ver weg, maar staat er vaak dubbel en neemt ruimte in van de inhoud.",
+    "De knop is nooit ver weg, maar staat er vaak dubbel en laat minder ruimte over voor de inhoud.",
   "Only when it’s missing": "Alleen als hij ontbreekt",
   "The bar appears once there’s no other button in view. And makes way again when there is.":
     "De balk verschijnt zodra er geen andere knop in beeld is. Is die er wel, dan maakt de balk weer plaats.",
-  "The longer the page, the further the button": "Hoe langer de pagina, hoe verder de knop",
+  "The longer the page, the further the button": "Hoe langer de pagina, hoe verder weg de knop",
   "On a phone, the page about car insurance is about ten screens long. People read about cover, extras and discounts. And right when they’re convinced, the place to start is far behind them.":
-    "Op een telefoon is de pagina over de autoverzekering ongeveer tien schermen lang. Mensen lezen over dekkingen, extra’s en kortingen. Juist als ze overtuigd zijn, ligt de plek om te beginnen ver achter ze.",
-  "Don’t send people back to the start. Let": "Stuur mensen niet terug naar het begin, maar laat",
-  "the start travel with them": "het begin met ze meereizen",
+    "Op een telefoon is de pagina over de autoverzekering ongeveer tien schermen lang. Mensen lezen over dekkingen, extra’s en kortingen. Juist als ze overtuigd zijn, moeten ze ver terug om te kunnen beginnen.",
+  "Don’t send people back to the start. Let": "Laat mensen niet zoeken naar de knop, maar laat",
+  "the start travel with them": "de knop met ze meegaan",
   // Moments
   "At the top": "Bovenaan",
   "The number plate field is right there. No bar.": "Het kentekenveld staat al in beeld. De balk is er nog niet.",
@@ -37,17 +37,17 @@ export const NL = {
   "At the choice of cover": "Bij de keuze van je dekking",
   "Every cover has its own button. Still no bar.": "Elke dekking heeft een eigen knop. De balk is dus nog niet nodig.",
   "The choice of cover, with a button for each cover": "De keuze van de dekking, met een knop per dekking",
-  "Everywhere after that": "Overal daarna",
+  "Everywhere after that": "Op de rest van de pagina",
   "No button left in view, so the bar slides in.": "Er is geen knop meer in beeld, dus de balk schuift omhoog.",
   "Further down the page, with the sticky bar at the bottom of the screen":
     "Verder naar beneden op de pagina, met de sticky balk onder in het scherm",
   "It knows when to step in": "De balk weet wanneer hij nodig is",
   "The page already has good places to start. The bar doesn’t compete with them, it fills the gap in between.":
-    "De pagina heeft al goede plekken om te beginnen. De balk concurreert daar niet mee, maar vult het gat ertussen.",
+    "Op sommige plekken staat al een knop om te beginnen. Daar blijft de balk weg. Hij verschijnt alleen op de stukken ertussen.",
   "One number plate": "Eén kenteken",
   "What you type in the bar is also in the field at the top. Nobody has to enter it twice.":
     "Wat je in de balk typt, staat ook in het veld bovenaan. Niemand hoeft het twee keer in te vullen.",
-  "Leaves as quietly as it came": "Gaat net zo rustig als hij kwam",
+  "Leaves as quietly as it came": "Verdwijnt net zo rustig als hij kwam",
   "Scroll back up and the bar slides away. For people who prefer less motion, it does so without the animation.":
     "Scrol je terug naar boven, dan schuift de balk weg. Wie liever minder beweging ziet, krijgt geen animatie.",
   "Nothing hidden behind it": "Er valt niets achter weg",
@@ -69,9 +69,9 @@ export const NL = {
   "The bottom of the screen with the sticky bar and a number plate filled in":
     "De onderkant van het scherm met de sticky balk en een ingevuld kenteken",
   "The bar": "De balk",
-  "A whole first step, in one row": "Een hele eerste stap, op één rij",
+  "A whole first step, in one row": "De hele eerste stap op één regel",
   // Corners
-  "Clear of the corners": "Vrij van de hoeken",
+  "Clear of the corners": "Ruim boven de ronde hoeken",
   "The corners of a screen take away more than you’d think. The space at the bottom adapts to the phone, so the bar is never higher than it has to be.":
     "De hoeken van een scherm nemen meer ruimte weg dan je denkt. De ruimte onderin past zich aan de telefoon aan, zodat de balk nooit hoger is dan nodig.",
   "Rounded corners": "Ronde hoeken",
@@ -85,9 +85,9 @@ export const NL = {
     "Er is geen ronding en geen streepje onderin, dus er blijft meer van de pagina zichtbaar.",
   "The bar on an iPhone without rounded corners": "De balk op een iPhone zonder ronde hoeken",
   // After the tap
-  "No dead ends after the tap": "Geen doodlopende weg na de tik",
+  "No dead ends after the tap": "Ook na de tik kun je verder",
   "A quick start only helps if the next page takes over well. So these moments were part of the design too.":
-    "Een snelle start helpt alleen als de volgende pagina het goed overneemt. Daarom horen ook deze momenten bij het ontwerp.",
+    "Een snelle start helpt alleen als de volgende pagina er goed op aansluit. Daarom horen ook deze momenten bij het ontwerp.",
   "Plate not found": "Kenteken niet gevonden",
   "Says what’s wrong, and offers a way on": "Zegt wat er mis is en hoe je verder kunt",
   "“We couldn’t find a vehicle with this number plate.” Continuing without one is right below it.":
@@ -100,9 +100,9 @@ export const NL = {
     "Een leeg veld is hier geen fout. De vraag komt gewoon terug op de volgende pagina.",
   "The same field, empty, at the start of the application": "Hetzelfde veld, leeg, aan het begin van de aanvraag",
   // Content
-  "Something worth scrolling for": "Iets om voor te scrollen",
+  "Something worth scrolling for": "Scrollen blijft de moeite waard",
   "The bar gives the page room to inform. Extra cover got calm cards: a pictogram, a title and one sentence on what it does for you.":
-    "De balk geeft de pagina ruimte om te informeren. De aanvullende dekkingen staan op rustige kaarten met een pictogram, een titel en één zin over wat je eraan hebt.",
+    "Dankzij de balk kan de pagina rustig informeren. De aanvullende dekkingen staan op rustige kaarten met een pictogram, een titel en één zin over wat je eraan hebt.",
   "Whoever wants to know more, taps through. Whoever has seen enough, starts right away.":
     "Wie meer wil weten, tikt door. Wie genoeg heeft gezien, begint meteen.",
   "Cards for roadside assistance and passenger injury cover": "Kaarten voor pechhulp en schade inzittenden",

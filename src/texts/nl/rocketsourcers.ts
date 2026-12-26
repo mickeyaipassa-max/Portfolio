@@ -111,7 +111,7 @@ export const NL = {
     "Ik bekeek elk veld en elke regel tekst, en liet alleen staan wat iemand helpt om te kiezen.",
   "Form with an incomplete email address. A red line below the field says: enter a valid email address.":
     "Formulier met een onvolledig e-mailadres. Een rode regel onder het veld vraagt om een geldig e-mailadres.",
-  "Help at the field, not at the end": "Hulp bij het veld, niet aan het eind",
+  "Help at the field, not at the end": "Hulp bij het invullen, niet pas aan het eind",
   "The form checks a field when you leave it and says what to do. While sending, the button shows it is busy. After that, a message says what happens next.":
     "Het formulier controleert een veld zodra je het verlaat en zegt wat je moet doen. Tijdens het versturen laat de knop zien dat hij bezig is. Daarna lees je wat er verder gebeurt.",
   "The worksheet is sent by email only. That way a request is a real lead, and the visitor always has the file at hand.":
@@ -123,7 +123,7 @@ export const NL = {
   "One page, one address": "Eén pagina, één adres",
   "The campaign page can be found in Google. It is not hidden behind the ad.":
     "De campagnepagina is te vinden in Google. Ze zit niet verstopt achter de advertentie.",
-  "Light on a phone": "Licht op een telefoon",
+  "Light on a phone": "Weinig data op een telefoon",
   "Photos are sent in the size the screen needs.": "Foto’s worden geladen in het formaat dat het scherm nodig heeft.",
   "Questions as people ask them": "Vragen zoals mensen ze stellen",
   "Ten questions, each with an answer that makes sense on its own.":
@@ -212,7 +212,7 @@ export const NL = {
   "Links that tell the source": "Links die de bron laten zien",
   "Each ad text has its own tag, from the click to the request.":
     "Elke advertentietekst heeft een eigen code, die meegaat van de klik tot de aanvraag.",
-  "First yes, then measure": "Eerst ja, dan meten",
+  "First yes, then measure": "Eerst toestemming, dan meten",
   "The LinkedIn tag loads only after a visitor accepts marketing cookies.":
     "De LinkedIn-tag laadt pas als een bezoeker marketingcookies accepteert.",
   "Measured, with permission": "Gemeten, met toestemming",
