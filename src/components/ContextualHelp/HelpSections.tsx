@@ -1,8 +1,12 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import {
+  CaseAnatomy,
   CaseCaption,
+  CaseCard,
+  CaseCards,
   CaseFactCards,
+  caseFloatClass,
   CaseIdea,
   CaseImageCard,
   CaseIntro,
@@ -12,9 +16,8 @@ import {
   CaseQuestions,
 } from "@/components/CaseKit/CaseKit";
 import { CaseHeader, CasePanel } from "@/components/CasePanel/CasePanel";
-import { Glass, Halo, Icon, Tile } from "@/components/Glass/Glass";
+import { Halo, Icon } from "@/components/Glass/Glass";
 import { Accent, Headline } from "@/components/Headline/Headline";
-import { Tag } from "@/components/Tag/Tag";
 import { FullPage, HelpInPlace, QuietPage } from "./Sketches";
 import { translator, type Lang } from "@/lib/i18n";
 import { NL } from "@/texts/nl/contextual-help";
@@ -60,7 +63,7 @@ export function HelpHero({ lang }: { lang: Lang }) {
           width={1300}
           height={1056}
           sizes="(min-width: 1800px) 780px, (min-width: 1440px) 616px, (min-width: 1200px) 540px, (min-width: 900px) 420px, (min-width: 600px) 460px, 90vw"
-          className={styles.heroImage}
+          className={caseFloatClass}
           preload
         />
       </div>
@@ -123,21 +126,11 @@ export function HelpProblem({ lang }: { lang: Lang }) {
         title={t("More information, without a fuller page")}
         intro={t("Choosing insurance raises questions, and not everyone has the same ones. Answer them all on the page and it gets longer for everybody. Leave them out and some people get stuck.")}
       />
-      <ul data-reveal-children className={styles.cards}>
+      <CaseCards>
         {OPTIONS.map(({ sketch, title, text, chosen }) => (
-          <Glass
-            as="li"
-            key={title}
-            layers={chosen ? 2 : 1}
-            glow={chosen}
-            className={`${styles.card}${chosen ? "" : ` ${styles.quiet}`}`}
-          >
-            {sketch}
-            <h3 className={styles.cardTitle}>{t(title)}</h3>
-            <p className={styles.cardText}>{t(text)}</p>
-          </Glass>
+          <CaseCard key={title} sketch={sketch} title={t(title)} text={t(text)} tone={chosen ? "strong" : "quiet"} />
         ))}
-      </ul>
+      </CaseCards>
     </>
   );
 }
@@ -290,18 +283,22 @@ const PARTS = [
   {
     title: "Recognisably a.s.r.",
     text: "The logo, typeface and cream colour of the funnel. The chat feels like part of the page, not like a separate tool.",
+    marker: { top: "5%" },
   },
   {
     title: "A question to start with",
     text: "The assistant already knows which choice is on the screen, and asks what matters most.",
+    marker: { top: "18.5%" },
   },
   {
     title: "Answers to tap",
     text: "Four short replies in plain words. No need to think of the right question first.",
+    marker: { top: "36%", edge: "right" },
   },
   {
     title: "Always room to type",
     text: "The input field stays in place, for everything the suggestions don’t cover.",
+    marker: { top: "89%" },
   },
 ] as const;
 
@@ -309,45 +306,17 @@ export function HelpAnatomy({ lang }: { lang: Lang }) {
   const t = texts(lang);
   return (
     <CasePanel>
-      <div className={styles.anatomy}>
-        <div data-reveal className={styles.chat}>
-          <Image
-            src={`${ASSETS}/chat.webp`}
-            alt={t("The new chat design with a question and four suggested answers")}
-            width={956}
-            height={1300}
-            sizes="(min-width: 1800px) 560px, (min-width: 1440px) 430px, (min-width: 1200px) 370px, (min-width: 900px) 290px, (min-width: 600px) 420px, 82vw"
-          />
-          {PARTS.map(({ title }, i) => (
-            <span
-              key={title}
-              aria-hidden="true"
-              className={`${styles.marker} ${styles[`marker${i + 1}`]}`}
-            >
-              {i + 1}
-            </span>
-          ))}
-        </div>
-        <div>
-          <Tag type="primary" size="m">
-            {t("The new chat")}
-          </Tag>
-          <h2 className={styles.heading}>{t("A conversation that feels like a.s.r.")}</h2>
-          <ol data-reveal-children className={styles.parts}>
-            {PARTS.map(({ title, text }, i) => (
-              <li key={title}>
-                <span aria-hidden="true" className={styles.marker}>
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className={styles.cardTitle}>{t(title)}</h3>
-                  <p className={styles.cardText}>{t(text)}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+      <CaseAnatomy
+        image={{
+          src: `${ASSETS}/chat.webp`,
+          alt: t("The new chat design with a question and four suggested answers"),
+          width: 956,
+          height: 1300,
+        }}
+        tag={t("The new chat")}
+        title={t("A conversation that feels like a.s.r.")}
+        parts={PARTS.map(({ title, text, marker }) => ({ title: t(title), text: t(text), marker }))}
+      />
     </CasePanel>
   );
 }
@@ -410,20 +379,17 @@ export function HelpNext({ lang }: { lang: Lang }) {
         title={t("One pattern, more moments")}
         intro={t("The link and the chat work the same way everywhere. That makes it possible to offer help at other difficult questions, each with its own opening.")}
       />
-      <ul data-reveal-children className={styles.cards}>
+      <CaseCards>
         {MOMENTS.map(({ icon, title, text, link }) => (
-          <Glass as="li" key={title} className={styles.card}>
-            <Tile icon={`${ASSETS}/icons/${icon}.svg`} className={styles.cardTile} />
-            <h3 className={styles.cardTitle}>{t(title)}</h3>
-            <p className={styles.cardText}>{t(text)}</p>
+          <CaseCard key={title} icon={`${ASSETS}/icons/${icon}.svg`} title={t(title)} text={t(text)}>
             {/* An example of the link in the funnel, not a link on this page. */}
             <p lang="nl" className={styles.suggestion}>
               <Icon src={`${ASSETS}/icons/star.svg`} size={14} />
               <span>{link}</span>
             </p>
-          </Glass>
+          </CaseCard>
         ))}
-      </ul>
+      </CaseCards>
       <div className={styles.learn}>
         <CaseQuestions lang={lang}
           as="h3"

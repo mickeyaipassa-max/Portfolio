@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer/Footer";
 import { Eyebrow, Glass, Halo, Tile } from "@/components/Glass/Glass";
 import { Navigation } from "@/components/Navigation/Navigation";
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
+import { Tag } from "@/components/Tag/Tag";
 import type { Lang, PageKey } from "@/lib/i18n";
 import styles from "./CaseKit.module.css";
 
@@ -12,7 +13,7 @@ const TEXT: Record<Lang, { facts: string; idea: string; questions: string }> = {
   nl: { facts: "Feiten", idea: "Het idee", questions: "Wat we willen leren" },
 };
 
-/* The parts that the cases Contextual Help and Acting for Others share. */
+/* The parts that the cases Contextual Help, Acting for Others and Sticky CTA share. */
 
 /** The page around a case: navigation, hero, facts, sections and footer. */
 export function CasePage({
@@ -70,6 +71,9 @@ export function CaseIntro({
   );
 }
 
+/** For the image of a 3D object in the hero: a shadow and a quiet movement. */
+export const caseFloatClass = styles.float;
+
 export type CaseFact = { label: string; value: ReactNode };
 
 export function CaseFactCards({ lang, facts }: { lang: Lang; facts: CaseFact[] }) {
@@ -124,6 +128,7 @@ export function CaseImageCard({
   title,
   text,
   image,
+  imageClassName,
   strong = false,
 }: {
   as?: "li" | "div";
@@ -131,6 +136,7 @@ export function CaseImageCard({
   title: string;
   text: ReactNode;
   image: CaseImage;
+  imageClassName?: string;
   strong?: boolean;
 }) {
   return (
@@ -142,9 +148,116 @@ export function CaseImageCard({
         {...image}
         alt={image.alt}
         sizes="(min-width: 1800px) 710px, (min-width: 1440px) 520px, (min-width: 1200px) 430px, (min-width: 900px) 340px, 90vw"
-        className={styles.cardImage}
+        className={`${styles.cardImage}${imageClassName ? ` ${imageClassName}` : ""}`}
       />
     </Glass>
+  );
+}
+
+/** Three cards next to each other from 900px up. */
+export function CaseCards({ children }: { children: ReactNode }) {
+  return (
+    <ul data-reveal-children className={styles.cards}>
+      {children}
+    </ul>
+  );
+}
+
+/** One of three: a drawing or an icon, a title and a line of text. */
+export function CaseCard({
+  sketch,
+  icon,
+  title,
+  text,
+  tone = "normal",
+  children,
+}: {
+  sketch?: ReactNode;
+  icon?: string;
+  title: string;
+  text: string;
+  /** "strong": the option that was chosen. "quiet": the ones that were not. */
+  tone?: "normal" | "strong" | "quiet";
+  children?: ReactNode;
+}) {
+  const strong = tone === "strong";
+  return (
+    <Glass
+      as="li"
+      layers={strong ? 2 : 1}
+      glow={strong}
+      className={`${styles.card}${tone === "quiet" ? ` ${styles.quiet}` : ""}`}
+    >
+      {sketch}
+      {icon && <Tile icon={icon} className={styles.cardTile} />}
+      <h3 className={styles.cardTitle}>{title}</h3>
+      <p className={styles.cardLine}>{text}</p>
+      {children}
+    </Glass>
+  );
+}
+
+export type CasePart = {
+  title: string;
+  text: string;
+  /** Where the number sits on the image: on an edge, or at a place of its own. */
+  marker: { top: string; left?: string; edge?: "left" | "right" };
+};
+
+/** An image with numbers on it, and what they stand for beside it. */
+export function CaseAnatomy({
+  image,
+  imageClassName,
+  tag,
+  title,
+  parts,
+}: {
+  image: CaseImage;
+  imageClassName?: string;
+  tag: string;
+  title: string;
+  parts: CasePart[];
+}) {
+  return (
+    <div className={styles.anatomy}>
+      <div data-reveal className={styles.anatomyImage}>
+        <Image
+          {...image}
+          alt={image.alt}
+          sizes="(min-width: 1800px) 560px, (min-width: 1440px) 430px, (min-width: 1200px) 370px, (min-width: 900px) 290px, (min-width: 600px) 420px, 82vw"
+          className={imageClassName}
+        />
+        {parts.map(({ title: part, marker: { top, left, edge } }, i) => (
+          <span
+            key={part}
+            aria-hidden="true"
+            className={`${styles.marker}${edge === "right" ? ` ${styles.onRight}` : ""}`}
+            style={{ top, left }}
+          >
+            {i + 1}
+          </span>
+        ))}
+      </div>
+      <div>
+        <Tag type="primary" size="m">
+          {tag}
+        </Tag>
+        <h2 className={`${styles.heading} ${styles.anatomyHeading}`}>{title}</h2>
+        <ol data-reveal-children className={styles.parts}>
+          {parts.map(({ title: part, text }, i) => (
+            <li key={part}>
+              <span aria-hidden="true" className={styles.marker}>
+                {i + 1}
+              </span>
+              <div>
+                <h3 className={styles.cardTitle}>{part}</h3>
+                <p className={styles.cardLine}>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
 

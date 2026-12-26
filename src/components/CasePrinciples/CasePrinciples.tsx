@@ -33,6 +33,8 @@ const PRINCIPLES = [
   },
   {
     tag: "Effortless",
+    // The English label is used twice; Dutch names what this one is about.
+    tagNl: "Snel resultaat",
     title: "Get users to a meaningful outcome quickly.",
     description:
       "Reduce unnecessary steps and questions to shorten the path from starting an application to receiving a quote.",
@@ -51,12 +53,12 @@ export function CasePrinciples({ lang }: { lang: Lang }) {
     <>
       <CaseHeader title={t("Our design principles")} />
       <div data-reveal-children className={styles.cards}>
-        {PRINCIPLES.map(({ tag, title, description }) => (
+        {PRINCIPLES.map(({ tag, title, description, ...rest }) => (
           <Card
             key={title}
             size="m"
             fill
-            tag={t(tag)}
+            tag={lang === "nl" && "tagNl" in rest ? rest.tagNl : t(tag)}
             title={t(title)}
             description={t(description)}
           />

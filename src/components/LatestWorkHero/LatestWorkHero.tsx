@@ -9,7 +9,7 @@ import type { Lang } from "@/lib/i18n";
 import styles from "./LatestWorkHero.module.css";
 
 export function LatestWorkHero({ lang }: { lang: Lang }) {
-  const { row, ai, help, administrator } = allProjects(lang);
+  const { row, ai, help, administrator, sticky } = allProjects(lang);
 
   return (
     <div className={`grid-container ${styles.hero}`}>
@@ -67,6 +67,27 @@ export function LatestWorkHero({ lang }: { lang: Lang }) {
               }
             />
           ))}
+        </div>
+        <div data-reveal className={styles.row}>
+          <ProductCard
+            {...sticky}
+            lang={lang}
+            fill
+            wide
+            glow
+            headingLevel="h2"
+            media={
+              <div className={styles.phone}>
+                <Image
+                  src={sticky.mediaSrc}
+                  alt={sticky.mediaAlt}
+                  width={951}
+                  height={1453}
+                  sizes="(min-width: 1800px) 480px, (min-width: 1200px) 370px, (min-width: 900px) 260px, 78vw"
+                />
+              </div>
+            }
+          />
         </div>
       </div>
     </div>

@@ -50,6 +50,27 @@
   color: var(--color-text-secondary);
 }
 
+/* A 3D object that floats quietly. */
+.float {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 34px 34px rgba(4, 5, 10, 0.5));
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
+}
+
 /* ───────── Facts ───────── */
 
 .facts {
@@ -205,6 +226,127 @@
   font-size: 24px;
   letter-spacing: -0.5px;
   color: var(--color-number);
+}
+
+/* ───────── Three options ───────── */
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  padding-right: var(--stack);
+  list-style: none;
+}
+
+.card {
+  padding: 20px;
+}
+
+.quiet > :not([aria-hidden]),
+.quiet > .sketch {
+  opacity: 0.8;
+}
+
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  background: rgba(10, 11, 16, 0.35);
+  border-radius: 14px;
+}
+
+.cardTile {
+  --tile-size: 44px;
+  margin-bottom: 20px;
+}
+
+.cardTile > span {
+  border-radius: 14px;
+}
+
+.cardLine {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* ───────── Numbered parts of an image ───────── */
+
+.anatomy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px;
+  align-items: center;
+}
+
+.anatomyImage {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+/* :where, so a case can give its image corners of its own. */
+:where(.anatomyImage) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1.5px rgba(190, 176, 255, 0.85),
+    0 0 46px rgba(124, 98, 255, 0.5),
+    0 40px 70px -16px rgba(0, 0, 0, 0.85);
+}
+
+.marker {
+  --marker: 28px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--marker);
+  height: var(--marker);
+  font-weight: var(--font-weight-bold);
+  font-size: 13px;
+  color: #fff;
+  background: var(--glass-fill-primary);
+  border-radius: 99px;
+  box-shadow:
+    0 0 0 2px #e4dcff,
+    0 0 20px rgba(112, 92, 255, 0.8);
+}
+
+/* On the left edge of the image, unless it gets a place of its own. */
+.anatomyImage .marker {
+  position: absolute;
+  left: calc(var(--marker) / -2);
+}
+
+.anatomyImage .onRight {
+  right: calc(var(--marker) / -2);
+  left: auto;
+}
+
+.anatomyHeading {
+  margin-top: 24px;
+}
+
+.parts {
+  display: grid;
+  gap: 22px;
+  margin-top: 26px;
+  list-style: none;
+}
+
+.parts li {
+  display: flex;
+  gap: 18px;
+}
+
+.parts .cardLine {
+  margin-top: 4px;
 }
 
 /* ───────── Phones ───────── */
@@ -395,6 +537,21 @@
     grid-template-columns: 220px minmax(0, 1fr);
     gap: 36px;
   }
+
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .anatomy {
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .marker {
+    --marker: 32px;
+    font-size: 15px;
+  }
 }
 
 @media (min-width: 1200px) {
@@ -469,6 +626,23 @@
   .questions {
     grid-template-columns: 260px minmax(0, 1fr);
     gap: 48px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .cards {
+    gap: 30px;
+  }
+
+  .cardLine {
+    font-size: 16px;
+  }
+
+  .anatomy {
+    grid-template-columns: 370px minmax(0, 1fr);
+    gap: 64px;
   }
 }
 
@@ -550,6 +724,28 @@
     grid-template-columns: 300px minmax(0, 1fr);
     gap: 56px;
   }
+
+  .card {
+    padding: 28px;
+  }
+
+  .cards {
+    gap: 34px;
+  }
+
+  .anatomy {
+    grid-template-columns: 430px minmax(0, 1fr);
+    gap: 76px;
+  }
+
+  .marker {
+    --marker: 34px;
+  }
+
+  .parts {
+    gap: 26px;
+    margin-top: 32px;
+  }
 }
 
 @media (min-width: 1800px) {
@@ -629,5 +825,26 @@
 
   .questions {
     grid-template-columns: 380px minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 36px;
+  }
+
+  .cards {
+    gap: 48px;
+  }
+
+  .cardLine {
+    font-size: 18px;
+  }
+
+  .anatomy {
+    grid-template-columns: 560px minmax(0, 1fr);
+    gap: 110px;
+  }
+
+  .parts {
+    gap: 34px;
   }
 }

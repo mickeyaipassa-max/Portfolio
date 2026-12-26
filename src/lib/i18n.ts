@@ -20,6 +20,7 @@ export const ROUTES = {
   rocketsourcers: { en: "/rocketsourcers", nl: "/nl/rocketsourcers" },
   "contextual-help": { en: "/contextual-help", nl: "/nl/ai-chat" },
   "acting-for-others": { en: "/acting-for-others", nl: "/nl/bewindvoerders" },
+  "sticky-cta": { en: "/sticky-cta", nl: "/nl/sticky-cta" },
 } as const satisfies Record<string, { en: string; nl?: string }>;
 
 export type PageKey = keyof typeof ROUTES;

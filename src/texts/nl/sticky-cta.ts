@@ -1,0 +1,116 @@
+/** Dutch texts of the sticky call to action case, by their English text. */
+export const NL = {
+  "A sticky call to action that’s": "Een sticky call-to-action:",
+  Always: "Altijd bij",
+  "in Reach": "de hand",
+  "How visitors of the a.s.r. car insurance page can start their application at any moment, without scrolling all the way back up.":
+    "Hoe bezoekers van de autoverzekeringspagina van a.s.r. op elk moment hun premie kunnen berekenen, zonder helemaal terug naar boven te scrollen.",
+  "A phone in 3D with the car insurance page. The sticky bar, with a number plate field and the button “Berekenen” (calculate), comes forward from the screen":
+    "Een telefoon in 3D met de autoverzekeringspagina. De sticky balk, met een kentekenveld en de knop “Berekenen”, komt uit het scherm naar voren",
+  "Organisation & Role": "Organisatie & rol",
+  Scope: "Scope",
+  "UX · UI · Interaction design": "UX · UI · Interactiedesign",
+  "Place in the journey": "Plek in de klantreis",
+  "Car insurance, product page on a phone": "Autoverzekering, productpagina op de telefoon",
+  Status: "Status",
+  "Working prototype": "Werkend prototype",
+  // Problem
+  "Only at the top": "Alleen bovenaan",
+  "Calm, but whoever is ready to start has to go looking for the button again.":
+    "De pagina is rustig, maar wie wil beginnen, moet de knop weer opzoeken.",
+  "Always on the screen": "Altijd in beeld",
+  "Never far away, but often there twice, and it takes space from the content.":
+    "De knop is nooit ver weg, maar staat er vaak dubbel en neemt ruimte in van de inhoud.",
+  "Only when it’s missing": "Alleen als hij ontbreekt",
+  "The bar appears once there’s no other button in view. And makes way again when there is.":
+    "De balk verschijnt zodra er geen andere knop in beeld is. Is die er wel, dan maakt de balk weer plaats.",
+  "The longer the page, the further the button": "Hoe langer de pagina, hoe verder de knop",
+  "On a phone, the page about car insurance is about ten screens long. People read about cover, extras and discounts. And right when they’re convinced, the place to start is far behind them.":
+    "Op een telefoon is de pagina over de autoverzekering ongeveer tien schermen lang. Mensen lezen over dekkingen, extra’s en kortingen. Juist als ze overtuigd zijn, ligt de plek om te beginnen ver achter ze.",
+  "Don’t send people back to the start. Let": "Stuur mensen niet terug naar het begin, maar laat",
+  "the start travel with them": "het begin met ze meereizen",
+  // Moments
+  "At the top": "Bovenaan",
+  "The number plate field is right there. No bar.": "Het kentekenveld staat al in beeld. De balk is er nog niet.",
+  "The top of the page with the number plate field and the button “Bereken je premie” (calculate your premium)":
+    "De bovenkant van de pagina met het kentekenveld en de knop “Bereken je premie”",
+  "At the choice of cover": "Bij de keuze van je dekking",
+  "Every cover has its own button. Still no bar.": "Elke dekking heeft een eigen knop. De balk is dus nog niet nodig.",
+  "The choice of cover, with a button for each cover": "De keuze van de dekking, met een knop per dekking",
+  "Everywhere after that": "Overal daarna",
+  "No button left in view, so the bar slides in.": "Er is geen knop meer in beeld, dus de balk schuift omhoog.",
+  "Further down the page, with the sticky bar at the bottom of the screen":
+    "Verder naar beneden op de pagina, met de sticky balk onder in het scherm",
+  "It knows when to step in": "De balk weet wanneer hij nodig is",
+  "The page already has good places to start. The bar doesn’t compete with them, it fills the gap in between.":
+    "De pagina heeft al goede plekken om te beginnen. De balk concurreert daar niet mee, maar vult het gat ertussen.",
+  "One number plate": "Eén kenteken",
+  "What you type in the bar is also in the field at the top. Nobody has to enter it twice.":
+    "Wat je in de balk typt, staat ook in het veld bovenaan. Niemand hoeft het twee keer in te vullen.",
+  "Leaves as quietly as it came": "Gaat net zo rustig als hij kwam",
+  "Scroll back up and the bar slides away. For people who prefer less motion, it does so without the animation.":
+    "Scrol je terug naar boven, dan schuift de balk weg. Wie liever minder beweging ziet, krijgt geen animatie.",
+  "Nothing hidden behind it": "Er valt niets achter weg",
+  "The page has extra space at the end, so the last links stay readable above the bar.":
+    "Onderaan de pagina is extra ruimte, zodat de laatste links leesbaar blijven boven de balk.",
+  // The bar
+  "Recognised at a glance": "In één oogopslag herkenbaar",
+  "The yellow and blue of a Dutch number plate. No label is needed to see what goes in; screen readers do get one.":
+    "Het veld heeft het geel en blauw van een Nederlands kenteken. Je ziet zonder label wat je moet invullen; schermlezers krijgen wel een label.",
+  "One button, one job": "Eén knop, één taak",
+  "Together with the plate this is the whole first step. Tapping it starts the application.":
+    "Samen met het kenteken is dit de hele eerste stap. Wie op de knop tikt, begint met de aanvraag.",
+  "The reason to start now": "De reden om nu te beginnen",
+  "“Calculate your premium within 2 minutes.” One line that answers a fair question: how long will this take?":
+    "“Bereken binnen 2 min je premie.” Die ene regel beantwoordt een terechte vraag: hoelang duurt dit?",
+  "Room for the corners": "Ruimte voor de hoeken",
+  "Extra space at the bottom keeps everything clear of the rounded corners and the home indicator.":
+    "Door extra ruimte onderin blijft alles vrij van de ronde hoeken en het streepje onder in het scherm.",
+  "The bottom of the screen with the sticky bar and a number plate filled in":
+    "De onderkant van het scherm met de sticky balk en een ingevuld kenteken",
+  "The bar": "De balk",
+  "A whole first step, in one row": "Een hele eerste stap, op één rij",
+  // Corners
+  "Clear of the corners": "Vrij van de hoeken",
+  "The corners of a screen take away more than you’d think. The space at the bottom adapts to the phone, so the bar is never higher than it has to be.":
+    "De hoeken van een scherm nemen meer ruimte weg dan je denkt. De ruimte onderin past zich aan de telefoon aan, zodat de balk nooit hoger is dan nodig.",
+  "Rounded corners": "Ronde hoeken",
+  "42 px of space": "42 px ruimte",
+  "The field and the button stay above the point where the curve begins.":
+    "Het veld en de knop blijven boven het punt waar de ronding begint.",
+  "The bar on an iPhone with rounded corners": "De balk op een iPhone met ronde hoeken",
+  "Straight corners": "Rechte hoeken",
+  "16 px of space": "16 px ruimte",
+  "No curve and no home indicator, so more of the page stays visible.":
+    "Er is geen ronding en geen streepje onderin, dus er blijft meer van de pagina zichtbaar.",
+  "The bar on an iPhone without rounded corners": "De balk op een iPhone zonder ronde hoeken",
+  // After the tap
+  "No dead ends after the tap": "Geen doodlopende weg na de tik",
+  "A quick start only helps if the next page takes over well. So these moments were part of the design too.":
+    "Een snelle start helpt alleen als de volgende pagina het goed overneemt. Daarom horen ook deze momenten bij het ontwerp.",
+  "Plate not found": "Kenteken niet gevonden",
+  "Says what’s wrong, and offers a way on": "Zegt wat er mis is en hoe je verder kunt",
+  "“We couldn’t find a vehicle with this number plate.” Continuing without one is right below it.":
+    "De melding legt uit dat er geen voertuig is gevonden. Direct eronder kun je verder zonder kenteken.",
+  "The number plate field with an error message, and a link to continue without a number plate":
+    "Het kentekenveld met een foutmelding en een link om zonder kenteken verder te gaan",
+  "Nothing filled in": "Niets ingevuld",
+  "Still on to step one": "Toch door naar stap één",
+  "An empty field isn’t an error here. The question is simply asked again on the next page.":
+    "Een leeg veld is hier geen fout. De vraag komt gewoon terug op de volgende pagina.",
+  "The same field, empty, at the start of the application": "Hetzelfde veld, leeg, aan het begin van de aanvraag",
+  // Content
+  "Something worth scrolling for": "Iets om voor te scrollen",
+  "The bar gives the page room to inform. Extra cover got calm cards: a pictogram, a title and one sentence on what it does for you.":
+    "De balk geeft de pagina ruimte om te informeren. De aanvullende dekkingen staan op rustige kaarten met een pictogram, een titel en één zin over wat je eraan hebt.",
+  "Whoever wants to know more, taps through. Whoever has seen enough, starts right away.":
+    "Wie meer wil weten, tikt door. Wie genoeg heeft gezien, begint meteen.",
+  "Cards for roadside assistance and passenger injury cover": "Kaarten voor pechhulp en schade inzittenden",
+  "Cards for passenger injury cover and legal assistance": "Kaarten voor schade inzittenden en rechtsbijstand",
+  // Questions
+  "Do more people get to see their premium, and not just tap the button?":
+    "Zien meer mensen hun premie, of tikken er alleen meer mensen op de knop?",
+  "Does a number plate field work better than a button alone?": "Werkt een kentekenveld beter dan alleen een knop?",
+  "Can existing customers still find what they came for, such as reporting damage?":
+    "Vinden bestaande klanten nog steeds waarvoor ze komen, zoals schade melden?",
+} as const;

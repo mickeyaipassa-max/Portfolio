@@ -38,6 +38,23 @@
   border-radius: 14px;
 }
 
+/* The lower part of the phone, with the bar; the top fades into the card. */
+.phone {
+  position: relative;
+  aspect-ratio: 969 / 767;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 34%);
+  mask-image: linear-gradient(transparent, #000 34%);
+}
+
+.phone img {
+  position: absolute;
+  right: 7%;
+  bottom: 0;
+  width: 86%;
+  height: auto;
+}
+
 @media (min-width: 600px) {
   .hero {
     margin-top: 32px;

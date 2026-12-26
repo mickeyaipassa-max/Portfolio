@@ -117,6 +117,23 @@ const SOURCES = {
       },
     },
   },
+  sticky: {
+    page: "sticky-cta",
+    client: "a.s.r. Nederland",
+    mediaSrc: "/sticky-cta/phone-3d.webp",
+    text: {
+      en: {
+        title: "Sticky call to action",
+        discipline: "Ux, Ui & Interaction Design",
+        mediaAlt: "A phone in 3D, with the sticky bar for the number plate coming forward from the screen",
+      },
+      nl: {
+        title: "Sticky call-to-action",
+        discipline: "UX-, UI- & interactiedesign",
+        mediaAlt: "Een telefoon in 3D, waarbij de sticky balk voor het kenteken uit het scherm naar voren komt",
+      },
+    },
+  },
 } as const satisfies Record<string, ProjectSource>;
 
 function project(key: keyof typeof SOURCES, lang: Lang): Project {
@@ -129,12 +146,13 @@ export function homeProjects(lang: Lang): Project[] {
   return [{ ...project("ai", lang), mediaFit: "contain" }, project("campaign", lang), project("lotus", lang)];
 }
 
-/** All cases on Latest work: a row of three, the AI workflow on its own row, and a pair. */
+/** All cases on Latest work: a row of three, the AI workflow on its own row, a pair, and the sticky CTA on its own row. */
 export function allProjects(lang: Lang) {
   return {
     row: [project("purchase", lang), project("campaign", lang), project("lotus", lang)],
     ai: project("ai", lang),
     help: project("help", lang),
     administrator: project("administrator", lang),
+    sticky: project("sticky", lang),
   };
 }

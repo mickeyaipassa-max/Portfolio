@@ -1,0 +1,141 @@
+/* ───────── Hero ───────── */
+
+.heroMedia {
+  position: relative;
+  isolation: isolate;
+  width: 286px;
+  max-width: 100%;
+  margin: 4px auto 2px;
+}
+
+/* ───────── Three moments ───────── */
+
+/* On small screens the phones scroll sideways, up to the edge of the panel. */
+.moments {
+  display: grid;
+  grid-template-columns: repeat(3, 236px);
+  gap: 20px;
+  padding: 4px 24px 14px 16px;
+  margin-inline: -16px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.momentPhone {
+  max-width: 286px;
+  margin-inline: auto;
+}
+
+.momentText {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* ───────── Images with the corners of the screen ───────── */
+
+.screenBottom {
+  border-bottom-right-radius: 15.4% 18.8%;
+  border-bottom-left-radius: 15.4% 18.8%;
+}
+
+.roundedCorners {
+  border-bottom-right-radius: 15.4% 22.1%;
+  border-bottom-left-radius: 15.4% 22.1%;
+}
+
+.straightCorners {
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.plates {
+  padding-right: var(--stack);
+}
+
+.learn {
+  padding: 28px 18px 34px;
+}
+
+/* ───────── Wider viewports ───────── */
+
+@media (min-width: 600px) {
+  .heroMedia {
+    width: 340px;
+  }
+
+  .moments {
+    padding-left: 24px;
+    margin-inline: -24px;
+  }
+
+  .learn {
+    padding: 34px 28px 40px;
+  }
+}
+
+@media (min-width: 900px) {
+  .heroMedia {
+    width: 350px;
+    margin: 0 auto;
+  }
+
+  .moments {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    padding: 0;
+    margin-inline: 0;
+    overflow: visible;
+  }
+
+  .learn {
+    padding: 40px 36px 46px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .heroMedia {
+    width: 410px;
+    margin: 0 50px 0 auto;
+  }
+
+  .moments {
+    gap: 36px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .heroMedia {
+    width: 462px;
+    margin: -14px 70px 0 auto;
+  }
+
+  .moments {
+    gap: 44px;
+  }
+
+  .learn {
+    padding: 56px 54px 62px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .heroMedia {
+    width: 560px;
+    margin-right: 110px;
+  }
+
+  .moments {
+    gap: 64px;
+  }
+
+  .momentPhone {
+    max-width: 340px;
+  }
+
+  .momentText {
+    font-size: 17px;
+  }
+}
